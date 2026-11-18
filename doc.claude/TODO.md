@@ -43,6 +43,10 @@ muss diese Einheiten erst erforschen.
 
 ## Mods
 
+### BasegameBugfixes (`mods\BasegameBugfixes.md`)
+
+- [ ] **B-07 XRC1101 (geparkt, Paul 14.11.):** Vorher-Lauf auf Six Leaf Clover2, Log pruefen; dann Fix + PR. Ungeprueft.
+
 ### FactionTemplates (`mods\FactionTemplates.md`)
 
 - [ ] **Lobby-Test:** erscheinen die 8 Vorlagen-Fraktionen mit Icon und Tooltip? Zeigt die Lobby PNG statt DDS?

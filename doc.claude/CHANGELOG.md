@@ -33,6 +33,11 @@
   Huelle um `SetCurrentSkin`, Abfrage `GetCurrentSkinName()`; die drei Hooks nutzen sie.
 - **Getestet:** nein.
 
+## 2026-11-14 - B-06 als PR #174 an LOUD
+
+- **Was:** QAI Mainframe (XRC2201) bleibt nach Zerstoerung als tote Huelle stehen (`CreateFirePlumes`, `velocity.x` nil).
+  Vorher/Nachher auf Assault on Procyon getestet, PR LOUD-Project/Git-LOUD#174. Doku `mods\BasegameBugfixes.md` B-06.
+
 ## 2026-11-11 - Fraktions-Vorlagen StarCraft und W40K: neu
 
 - **Was:** zwei neue Mods `FactionTemplate_StarCraft` (Zerg, Protoss, Terran) und `FactionTemplate_W40K` (Imperium,

@@ -214,6 +214,32 @@ der T4-Erweiterung (Paul, 2026-10-14). Dass ein Hook auf `/lua/terranunits.lua` 
 durch die Diagnose belegt (Log 2026-10-14 01:38); im neuen Mod erwartete Logzeile:
 `Hooked /lua/terranunits.lua with /mods/basegamebugfixes/hook/lua/terranunits.lua`.
 
+### B-07 QAI Jamming Station (XRC1101): OnCreate bricht ab - GEPARKT (Paul 2026-11-14)
+
+| | |
+|---|---|
+| **Datei** | `gamedata\civ_units\units\XRC1101\XRC1101_script.lua` Z. 13-14 |
+| **Status** | nur aus dem Code abgeleitet, **nicht im Spiel gesehen**; geparkt |
+
+GPG-Code (wortgleich in Vanilla `units.scd`) ruft `self:ForkThread(self.LandBlipThread)` / `AirBlipThread` auf, die es
+fuer XRC1101 nicht gibt (abgeschrieben von XSC9002). Vanilla `unit.lua` Z. 269-277 ignoriert `fn == nil`; LOUDs
+`Unit.ForkThread` (`sim\Unit.lua` Z. 444-452) prueft nicht -> „ForkThread: function expected, got nil“, `OnCreate`
+bricht ab: keine `CCivilianStructureUnit.OnCreate`-Einrichtung, keine Leerlauf-Animation.
+Testkarte: `usermaps\Six Leaf Clover2.v0001` (UNIT_16, ARMY_9, 262.5/266.5); Fehler erwartet beim Spielstart.
+Fix-Vorschlag: beide Zeilen entfernen (Verhalten wie Vanilla). Folgen beim Angreifen/Zerstoeren ungeprueft.
+
+### B-06 QAI Mainframe (XRC2201) bleibt nach Zerstoerung stehen
+
+| | |
+|---|---|
+| **Datei** | `gamedata\civ_units\units\XRC2201\XRC2201_script.lua` Z. 55-58 (`CreateFirePlumes`) |
+| **Quelle** | **LOUD** (Uebergabe aus der SupComNet-Sitzung, 2026-11-14) |
+| **Status** | **An LOUD gemeldet** als PR LOUD-Project/Git-LOUD#174 (2026-11-14, Zweig `pmertens/xrc2201-deaththread`). Vorher/Nachher von Paul bestaetigt 2026-11-14 auf `usermaps\Assault_on_Procyon` (UNIT_79, Kartenmitte): vorher Fehler `xrc2201_script.lua(56)` und tote Huelle, nachher Explosion + Wrack, kein Fehler (Test-scd `00_test_xrc2201.scd`, wieder entfernt) |
+
+`utilities.GetDirectionVector` liefert ueber `NormalizeVector` immer eine einfache Tabelle (`utilities.lua` Z. 85-86,
+99, 102); `velocity.x` ist nil, `DeathThread` (Z. 85) bricht ab, `CreateWreckage`/`Destroy` (Z. 160-161) laufen nie.
+Fix: `velocity = Vector(velocity[1] + ..., velocity[2] + ..., velocity[3] + ...)`.
+
 ### B-05 Nach Lobby-Abbruch falscher Spielbrowser
 
 | | |
