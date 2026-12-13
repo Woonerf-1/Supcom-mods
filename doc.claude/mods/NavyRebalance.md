@@ -120,7 +120,7 @@ Muster: die strategischen U-Boote sind per Sonar aufspuerbar.
 
 | ID | Aenderung |
 |---|---|
-| WEB0404 Turtle | Energie 298500 -> 150000, Masse 24500 -> 12000 (Haelfte). Baurate 20 fuer die Ausbauten vorhanden. **2026-12-13 (Paul):** 4 Gauss-Kanonen (TDFGauss04 wie Fatboy) 250 -> **600** pro Schuss (je 900 DPS); Torpedo 550 -> **600**, Reichweite 1,2 -> **1,5 km** (`MaxRadius` 60 -> 75, `ProjectileLifetime` 7 -> 8,5, sonst laeuft der Torpedo vorher aus). Sonar 72 -> **75** (1,5 km, passend zur Torpedo-Reichweite) |
+| WEB0404 Turtle | Energie 298500 -> 150000, Masse 24500 -> 12000 (Haelfte). Baurate 20 fuer die Ausbauten vorhanden. **2026-12-13 (Paul):** 4 Gauss-Kanonen (TDFGauss04 wie Fatboy) 250 -> **600** pro Schuss (je 900 DPS); Torpedo 550 -> **600**, Reichweite 1,2 -> **1,5 km** (`MaxRadius` 60 -> 75, `ProjectileLifetime` 7 -> 8,5, sonst laeuft der Torpedo vorher aus). Sonar 72 -> **100** (2 km; Paul, zuerst 75) |
 | SES0319 Patch Class | Werte unveraendert gegenueber BrewLAN; Script-Import geaendert, siehe 6 |
 | UES0206 Barnacle | unveraendert gegenueber 4DC - aufgenommen, damit die Mine verfuegbar bleibt, solange 4DC ausgeschlossen ist |
 
