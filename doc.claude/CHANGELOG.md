@@ -1,3 +1,13 @@
+## 2026-12-13 - NavyRebalance: Barnacle loest nicht aus -> Waffe nach LOUD-MineStructureUnit
+
+- **Anlass:** Test nach Commit 6ed61be (Screenshot Paul): gegnerisches Schiff faehrt ueber die Minen, keine Explosion.
+- **Geaendert:** `NavyRebalance\units\UES0206\UES0206_Script.lua` - `Suicide` ist jetzt `BareBonesWeapon` mit eigenem
+  `RackSalvoFireReadyState`, der direkt `OnWeaponFired` ruft (Effekte, `DamageArea`, `Destroy`), Muster
+  `MineStructureUnit.Suicide` in `LOUD\gamedata\lua\lua\defaultunits.lua` Z. 4931-5030 (Git-LOUD), das auch die
+  BrewLAN-Minen nutzen. `OnDamage` loest direkt ueber `OnWeaponFired` aus statt `FireWeapon()`; Schutz gegen
+  Doppelausloesung ueber `unit.Detonated`. Explosions-Emitter per `CreateEmitterAtBone(-2)` statt angehaengt.
+- **Getestet:** nein. Lua-Syntax geprueft.
+
 ## 2026-12-13 - NavyRebalance: Barnacle-Mine - Absturz (out of memory), Textur, Emitter
 
 - **Anlass:** Spieler-Befund "der Emitter ist nicht da" und `LOUD.log` vom 13.12.: 3,34 Mio. Zeilen

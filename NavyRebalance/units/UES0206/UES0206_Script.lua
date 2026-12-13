@@ -1,7 +1,6 @@
 local TSubUnit = import('/lua/defaultunits.lua').SubUnit
 
-local CMobileKamikazeBombWeapon = import('/lua/cybranweapons.lua').CMobileKamikazeBombWeapon
-local CMobileKamikazeBombDeathWeapon = import('/lua/cybranweapons.lua').CMobileKamikazeBombDeathWeapon
+local BareBonesWeapon = import('/lua/sim/DefaultWeapons.lua').BareBonesWeapon
 
 local EmtPath = '/mods/navyrebalance/effects/emitters/'
 local MineDetonationEmitters = {
@@ -16,23 +15,47 @@ local MineDetonationEmitters = {
 ues0206 = Class(TSubUnit) {
 
     DestroyOnKilled = false,
-    
-    Weapons = {
-    
-        DeathWeapon = Class(CMobileKamikazeBombDeathWeapon) {},   
-        
-        Suicide = Class(CMobileKamikazeBombWeapon) { 
-        
-            OnFire = function(self)
-                -- Disable death weapon after initial firing
-                if not self.unit.AlreadyDetonated then
-                    self.unit.AlreadyDetonated = true
-                end
-                self.unit:SetDeathWeaponEnabled(false)
 
-                -- Detonation effects
-                self.unit:MineDetonation()
-                CMobileKamikazeBombWeapon.OnFire(self)
+    Weapons = {
+
+        -- Muster: MineStructureUnit.Suicide in LOUD\gamedata\lua\lua\defaultunits.lua (Z. 4935 ff.).
+        -- Statt ueber RackSalvoFiringState (Projektil, Racks) zu feuern, loest die Waffe direkt aus,
+        -- sobald sie feuerbereit ist. Die alte Fassung (CMobileKamikazeBombWeapon ohne RackBones)
+        -- lief in LOUD endlos bzw. loeste nicht aus.
+        Suicide = Class(BareBonesWeapon) {
+
+            RackSalvoFireReadyState = State {
+
+                WeaponWantEnabled = true,
+                WeaponAimWantEnabled = true,
+
+                Main = function(self)
+                    self.WeaponCanFire = true
+                    self:OnWeaponFired()
+                end,
+            },
+
+            OnWeaponFired = function(self)
+
+                local unit = self.unit
+
+                if unit.Dead or unit.Detonated then
+                    return
+                end
+
+                unit.Detonated = true
+
+                local bp = self.bp
+
+                unit:MineDetonation()
+
+                DamageArea(unit, unit:GetPosition(), bp.DamageRadius, bp.Damage, bp.DamageType or 'Normal', bp.DamageFriendly or false)
+
+                unit:PlayUnitSound('Killed')
+
+                unit:Destroy()
+
+                ChangeState(self, self.DeadState)
             end,
         },
     },
@@ -93,11 +116,10 @@ ues0206 = Class(TSubUnit) {
     OnDamage = function(self, instigator, amount, vector, damagetype)
         -- Detonate our mine should it be hit with damage greater then its current hitpoint total
         if IsUnit(instigator) and damagetype == 'Normal' then
-            if amount >= self:GetHealth() then 
-                if not self.AlreadyDetonated then
-                    self.AlreadyDetonated = true
-                    self:GetWeaponByLabel('Suicide'):FireWeapon()
-                end
+            if amount >= self:GetHealth() and not self.Detonated then
+                -- direkt ausloesen statt FireWeapon(): kein Umweg ueber Projektil/Racks
+                self:GetWeaponByLabel('Suicide'):OnWeaponFired()
+                return
             end
         end
         TSubUnit.OnDamage(self, instigator, amount, vector, damagetype)
@@ -107,10 +129,11 @@ ues0206 = Class(TSubUnit) {
         -- Mine detonation and special effects
         self:ShakeCamera(6, 2.0, 1.0, 2)
         -- Eigene Minen-Emitter (aus BlackOps), liegen in NavyRebalance/effects/emitters
+        -- nicht angehaengt: die Mine wird direkt danach zerstoert
         for _, emit in MineDetonationEmitters do
-            CreateAttachedEmitter(self, 'ues0206', self.Army, emit):ScaleEmitter(2.0)
+            CreateEmitterAtBone(self, -2, self.Army, emit):ScaleEmitter(2.0)
         end
-        CreateAttachedEmitter(self, 'ues0206', self.Army, '/effects/emitters/underwater_idle_bubbles_01_emit.bp'):ScaleEmitter(5.0)
+        CreateEmitterAtBone(self, -2, self.Army, '/effects/emitters/underwater_idle_bubbles_01_emit.bp'):ScaleEmitter(5.0)
     end,
 }
 TypeClass = ues0206
