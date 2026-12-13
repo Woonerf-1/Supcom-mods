@@ -176,7 +176,7 @@ UnitBlueprint{
         OmniRadius = 0,
 
         RadarRadius = 92,
-        SonarRadius = 72,
+        SonarRadius = 75,     -- 1,5 km = Torpedo-Reichweite, vorher 72 (Paul 2026-12-13)
 
         VisionRadius = 48,
         WaterVisionRadius = 48,

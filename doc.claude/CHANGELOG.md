@@ -3,6 +3,7 @@
 - **WEB0404 Turtle** (`NavyRebalance\units\WEB0404\WEB0404_unit.bp`): 4 Gauss-Kanonen (TDFGauss04, wie Fatboy UEL0401)
   250 -> 600 pro Schuss; Torpedo 550 -> 600, `MaxRadius` 60 -> 75 (1,5 km), `ProjectileLifetime` 7 -> 8,5
   (TANAnglerTorpedo01: Start 3, Beschl. 3, max 12 -> in 7 s nur ~70 weit).
+  `SonarRadius` 72 -> 75 (1,5 km), damit sie getauchte Ziele am Rand selbst ortet.
 - **XSS0304 Yathsou** (`NavyRebalance\units\XSS0304\XSS0304_unit.bp`): Flak zurueck mit 50 DPS (`Damage` 6,25),
   `MaxSpeed` 3,8 -> 3,5 (70 m/s), `MaxAcceleration` 1,3 -> 0,9 (18 m/s^2). Flak-Hook
   `NavyRebalance\hook\lua\system\Blueprints.lua` -> `doc.claude\_Altlasten\NavyRebalance\...`.
