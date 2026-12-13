@@ -136,6 +136,10 @@ Muster: die strategischen U-Boote sind per Sonar aufspuerbar.
   instahit`), bis Lua keinen Speicher mehr hat und das Spiel abstuerzt (LOUD.log 13.12.: 3,34 Mio. Zeilen).
   Jetzt `RackBones`, `ProjectileId` NullShell und `ProjectileLifetime` wie bei XRL0302 (Fire Beetle). Der Fehler
   steckt schon im 4DC-Original.
+- **Barnacle loest nicht aus (2026-12-13, 2. Fix):** Auch mit `RackBones` explodierte die Mine im Test nicht.
+  Waffe jetzt nach LOUDs `MineStructureUnit.Suicide` (`LOUD\gamedata\lua\lua\defaultunits.lua` Z. 4931 ff.):
+  `BareBonesWeapon`, `RackSalvoFireReadyState` ruft direkt `OnWeaponFired` -> Effekte, `DamageArea`, `Destroy`.
+  `RackBones`/`ProjectileId` im Blueprint bleiben als Absicherung.
 - **Barnacle Textur (2026-12-13):** `UES0206_abledo.dds` -> `UES0206_Albedo.dds`.
 - **Barnacle Emitter (2026-12-13):** Spieler-Befund "der Emitter ist nicht da" bei der Detonation.
   `MineDetonation` in `NavyRebalance\units\UES0206\UES0206_Script.lua` nutzt jetzt die sechs

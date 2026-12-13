@@ -62,8 +62,8 @@ muss diese Einheiten erst erforschen.
       `T4UnitAdditions\units\UEL0402\UEL0402_Script.lua`. Ungeprueft.
 - [ ] **Barnacle-Absturz pruefen (2026-12-13):** Mine legen, Gegner drueberfahren lassen. Erwartet: eine Explosion,
       Mine weg, im Log keine `ues0206::CreateProjectile`-Flut, kein `Can't find texture .../ues0206_albedo.dds`.
-      Ungeprueft: ob die Klassen-Methode `Suicide.OnFire` (Effekte, `AlreadyDetonated`) in LOUDs Waffen-States
-      ueberhaupt aufgerufen wird.
+      Seit 2. Fix: Waffe nach `MineStructureUnit`-Muster. Ungeprueft: ob die Mine auf Sub-Ebene Ueberwasser-Schiffe
+      erfasst (`FireTargetLayerCapsTable`, `MaxRadius` 3). Falls weiter keine Explosion: neues `LOUD.log` schicken.
 - [ ] **4DC-Original meldet** (optional): gleicher Fehler in `4D-CompatabilityPack\mods\4DC\units\UES0206\UES0206_unit.bp`.
 
 ### T4UnitAdditions (`mods\T4UnitAdditions.md`)
