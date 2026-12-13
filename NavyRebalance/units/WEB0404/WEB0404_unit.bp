@@ -176,7 +176,7 @@ UnitBlueprint{
         OmniRadius = 0,
 
         RadarRadius = 92,
-        SonarRadius = 72,
+        SonarRadius = 100,    -- 2 km, vorher 72 (Paul 2026-12-13)
 
         VisionRadius = 48,
         WaterVisionRadius = 48,
@@ -335,7 +335,7 @@ UnitBlueprint{
             --CannotAttackGround = true,
             CollideFriendly = false,
 
-            Damage = 250,
+            Damage = 600,     -- vorher 250 (Paul 2026-12-13: 600 pro Schuss wie Fatboy-Kanonen)
             DamageFriendly = true,
             DamageRadius = 1,
             DamageType = "Normal",
@@ -416,7 +416,7 @@ UnitBlueprint{
             --CannotAttackGround = true,
             CollideFriendly = false,
 
-            Damage = 250,
+            Damage = 600,     -- vorher 250 (Paul 2026-12-13: 600 pro Schuss wie Fatboy-Kanonen)
             DamageFriendly = true,
             DamageRadius = 1,
             DamageType = "Normal",
@@ -457,7 +457,7 @@ UnitBlueprint{
 
             RackSlavedToTurret = true,
 
-            RateOfFire = 0.5,     -- controlled by charge = 375 DPS
+            RateOfFire = 0.5,     -- controlled by charge = 900 DPS
 
             TargetCheckInterval = 1,
 
@@ -494,7 +494,7 @@ UnitBlueprint{
             --CannotAttackGround = true,
             CollideFriendly = false,
 
-            Damage = 250,
+            Damage = 600,     -- vorher 250 (Paul 2026-12-13: 600 pro Schuss wie Fatboy-Kanonen)
             DamageFriendly = true,
             DamageRadius = 1,
             DamageType = "Normal",
@@ -536,7 +536,7 @@ UnitBlueprint{
 
             RackSlavedToTurret = true,
 
-            RateOfFire = 0.5,     -- controlled by charge - 2 seconds = 375 DPS
+            RateOfFire = 0.5,     -- controlled by charge - 2 seconds = 900 DPS
 
             TargetCheckInterval = 1,
             TargetPriorities = {
@@ -573,7 +573,7 @@ UnitBlueprint{
             --CannotAttackGround = true,
             CollideFriendly = false,
 
-            Damage = 250,
+            Damage = 600,     -- vorher 250 (Paul 2026-12-13: 600 pro Schuss wie Fatboy-Kanonen)
             DamageFriendly = true,
             DamageRadius = 1,
             DamageType = "Normal",
@@ -615,7 +615,7 @@ UnitBlueprint{
 
             RackSlavedToTurret = true,
 
-            RateOfFire = 0.5,     -- ROF controlled by charge = 2 seconds = 375 DPS
+            RateOfFire = 0.5,     -- ROF controlled by charge = 2 seconds = 900 DPS
             TargetCheckInterval = 1,
 
             TargetPriorities = {
@@ -652,7 +652,7 @@ UnitBlueprint{
 
             CollideFriendly = false,
 
-            Damage = 550,
+            Damage = 600,     -- vorher 550 (Paul 2026-12-13)
             DamageRadius = 2,
             DamageType = "Normal",
 
@@ -664,7 +664,7 @@ UnitBlueprint{
 
             Label = "Torpedo",
 
-            MaxRadius = 60,
+            MaxRadius = 75,     -- 1,5 km, vorher 60 (Paul 2026-12-13)
 
             MuzzleSalvoDelay = 0.3,
             MuzzleSalvoSize = 8,
@@ -674,7 +674,8 @@ UnitBlueprint{
             NotExclusive = true,
 			
             ProjectileId = '/projectiles/TANAnglerTorpedo01/TANAnglerTorpedo01_proj.bp',
-            ProjectileLifetime = 7,
+            -- vorher 7: Torpedo (Start 3, Beschl. 3, max 12) kommt in 7 s nur ~70 weit, fuer 75 braucht es 7,5 s
+            ProjectileLifetime = 8.5,
 
             RackBones = {
                 { MuzzleBones = {"Riot_Gun_Right01","Riot_Gun_Left01","Riot_Gun_Right","Riot_Gun_Left" }, RackBone = "WEL0404" },
@@ -684,7 +685,7 @@ UnitBlueprint{
 
             RangeCategory = "UWRC_AntiNavy",
 
-            RateOfFire = 0.5,     -- controlled by salvo delay and reload = 10 seconds = 440 DPS
+            RateOfFire = 0.5,     -- controlled by salvo delay and reload = 10 seconds = 480 DPS
 
             TargetCheckInterval = 2,
 

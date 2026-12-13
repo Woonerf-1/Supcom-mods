@@ -32,6 +32,12 @@ Der fruehere Ordner `_ausrangiert\` ist am 2026-10-14 hierher ueberfuehrt worden
 
 ---
 
+## NavyRebalance (2026-12-13)
+
+| Datei | kam aus | Grund |
+|---|---|---|
+| `NavyRebalance\hook\lua\system\Blueprints.lua` | `usermods\NavyRebalance\hook\lua\system\` | Hook entfernte seit 2026-10-17 die Flak der Yathsou (XSS0304). Zurueckgenommen (Paul): Flak kommt mit 50 DPS zurueck, jetzt per Merge |
+
 ## AirForceRebalance (2026-10-14)
 
 | Datei | kam aus | Grund |

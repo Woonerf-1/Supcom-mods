@@ -5,8 +5,15 @@ UnitBlueprint {
     BlueprintId = "xes0102",
 
     Weapon = {
+        -- Liste wird index-weise gemerged: [1] Torpedo, [2] Wasserbombe (AoE)
         {
-            Damage = 540,
+            Label = 'Torpedo',
+            Damage = 540,      -- Colin (LOUD 270)
+            MaxRadius = 50,    -- 1 km, LOUD 44 (Paul 2026-12-13); Torpedo reicht in 6,8 s ~68 weit
+        },
+        {
+            Label = 'DepthCharge',
+            Damage = 350,      -- AoE-Waffe (DamageRadius 2.5), LOUD 75 (Paul 2026-12-13)
         },
     },
 }

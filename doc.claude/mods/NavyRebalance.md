@@ -34,7 +34,7 @@ Extrakten), mit einer Ausnahme auf Pauls Entscheidung (Abschnitt 5.1).
 | UAS0304 | Silencer | Aeon | T3-Raketen-U-Boot | Basisspiel | Merge |
 | URS0304 | Plan B | Cybran | T3-Raketen-U-Boot | Basisspiel | Merge |
 | UES0304 | Ace | UEF | T3-Raketen-U-Boot | Basisspiel | Merge |
-| XSS0304 | Yathsou | Seraphim | T3-U-Boot-Jaeger (Torpedos; Flak seit 2026-10-17 entfernt) | Basisspiel | Merge + Hook |
+| XSS0304 | Yathsou | Seraphim | T3-U-Boot-Jaeger (Torpedos; Flak seit 2026-12-13 wieder da, 50 DPS) | Basisspiel | Merge + Hook |
 | XSS0303 | Iavish | Seraphim | T3-Flugzeugtraeger | Basisspiel | Merge |
 | UES0401 | Atlantis | UEF | T4-Flugzeugtraeger | Basisspiel | Merge |
 | XES0102 | Cooper | UEF | T2-Torpedoboot | Basisspiel | Merge |
@@ -56,6 +56,7 @@ LOUD\usermods\NavyRebalance\
   lua\FieldEngineers.lua               Auszug BrewLAN: AssistThread
   lua\README.md
   hook\lua\ui\help\unitdescription.lua 5 Beschreibungstexte
+  (hook\lua\system\Blueprints.lua seit 2026-12-13 in _Altlasten)
 ```
 
 ## 4. Mechanik
@@ -103,7 +104,7 @@ Tigershark, unveraendert bei Sou-istle). Uebernommen wie von Colin.
 | UAS0304 Silencer | Sonar-Tarnung entfernt |
 | URS0304 Plan B | Sonar-Tarnung entfernt |
 | UES0304 Ace | Sonar-Tarnung entfernt |
-| XSS0304 Yathsou | Colin: Masse 3950 -> 2150, `BuildTime` 8000 -> 5000, Sonar-Tarnung entfernt. **Seit 2026-10-17 (Paul): Preise wie LOUD (3950 / 8000), Flak "Losaare AA Autocannon" ganz entfernt**, Sonar-Tarnung bleibt aus. Die Flak entfernt `hook\lua\system\Blueprints.lua` (Waffe mit Label `AA` und Faehigkeitstext "Anti-Air") - ein Merge kann keine Listeneintraege loeschen. Waffen werden per Label gefunden (`Unit.lua` Z. 1850, 4249 in `LOUD\gamedata\lua.scd`), der Script-Eintrag `AA` bleibt ungenutzt; die Geschuetzklappe oeffnet weiter (nur Optik) |
+| XSS0304 Yathsou | **Seit 2026-12-13 (Paul): Flak wieder da mit 50 DPS (Merge `Damage` 55 -> 6,25; 4er-Salve, `RateOfFire` 2), Tempo 76 -> 70 m/s (`MaxSpeed` 3,8 -> 3,5), Beschleunigung 26 -> 18 m/s^2 (`MaxAcceleration` 1,3 -> 0,9); der Flak-Hook liegt in `_Altlasten`.** Frueher - Colin: Masse 3950 -> 2150, `BuildTime` 8000 -> 5000, Sonar-Tarnung entfernt. **Seit 2026-10-17 (Paul): Preise wie LOUD (3950 / 8000), Flak "Losaare AA Autocannon" ganz entfernt**, Sonar-Tarnung bleibt aus. Die Flak entfernt `hook\lua\system\Blueprints.lua` (Waffe mit Label `AA` und Faehigkeitstext "Anti-Air") - ein Merge kann keine Listeneintraege loeschen. Waffen werden per Label gefunden (`Unit.lua` Z. 1850, 4249 in `LOUD\gamedata\lua.scd`), der Script-Eintrag `AA` bleibt ungenutzt; die Geschuetzklappe oeffnet weiter (nur Optik) |
 
 Muster: die strategischen U-Boote sind per Sonar aufspuerbar.
 
@@ -113,13 +114,13 @@ Muster: die strategischen U-Boote sind per Sonar aufspuerbar.
 |---|---|
 | XSS0303 Iavish | Hauptwaffe 750 -> 800, Reichweite 176 -> 195; Waffe 2 `CannotAttackGround = true` (Flak-Buff: bleibt) |
 | UES0401 Atlantis | Waffe 1 Schaden 350 -> 450, Reichweite 64 -> 75, Feuerrate 1 -> 2 (Flak-Buff: bleibt) |
-| XES0102 Cooper | Torpedo 270 -> **540** |
+| XES0102 Cooper | Torpedo 270 -> **540** (Colin), Reichweite 880 m -> **1 km** (`MaxRadius` 44 -> 50; Torpedo reicht in 6,8 s ~68; Paul 2026-12-13). Wasserbombe (AoE, `DamageRadius` 2,5) 75 -> **350** (Paul 2026-12-13), DPS ~25 -> ~117 |
 
 ### 5.5 Seefestung, Reparaturschiff, Mine
 
 | ID | Aenderung |
 |---|---|
-| WEB0404 Turtle | Energie 298500 -> 150000, Masse 24500 -> 12000 (Haelfte). Baurate 20 fuer die Ausbauten vorhanden |
+| WEB0404 Turtle | Energie 298500 -> 150000, Masse 24500 -> 12000 (Haelfte). Baurate 20 fuer die Ausbauten vorhanden. **2026-12-13 (Paul):** 4 Gauss-Kanonen (TDFGauss04 wie Fatboy) 250 -> **600** pro Schuss (je 900 DPS); Torpedo 550 -> **600**, Reichweite 1,2 -> **1,5 km** (`MaxRadius` 60 -> 75, `ProjectileLifetime` 7 -> 8,5, sonst laeuft der Torpedo vorher aus). Sonar 72 -> **100** (2 km; Paul, zuerst 75) |
 | SES0319 Patch Class | Werte unveraendert gegenueber BrewLAN; Script-Import geaendert, siehe 6 |
 | UES0206 Barnacle | unveraendert gegenueber 4DC - aufgenommen, damit die Mine verfuegbar bleibt, solange 4DC ausgeschlossen ist |
 

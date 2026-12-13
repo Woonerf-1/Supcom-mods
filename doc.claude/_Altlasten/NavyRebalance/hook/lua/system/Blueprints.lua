@@ -1,3 +1,7 @@
+-- ARCHIV (2026-12-13): kam aus usermods\NavyRebalance\hook\lua\system\Blueprints.lua.
+-- Entfernt, weil die Yathsou (XSS0304) ihre Flak zurueckbekommt (Paul: 50 DPS).
+-- Stattdessen: Merge in NavyRebalance\units\XSS0304\XSS0304_unit.bp (AA Damage 6.25).
+
 -- Yathsou (XSS0304) ohne Flak, siehe doc.claude\mods\NavyRebalance.md Abschnitt 5.3
 
 do

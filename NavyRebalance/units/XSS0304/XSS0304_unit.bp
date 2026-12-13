@@ -1,5 +1,6 @@
 -- Merge auf LOUDs XSS0304, siehe doc.claude\mods\NavyRebalance.md Abschnitt 5.3
--- Preise wie LOUD (Paul, 2026-10-17); Flak entfernt per hook\lua\system\Blueprints.lua
+-- Preise wie LOUD (Paul, 2026-10-17)
+-- 2026-12-13 (Paul): Flak wieder da mit 50 DPS, Tempo 70 m/s, Beschleunigung 18 m/s^2
 
 UnitBlueprint {
     Merge = true,
@@ -7,5 +8,21 @@ UnitBlueprint {
 
     Intel = {
         SonarStealth = false,
+    },
+
+    Physics = {
+        MaxAcceleration = 0.9,     -- 18 m/s^2, LOUD 1.3
+        MaxSpeed = 3.5,            -- 70 m/s, LOUD 3.8
+    },
+
+    -- Liste wird index-weise gemerged: [1] Torpedo unveraendert, [2] AA
+    Weapon = {
+        {
+            Label = 'Torpedo',
+        },
+        {
+            Label = 'AA',
+            Damage = 6.25,         -- 6,25 x 4 Salve x RateOfFire 2 = 50 DPS (LOUD 55 = 440 DPS)
+        },
     },
 }
