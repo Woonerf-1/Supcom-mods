@@ -6,7 +6,8 @@ UnitBlueprint {
 
     Weapon = {
         {
-            Damage = 540,
+            Damage = 350,      -- Paul 2026-12-13 (Colin 540, LOUD 270)
+            MaxRadius = 50,    -- 1 km, LOUD 44; Torpedo reicht in 6,8 s ~68 weit
         },
     },
 }

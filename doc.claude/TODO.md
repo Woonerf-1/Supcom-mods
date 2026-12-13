@@ -67,6 +67,11 @@ muss diese Einheiten erst erforschen.
 - [ ] **Mehrspieler-Test Barnacle (2026-12-13):** alle Spieler auf demselben Stand (im Log je Spieler
       `Loaded 20 resources from mod at /mods/navyrebalance`). Pruefen: kein Desync, keine `ScaleEmitter`-
       oder `CreateProjectile`-Fehler. Ungeprueft.
+- [ ] **Balance-Test (2026-12-13):** Turtle-Kanonen 600 und Torpedo 1,5 km (trifft der Torpedo am Rand?),
+      Yathsou-Flak 50 DPS im Tooltip und Tempo 70 m/s, Cooper 350 / 1 km. Ungeprueft.
+- [ ] **Turtle Sonar 72 (1,44 km) < Torpedo-Reichweite 1,5 km** - Sonar anheben? Frage an Paul.
+- [ ] **Cooper "(FF)"**: Pauls Liste nannte "antinavy(ff): 350"; Torpedo hat `CollideFriendly = false`, kein
+      `DamageFriendly`. Soll der Torpedo eigene Einheiten treffen? Frage an Paul.
 - [ ] **4DC-Original meldet** (optional): gleicher Fehler in `4D-CompatabilityPack\mods\4DC\units\UES0206\UES0206_unit.bp`.
 
 ### T4UnitAdditions (`mods\T4UnitAdditions.md`)
