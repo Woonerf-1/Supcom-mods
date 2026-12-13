@@ -166,6 +166,15 @@ UnitBlueprint{
 
             MaxRadius = 3,
 
+            -- Ohne RackBones laeuft LOUDs RackSalvoFiringState endlos (TotalRacksOnWeapon = 0,
+            -- CurrentRackNumber wird nie erhoeht) -> Lua out of memory. Vorbild XRL0302 (Fire Beetle).
+            ProjectileId = '/projectiles/NullShell/NullShell_proj.bp',
+            ProjectileLifetime = 0.1,
+
+            RackBones = {
+                { MuzzleBones = { 0 }, RackBone = 0 },
+            },
+
             RangeCategory = "UWRC_AntiNavy",
 
             TargetCheckInterval = 1.0,
