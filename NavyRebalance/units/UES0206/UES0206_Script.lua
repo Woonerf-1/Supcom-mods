@@ -3,6 +3,16 @@ local TSubUnit = import('/lua/defaultunits.lua').SubUnit
 local CMobileKamikazeBombWeapon = import('/lua/cybranweapons.lua').CMobileKamikazeBombWeapon
 local CMobileKamikazeBombDeathWeapon = import('/lua/cybranweapons.lua').CMobileKamikazeBombDeathWeapon
 
+local EmtPath = '/mods/navyrebalance/effects/emitters/'
+local MineDetonationEmitters = {
+    EmtPath .. 'naval_mine_water_splash_ripples_01_emit.bp',
+    EmtPath .. 'naval_mine_water_splash_wash_01_emit.bp',
+    EmtPath .. 'naval_mine_water_splash_plume_01_emit.bp',
+    EmtPath .. 'naval_mine_underwater_explosion_flash_01_emit.bp',
+    EmtPath .. 'naval_mine_underwater_explosion_flash_02_emit.bp',
+    EmtPath .. 'naval_mine_underwater_explosion_splash_01_emit.bp',
+}
+
 ues0206 = Class(TSubUnit) {
 
     DestroyOnKilled = false,
@@ -53,7 +63,7 @@ ues0206 = Class(TSubUnit) {
     
         if not self.Dead then
         
-            local effects = CreateAttachedEmitter(self, 'ues0206', self.Army, '/effects/emitters/underwater_vent_bubbles_02_emit.bp'):ScaleEmitter(1.0)
+            local effects = CreateAttachedEmitter(self, 'ues0206', self.Army, '/effects/emitters/underwater_idle_bubbles_01_emit.bp'):ScaleEmitter(1.0)
 
             WaitSeconds(2)
             
@@ -96,13 +106,11 @@ ues0206 = Class(TSubUnit) {
     MineDetonation = function(self)
         -- Mine detonation and special effects
         self:ShakeCamera(6, 2.0, 1.0, 2)
-        CreateAttachedEmitter(self, 'ues0206', self.Army, '/effects/emitters/destruction_underwater_explosion_flash_01_emit.bp'):ScaleEmitter(5.0)
-        CreateAttachedEmitter(self, 'ues0206', self.Army, '/effects/emitters/destruction_underwater_explosion_flash_02_emit.bp'):ScaleEmitter(5.0)
-        CreateAttachedEmitter(self, 'ues0206', self.Army, '/effects/emitters/water_splash_plume_01_emit.bp'):ScaleEmitter(5.0)
-        CreateAttachedEmitter(self, 'ues0206', self.Army, '/effects/emitters/water_splash_plume_02_emit.bp'):ScaleEmitter(5.0)
-        CreateAttachedEmitter(self, 'ues0206', self.Army, '/effects/emitters/water_splash_ripples_ring_01_emit.bp'):ScaleEmitter(5.0)
-        CreateAttachedEmitter(self, 'ues0206', self.Army, '/effects/emitters/water_splash_ripples_ring_02_emit.bp'):ScaleEmitter(5.0)
-        CreateAttachedEmitter(self, 'ues0206', self.Army, '/effects/emitters/underwater_bubbles_01_emit.bp'):ScaleEmitter(5.0) 
+        -- Eigene Minen-Emitter (aus BlackOps), liegen in NavyRebalance/effects/emitters
+        for _, emit in MineDetonationEmitters do
+            CreateAttachedEmitter(self, 'ues0206', self.Army, emit):ScaleEmitter(2.0)
+        end
+        CreateAttachedEmitter(self, 'ues0206', self.Army, '/effects/emitters/underwater_idle_bubbles_01_emit.bp'):ScaleEmitter(5.0)
     end,
 }
 TypeClass = ues0206

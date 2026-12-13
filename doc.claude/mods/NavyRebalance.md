@@ -52,6 +52,7 @@ LOUD\usermods\NavyRebalance\
   mod_info.lua
   units\<ID>\<ID>_unit.bp              11 Merge-Dateien
   units\WEB0404\, SES0319\, UES0206\   Vollkopien mit Assets
+  effects\emitters\naval_mine_*_emit.bp 6 Minen-Emitter (aus BlackOps, ueber UEF_trans_men)
   lua\FieldEngineers.lua               Auszug BrewLAN: AssistThread
   lua\README.md
   hook\lua\ui\help\unitdescription.lua 5 Beschreibungstexte
@@ -129,6 +130,22 @@ Muster: die strategischen U-Boote sind per Sonar aufspuerbar.
   ersetzt - die Datei gibt es in LOUD nicht, nur in BrewLAN. Das Script waere beim Laden
   abgebrochen. Jetzt eigener Auszug `lua\FieldEngineers.lua` (`AssistThread`, wortgleich).
 - **Turtle:** Texturpfade `/mods/UEF_trans_men/...` auf `/mods/navyrebalance/...`.
+- **Barnacle Absturz (2026-12-13):** Die Waffe `Suicide` hatte keine `RackBones`. In LOUDs
+  `RackSalvoFiringState` (`LOUD\gamedata\lua\lua\sim\defaultweapons.lua` Z. 1230/1260/1421) wird dann
+  `CurrentRackNumber` nie erhoeht - die Mine feuert im selben Tick endlos (`no projectile blueprint, doing
+  instahit`), bis Lua keinen Speicher mehr hat und das Spiel abstuerzt (LOUD.log 13.12.: 3,34 Mio. Zeilen).
+  Jetzt `RackBones`, `ProjectileId` NullShell und `ProjectileLifetime` wie bei XRL0302 (Fire Beetle). Der Fehler
+  steckt schon im 4DC-Original.
+- **Barnacle Textur (2026-12-13):** `UES0206_abledo.dds` -> `UES0206_Albedo.dds`.
+- **Barnacle Emitter (2026-12-13):** Spieler-Befund "der Emitter ist nicht da" bei der Detonation.
+  `MineDetonation` in `NavyRebalance\units\UES0206\UES0206_Script.lua` nutzt jetzt die sechs
+  BlackOps-Minen-Emitter aus `NavyRebalance\effects\emitters\` (Pfad `/mods/navyrebalance/effects/emitters/`,
+  Kopie aus `doc.claude\_Altlasten\UEF_trans_men\effects\Emitters\`, dort Teil von
+  `NavalMineHit01` in `BlackOpsEffectTemplates.lua` Z. 237-247), Skalierung 2.0. Die
+  Blasen-Emitter (`underwater_bubbles_01`, `underwater_vent_bubbles_02`) sind durch
+  `underwater_idle_bubbles_01` ersetzt, der im Repo 16-mal genutzt wird. **Ungeprueft:**
+  welche der alten Basis-Emitter in `$SRC\effects` fehlen - die Emitter-Dateien selbst
+  verweisen nur auf Basistexturen unter `/textures/particles/` (TODO).
 - **Turtle:** `desktop.ini` und eine leere `UEF T3 Anti-navy Installation.txt` nicht
   uebernommen (lagen schon im BattlePack-Original).
 

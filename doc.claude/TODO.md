@@ -52,6 +52,20 @@ muss diese Einheiten erst erforschen.
 - [ ] **Lobby-Test:** erscheinen die 8 Vorlagen-Fraktionen mit Icon und Tooltip? Zeigt die Lobby PNG statt DDS?
       Ungeprueft.
 
+### NavyRebalance (`mods\NavyRebalance.md`)
+
+- [ ] **Barnacle-Emitter pruefen (2026-12-13):** in `LOUD\gamedata.entpackt` bzw. `$FA\gamedata.entpackt\effects`
+      nachsehen, welche der alten Emitter (`destruction_underwater_explosion_flash_01/02`, `water_splash_plume_01/02`,
+      `water_splash_ripples_ring_01/02`, `underwater_bubbles_01`, `underwater_vent_bubbles_02`) fehlen, und ob
+      `underwater_idle_bubbles_01_emit.bp` existiert. Dann Mine im Spiel zuenden, Effekt und Groesse (Skalierung 2.0)
+      ansehen, `LOUD.log` auf Emitter-Warnungen pruefen. `underwater_vent_bubbles_02` nutzt auch
+      `T4UnitAdditions\units\UEL0402\UEL0402_Script.lua`. Ungeprueft.
+- [ ] **Barnacle-Absturz pruefen (2026-12-13):** Mine legen, Gegner drueberfahren lassen. Erwartet: eine Explosion,
+      Mine weg, im Log keine `ues0206::CreateProjectile`-Flut, kein `Can't find texture .../ues0206_albedo.dds`.
+      Ungeprueft: ob die Klassen-Methode `Suicide.OnFire` (Effekte, `AlreadyDetonated`) in LOUDs Waffen-States
+      ueberhaupt aufgerufen wird.
+- [ ] **4DC-Original meldet** (optional): gleicher Fehler in `4D-CompatabilityPack\mods\4DC\units\UES0206\UES0206_unit.bp`.
+
 ### T4UnitAdditions (`mods\T4UnitAdditions.md`)
 
 - [ ] **TESTLAUF `T4UnitAdditions`** - Pruefliste in `mods\T4UnitAdditions.md` Abschnitt 12. Erstmals mit

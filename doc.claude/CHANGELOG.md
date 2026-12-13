@@ -1,3 +1,22 @@
+## 2026-12-13 - NavyRebalance: Barnacle-Mine - Absturz (out of memory), Textur, Emitter
+
+- **Anlass:** Spieler-Befund "der Emitter ist nicht da" und `LOUD.log` vom 13.12.: 3,34 Mio. Zeilen
+  `ues0206::CreateProjectile: no projectile blueprint, doing instahit instead.` in einem Tick (ab Tick ~74528),
+  dann `Lua allocation ... failed`, `out of memory`, Absturz.
+- **Ursache:** Waffe `Suicide` ohne `RackBones`. `LOUD\gamedata\lua\lua\sim\defaultweapons.lua` (Git-LOUD,
+  Z. 1230 `TotalRacksOnWeapon = LOUDGETN(RackBones) or 1` ergibt 0; Z. 1260 `while CurrentRackNumber <= numRackFiring`;
+  Z. 1421 erhoeht nur bei `CurrentRackNumber <= TotalRacksOnWeapon`) -> Endlosschleife ohne Wait. `KamikazeWeapon.OnWeaponFired`
+  (Z. 1773, `unit:Kill()`) wird nie erreicht.
+- **Fix:** `NavyRebalance\units\UES0206\UES0206_unit.bp` - `RackBones`, `ProjectileId` NullShell, `ProjectileLifetime`
+  wie `LOUD\gamedata\units\units\XRL0302\XRL0302_unit.bp` Z. 180-185 (Fire Beetle).
+- **Textur:** `UES0206_abledo.dds` -> `UES0206_Albedo.dds` (Tippfehler; Log: `Can't find texture .../ues0206_albedo.dds`).
+- **Neu:** `NavyRebalance\effects\emitters\` mit 6 `naval_mine_*_emit.bp` (Kopie aus
+  `doc.claude\_Altlasten\UEF_trans_men\effects\Emitters\`, unveraendert).
+- **Geaendert:** `NavyRebalance\units\UES0206\UES0206_Script.lua` - `MineDetonation` nutzt die eigenen Emitter
+  (Skalierung 2.0); Blasen-Emitter in `MineDetonation` und `DiveEffects` auf `underwater_idle_bubbles_01`.
+- **Doku:** `mods\NavyRebalance.md` Abschnitt 3 und 6; `TODO.md`.
+- **Getestet:** nein. Basis-Emitter in `$SRC` nicht geprueft (kein Zugriff in dieser Sitzung).
+
 ## 2026-11-13 - Nomads: vier Fehler aus Testlauf 3 behoben
 
 - **Quelle:** LOUD.log eines Mitspielers (13.11. 11:19); Auswertung `mods\Nomads.md` Abschnitt 11, Testlauf 3.
