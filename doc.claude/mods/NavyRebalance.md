@@ -114,7 +114,7 @@ Muster: die strategischen U-Boote sind per Sonar aufspuerbar.
 |---|---|
 | XSS0303 Iavish | Hauptwaffe 750 -> 800, Reichweite 176 -> 195; Waffe 2 `CannotAttackGround = true` (Flak-Buff: bleibt) |
 | UES0401 Atlantis | Waffe 1 Schaden 350 -> 450, Reichweite 64 -> 75, Feuerrate 1 -> 2 (Flak-Buff: bleibt) |
-| XES0102 Cooper | Torpedo 270 -> 540 (Colin) -> **350** (Paul 2026-12-13), Reichweite 880 m -> **1 km** (`MaxRadius` 44 -> 50; Torpedo reicht in 6,8 s ~68) |
+| XES0102 Cooper | Torpedo 270 -> **540** (Colin), Reichweite 880 m -> **1 km** (`MaxRadius` 44 -> 50; Torpedo reicht in 6,8 s ~68; Paul 2026-12-13). Wasserbombe (AoE, `DamageRadius` 2,5) 75 -> **350** (Paul 2026-12-13), DPS ~25 -> ~117 |
 
 ### 5.5 Seefestung, Reparaturschiff, Mine
 
