@@ -6,7 +6,7 @@
   `MineStructureUnit.Suicide` in `LOUD\gamedata\lua\lua\defaultunits.lua` Z. 4931-5030 (Git-LOUD), das auch die
   BrewLAN-Minen nutzen. `OnDamage` loest direkt ueber `OnWeaponFired` aus statt `FireWeapon()`; Schutz gegen
   Doppelausloesung ueber `unit.Detonated`. Explosions-Emitter per `CreateEmitterAtBone(-2)` statt angehaengt.
-- **Getestet:** nein. Lua-Syntax geprueft.
+- **Getestet:** ja (Paul, 2026-12-13): Minen explodieren.
 
 ## 2026-12-13 - NavyRebalance: Barnacle-Mine - Absturz (out of memory), Textur, Emitter
 

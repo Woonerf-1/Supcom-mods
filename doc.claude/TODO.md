@@ -60,7 +60,7 @@ muss diese Einheiten erst erforschen.
       `underwater_idle_bubbles_01_emit.bp` existiert. Dann Mine im Spiel zuenden, Effekt und Groesse (Skalierung 2.0)
       ansehen, `LOUD.log` auf Emitter-Warnungen pruefen. `underwater_vent_bubbles_02` nutzt auch
       `T4UnitAdditions\units\UEL0402\UEL0402_Script.lua`. Ungeprueft.
-- [ ] **Barnacle-Absturz pruefen (2026-12-13):** Mine legen, Gegner drueberfahren lassen. Erwartet: eine Explosion,
+- [x] **Barnacle-Absturz pruefen (2026-12-13):** **Erledigt 2026-12-13 (Paul): Minen explodieren** (Stand 736750c). Mine legen, Gegner drueberfahren lassen. Erwartet: eine Explosion,
       Mine weg, im Log keine `ues0206::CreateProjectile`-Flut, kein `Can't find texture .../ues0206_albedo.dds`.
       Seit 2. Fix: Waffe nach `MineStructureUnit`-Muster. Ungeprueft: ob die Mine auf Sub-Ebene Ueberwasser-Schiffe
       erfasst (`FireTargetLayerCapsTable`, `MaxRadius` 3). Falls weiter keine Explosion: neues `LOUD.log` schicken.
