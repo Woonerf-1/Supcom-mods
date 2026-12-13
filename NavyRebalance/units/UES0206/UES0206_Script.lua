@@ -153,10 +153,8 @@ ues0206 = Class(TSubUnit) {
                 emitter:ScaleEmitter(2.0)
             end
         end
-        emitter = CreateEmitterAtBone(self, -2, self.Army, '/effects/emitters/underwater_idle_bubbles_01_emit.bp')
-        if emitter then
-            emitter:ScaleEmitter(5.0)
-        end
+        -- KEIN underwater_idle_bubbles_01 hier: Dauer-Effekt (Kraftwerks-Leerlauf), losgeloest von der
+        -- zerstoerten Mine blieb er fuer immer stehen (Screenshot Paul 2026-12-13).
     end,
 }
 TypeClass = ues0206

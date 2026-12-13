@@ -1,3 +1,13 @@
+## 2026-12-13 - NavyRebalance: Barnacle - Blasen bleiben nicht mehr stehen
+
+- **Anlass:** Screenshot Paul: nach der Explosion bleibt ein Blasenfeld dauerhaft stehen.
+- **Ursache:** `MineDetonation` erzeugte `/effects/emitters/underwater_idle_bubbles_01_emit.bp` (Dauer-Effekt, sonst
+  Leerlauf-Effekt der Hydrocarbon-Kraftwerke) per `CreateEmitterAtBone`, also nicht an die Mine gebunden - er lief
+  endlos weiter.
+- **Geaendert:** `NavyRebalance\units\UES0206\UES0206_Script.lua` - dieser Emitter entfaellt in `MineDetonation`.
+  Die 6 `naval_mine_*`-Emitter haben `Lifetime` 1-15 s. `DiveEffects` (angehaengt, nach 2 s zerstoert) bleibt.
+- **Getestet:** nein. Lua-Syntax geprueft.
+
 ## 2026-12-13 - NavyRebalance: Barnacle - keine Kettenreaktion mehr
 
 - **Wunsch Paul:** Minen sollen sich nicht gegenseitig zerstoeren.
