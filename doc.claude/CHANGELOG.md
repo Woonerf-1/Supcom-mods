@@ -1,3 +1,14 @@
+## 2026-12-13 - Nomads: ACU-Upgrade-Slots wie LOUD
+
+- **Anlass:** Paul: Upgrade-Struktur der Nomads-Commander passt nicht zu LOUD. Beim Nomads-ACU lagen Bau-Kette und
+  Kanone beide auf `RCH` und schlossen sich aus; LOUD (`LOUD\gamedata\units\UEL0001\UEL0001_unit.bp`,
+  `XSL0001_unit.bp`) legt die Bau-Kette auf `LCH`, Waffe auf `RCH`.
+- **Geaendert** (`Nomads\units\XNL0001\XNL0001_unit.bp`): AdvancedEngineering, T3Engineering, T4Engineering (+Remove)
+  `RCH` -> `LCH`; MovementSpeedIncrease (+Remove) `LCH` -> `Command` (teilt sich den Slot mit Intel);
+  PowerArmor (+Remove) `LCH` -> `Back` (wie FAF-Nomads). AdvancedEngineering `BuildTime` 3000 -> 1500 wie LOUD.
+- **Nicht geaendert:** SCU XNL0301 (Entscheidung Paul). Sichtbare Knochen (`ShowBones`) bleiben wie sie sind.
+- **Getestet:** nein. Blueprint geladen, Slots geprueft.
+
 ## 2026-12-13 - Nomads: Orbital-Schlag (2 Stufen, Ziel, Folgen), XNB4305, Sounds
 
 - **ACU XNL0001** (`Nomads\units\XNL0001\XNL0001_unit.bp`): `BUILTBYTIER42COMMANDER NOMADS` in
