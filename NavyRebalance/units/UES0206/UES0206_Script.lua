@@ -35,6 +35,13 @@ ues0206 = Class(TSubUnit) {
                 end,
             },
 
+            -- LOUDs BareBonesWeapon.OnFire ruft CreateProjectile mit 8 Argumenten auf und bricht ab
+            -- ("expected 2 args, but got 8", defaultweapons.lua Z. 1834 im LOUD.log von Cobble123cutter).
+            -- Feuert die Engine OnFire ausserhalb des RackSalvoFireReadyState, direkt ausloesen.
+            OnFire = function(self)
+                self:OnWeaponFired()
+            end,
+
             OnWeaponFired = function(self)
 
                 local unit = self.unit
@@ -86,11 +93,11 @@ ues0206 = Class(TSubUnit) {
     
         if not self.Dead then
         
-            local effects = CreateAttachedEmitter(self, 'ues0206', self.Army, '/effects/emitters/underwater_idle_bubbles_01_emit.bp'):ScaleEmitter(1.0)
+            local effects = CreateAttachedEmitter(self, 'ues0206', self.Army, '/effects/emitters/underwater_idle_bubbles_01_emit.bp')
 
             WaitSeconds(2)
             
-            if not self.Dead then
+            if effects and not self.Dead then
                 effects:Destroy()
             end
         end
@@ -114,6 +121,13 @@ ues0206 = Class(TSubUnit) {
     end,
 
     OnDamage = function(self, instigator, amount, vector, damagetype)
+        -- Keine Kettenreaktion: Schaden von eigenen oder verbuendeten Minen (auch der eigenen Explosion)
+        -- wird ignoriert, sonst zerlegt eine Mine wegen DamageFriendly das ganze Minenfeld.
+        if IsUnit(instigator) and EntityCategoryContains(categories.MINE, instigator)
+            and IsAlly(self:GetArmy(), instigator:GetArmy()) then
+            return
+        end
+
         -- Detonate our mine should it be hit with damage greater then its current hitpoint total
         if IsUnit(instigator) and damagetype == 'Normal' then
             if amount >= self:GetHealth() and not self.Detonated then
@@ -130,10 +144,19 @@ ues0206 = Class(TSubUnit) {
         self:ShakeCamera(6, 2.0, 1.0, 2)
         -- Eigene Minen-Emitter (aus BlackOps), liegen in NavyRebalance/effects/emitters
         -- nicht angehaengt: die Mine wird direkt danach zerstoert
+        -- CreateEmitterAtBone gibt nil zurueck, wenn der Emitter fehlt -> vor ScaleEmitter pruefen,
+        -- sonst bricht OnWeaponFired ab und die Mine explodiert nicht.
+        local emitter
         for _, emit in MineDetonationEmitters do
-            CreateEmitterAtBone(self, -2, self.Army, emit):ScaleEmitter(2.0)
+            emitter = CreateEmitterAtBone(self, -2, self.Army, emit)
+            if emitter then
+                emitter:ScaleEmitter(2.0)
+            end
         end
-        CreateEmitterAtBone(self, -2, self.Army, '/effects/emitters/underwater_idle_bubbles_01_emit.bp'):ScaleEmitter(5.0)
+        emitter = CreateEmitterAtBone(self, -2, self.Army, '/effects/emitters/underwater_idle_bubbles_01_emit.bp')
+        if emitter then
+            emitter:ScaleEmitter(5.0)
+        end
     end,
 }
 TypeClass = ues0206

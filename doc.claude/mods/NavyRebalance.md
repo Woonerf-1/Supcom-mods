@@ -140,6 +140,8 @@ Muster: die strategischen U-Boote sind per Sonar aufspuerbar.
   Waffe jetzt nach LOUDs `MineStructureUnit.Suicide` (`LOUD\gamedata\lua\lua\defaultunits.lua` Z. 4931 ff.):
   `BareBonesWeapon`, `RackSalvoFireReadyState` ruft direkt `OnWeaponFired` -> Effekte, `DamageArea`, `Destroy`.
   `RackBones`/`ProjectileId` im Blueprint bleiben als Absicherung.
+- **Barnacle Kettenreaktion (2026-12-13):** `OnDamage` ignoriert Schaden von eigenen/verbuendeten Minen
+  (Kategorie `MINE`). Eigene Schiffe im Radius nehmen weiter Schaden (`DamageFriendly = true`).
 - **Barnacle Textur (2026-12-13):** `UES0206_abledo.dds` -> `UES0206_Albedo.dds`.
 - **Barnacle Emitter (2026-12-13):** Spieler-Befund "der Emitter ist nicht da" bei der Detonation.
   `MineDetonation` in `NavyRebalance\units\UES0206\UES0206_Script.lua` nutzt jetzt die sechs

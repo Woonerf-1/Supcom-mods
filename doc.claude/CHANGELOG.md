@@ -1,3 +1,25 @@
+## 2026-12-13 - NavyRebalance: Barnacle - keine Kettenreaktion mehr
+
+- **Wunsch Paul:** Minen sollen sich nicht gegenseitig zerstoeren.
+- **Geaendert:** `NavyRebalance\units\UES0206\UES0206_Script.lua` `OnDamage` - Schaden von eigenen oder
+  verbuendeten Einheiten der Kategorie `MINE` wird ignoriert (`EntityCategoryContains`, `IsAlly`, wie in
+  `LOUD\gamedata\lua\lua\sim\Unit.lua` Z. 6155). `DamageFriendly = true` bleibt: eigene Schiffe im Radius
+  nehmen weiter Schaden.
+- **Getestet:** nein. Lua-Syntax geprueft.
+
+## 2026-12-13 - NavyRebalance: Barnacle robust gegen fehlende Emitter, Desync-Ursache
+
+- **Anlass:** `LOUD.log` von Cobble123cutter aus der Partie mit Desync bei Beat 12401 (Tick 1240):
+  68x `Failed to create emitter ... naval_mine_water_splash_ripples_01_emit.bp`, danach
+  `ues0206_script.lua(134): attempt to call method 'ScaleEmitter' (a nil value)` - die Mine brach in
+  `OnWeaponFired` ab und explodierte nicht. Ausserdem `UnitWeapon:CreateProjectile ... expected 2 args, but got 8`
+  aus LOUDs `BareBonesWeapon.OnFire` (`defaultweapons.lua` Z. 1834).
+- **Desync-Ursache:** unterschiedliche Dateien. dirk.alpers: `Loaded 20 resources from mod at /mods/navyrebalance`,
+  Cobble123cutter: `Loaded 14 resources` - die 6 neuen Emitter fehlten bei ihm.
+- **Geaendert:** `NavyRebalance\units\UES0206\UES0206_Script.lua` - Emitter vor `ScaleEmitter` auf nil pruefen
+  (auch in `DiveEffects`); `Suicide.OnFire` ueberschrieben -> loest direkt aus statt `BareBonesWeapon.OnFire`.
+- **Getestet:** nein. Lua-Syntax geprueft.
+
 ## 2026-12-13 - NavyRebalance: Barnacle loest nicht aus -> Waffe nach LOUD-MineStructureUnit
 
 - **Anlass:** Test nach Commit 6ed61be (Screenshot Paul): gegnerisches Schiff faehrt ueber die Minen, keine Explosion.
@@ -6,7 +28,7 @@
   `MineStructureUnit.Suicide` in `LOUD\gamedata\lua\lua\defaultunits.lua` Z. 4931-5030 (Git-LOUD), das auch die
   BrewLAN-Minen nutzen. `OnDamage` loest direkt ueber `OnWeaponFired` aus statt `FireWeapon()`; Schutz gegen
   Doppelausloesung ueber `unit.Detonated`. Explosions-Emitter per `CreateEmitterAtBone(-2)` statt angehaengt.
-- **Getestet:** nein. Lua-Syntax geprueft.
+- **Getestet:** ja (Paul, 2026-12-13): Minen explodieren.
 
 ## 2026-12-13 - NavyRebalance: Barnacle-Mine - Absturz (out of memory), Textur, Emitter
 
