@@ -248,6 +248,9 @@ UnitBlueprint{
             "BUILTBYTIER2COMMANDER NOMADS",
             "BUILTBYTIER3COMMANDER NOMADS",
             "BUILTBYTIER4COMMANDER NOMADS",
+            -- XNB4305: ohne Eintrag hier hebt T4Engineering (BuildableCategoryAdds) nur eine Sperre auf,
+            -- die Engine laesst den Bau aber nie zu. Muster LOUD UEL0001 (alle Stufen in der Grundliste).
+            "BUILTBYTIER42COMMANDER NOMADS",
         },
         MaxBuildDistance = 10,
         NaturalProducer = true,
@@ -265,7 +268,7 @@ UnitBlueprint{
             
             BuildCostEnergy = 30000,
             BuildCostMass = 1500,
-            BuildTime = 3000,
+            BuildTime = 1500, -- wie LOUD UEL0001 (vorher 3000)
             BuildableCategoryAdds = "BUILTBYTIER2COMMANDER NOMADS",
             Icon = "aes",
             Name = "<LOC enhancements_0037>Tech 2 Engineering Suite",
@@ -273,7 +276,7 @@ UnitBlueprint{
             NewHealth = 2000,
             NewRegenRate = 15,
             ShowBones = { "BuildArm2" },
-            Slot = "RCH",
+            Slot = "LCH", -- LOUD-Struktur (vorher RCH)
             UpgradeEffectBones = {
                 "BuildBeam1",
                 "BuildBeam2",
@@ -293,7 +296,7 @@ UnitBlueprint{
                 "AdvancedEngineering",
                 "AdvancedEngineeringRemove",
             },
-            Slot = "RCH",
+            Slot = "LCH", -- LOUD-Struktur (vorher RCH)
         },
         Capacitor = {
             BuildCostEnergy = 24000,
@@ -461,7 +464,7 @@ UnitBlueprint{
                 "BuildArm2",
                 "BuildArm3",
             },
-            Slot = "LCH",
+            Slot = "Command", -- LOUD-Struktur (vorher LCH)
             AddSpeed = 2,
             AddAcc = 1.5,
             UpgradeEffectBones = {
@@ -486,7 +489,7 @@ UnitBlueprint{
                 "MovementSpeedIncrease",
                 "MovementSpeedIncreaseRemove",
             },
-            Slot = "LCH",
+            Slot = "Command", -- LOUD-Struktur (vorher LCH)
         },
         OrbitalBombardment = {
             BuildCostEnergy = 50000,
@@ -502,6 +505,38 @@ UnitBlueprint{
                 "Orbital Bombardment",
             },
             UpgradeUnitAmbientBones = { "Abb1" },
+        },
+        -- Stufe 2, wie FAF-Nomads (Paul 2026-12-13: wieder zwei Stufen). Masse wie bei Stufe 1 gegenueber FAF verdoppelt.
+        OrbitalBombardmentHeavy = {
+            BuildCostEnergy = 150000,
+            BuildCostMass = 6400,
+            BuildTime = 3000,
+            Icon = "hoa",
+            Name = "Heavy Orbital Bombardment",
+            Prerequisite = "OrbitalBombardment",
+            ShowBones = { "Orbital Bombardment" },
+            Slot = "Back",
+            UpgradeEffectBones = {
+                "ShoulderL",
+                "ElbowPTL",
+                "Orbital Bombardment",
+            },
+            UpgradeUnitAmbientBones = { "Abb1" },
+        },
+        OrbitalBombardmentHeavyRemove = {
+            BuildCostEnergy = 1,
+            BuildCostMass = 1,
+            BuildTime = 0.1,
+            HideBones = { "Orbital Bombardment" },
+            Icon = "hoa",
+            Name = "Heavy Orbital Bombardment Remove",
+            Prerequisite = "OrbitalBombardmentHeavy",
+            RemoveEnhancements = {
+                "OrbitalBombardment",
+                "OrbitalBombardmentHeavy",
+                "OrbitalBombardmentHeavyRemove",
+            },
+            Slot = "Back",
         },
         OrbitalBombardmentRemove = {
             BuildCostEnergy = 1,
@@ -530,7 +565,7 @@ UnitBlueprint{
 
 
             ShowBones = { "PowerArmor" },
-            Slot = "LCH",
+            Slot = "Back", -- LOUD-Struktur (vorher LCH)
             UpgradeEffectBones = {
                 "Chest",
                 "Locomotion",
@@ -550,7 +585,7 @@ UnitBlueprint{
                 "PowerArmor",
                 "PowerArmorRemove",
             },
-            Slot = "LCH",
+            Slot = "Back", -- LOUD-Struktur (vorher LCH)
         },
 
         ResourceAllocation = {
@@ -621,7 +656,7 @@ UnitBlueprint{
             NewRegenRate = 35,
             Prerequisite = "AdvancedEngineering",
             ShowBones = { "BuildArm3" },
-            Slot = "RCH",
+            Slot = "LCH", -- LOUD-Struktur (vorher RCH)
             UpgradeEffectBones = {
                 "ElbowL",
                 "BuildArm1",
@@ -645,7 +680,7 @@ UnitBlueprint{
                 "T3Engineering",
                 "T3EngineeringRemove",
             },
-            Slot = "RCH",
+            Slot = "LCH", -- LOUD-Struktur (vorher RCH)
         },
         
         
@@ -668,7 +703,7 @@ UnitBlueprint{
 			
             Prerequisite = 'T3Engineering',
 			
-            Slot = 'RCH',
+            Slot = "LCH", -- LOUD-Struktur (vorher RCH)
 			
 
 			
@@ -705,7 +740,7 @@ UnitBlueprint{
 				'T4EngineeringRemove',
             },
 			
-            Slot = 'RCH',
+            Slot = "LCH", -- LOUD-Struktur (vorher RCH)
         },
 
 

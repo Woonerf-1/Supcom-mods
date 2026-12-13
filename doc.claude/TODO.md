@@ -229,6 +229,11 @@ _Nichts offen._
       XNO0001), Spieloberflaeche baut sich auf, Capacitor-Balken im Skin der eigenen Fraktion; aus `NomadsRoot.scd`:
       Upgrade-Icons, Baumenue-Icons, Order-Icons der Faehigkeiten-Leiste, Strategie-Icons land1_aa_arty/
       land2_stunner/land3_armored.
+- [ ] **Testlauf Korrekturen 2026-12-13** (`mods\Nomads.md` 12): Orbital-Schlag Stufe 1/2 trifft den Klickpunkt,
+      mehrere Ziele nacheinander, Fregatte folgt dem ACU (Ursache des Nicht-Folgens **unbelegt**), 1 Ladung pro Schlag;
+      XNB4305 baubar; Sounds XNL0107 / ACU-Landung.
+- [ ] **Testlauf ACU-Slots** (`mods\Nomads.md` 12): Nomads-ACU kann Bau-Kette (links) und Kanone (rechts)
+      gleichzeitig haben; Tempo im Command-Slot, Power Armor auf dem Ruecken.
 - [ ] **Testlauf 4** (Korrekturen aus Testlauf 3, `mods\Nomads.md` 11): Nomads-Bodenplatten und Leuchteffekte
       sichtbar, Capacitor entladen ohne Buff-Fehler, T4-Ingenieur-Upgrade und dessen Entfernen, XNB0304 baut ohne
       Fehler. LoudDataPath beim Mitspieler weiterhin veraltet.

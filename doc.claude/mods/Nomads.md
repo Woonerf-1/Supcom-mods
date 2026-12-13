@@ -318,3 +318,17 @@ Behoben am 2026-11-13:
    nur noch an, wenn `IsValidBone` ihn findet; ohne Slider bricht `MovingArmsThread` sofort ab.
 
 Nicht untersucht: `AddLights: No light emitter bones specified` (Warnung), `woohoo is trying to cheat`.
+
+## 12. Korrekturen 2026-12-13 (Liste Paul, 8 Punkte)
+
+Details `CHANGELOG.md` (2026-12-13, Nomads). Stand:
+
+1. Tank Destroyer XNL0107 Schussgeraeusch -> LOUD-Cue `UELWeapon`/`UEL0201_Cannon_Sgl`. Erledigt, ungetestet.
+2. XNB4305 durch ACU baubar (`BUILTBYTIER42COMMANDER`). Erledigt, ungetestet.
+3. ACU-Upgrade-Slots wie LOUD: Bau-Kette links, Kanone rechts, Tempo -> Command, Power Armor -> Ruecken.
+   SCU bleibt (Paul). Erledigt, ungetestet.
+4. Transporter-Icons - laut Paul in Ordnung, entfaellt.
+5. Orbital-Schlag Ziel + Fregatte folgt - Queue-Fehler behoben (belegt), Folgen robuster (Ursache unbelegt).
+6. Zwei Stufen Orbital-Schlag wie FAF-Nomads - eingebaut, ungetestet.
+7. Taktik-U-Boot XNS0304 verlaesst die Fabrik nicht - Ursache nicht gefunden; Paul: nicht weiter verfolgen.
+8. ACU-Spawn-Sound (Meteor-Einschlag) -> LOUD-Cues. Erledigt, ungetestet.

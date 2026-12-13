@@ -168,7 +168,8 @@ UnitBlueprint{
         {
             AboveWaterTargetsOnly = true,
             Audio = {
-                Fire = Sound { Bank = 'NomadsWeapons', Cue = 'KineticCannon_Light_Muzzle', LodCutoff = 'Weapon_LodCutoff' },
+                -- vorher NomadsWeapons/KineticCannon_Light_Muzzle: viel zu laut (Paul 2026-12-13); Kanone des UEF-T1-Panzers UEL0201
+                Fire = Sound { Bank = 'UELWeapon', Cue = 'UEL0201_Cannon_Sgl', LodCutoff = 'Weapon_LodCutoff' },
             },
             BallisticArc = "RULEUBA_LowArc",
             CollideFriendly = false,

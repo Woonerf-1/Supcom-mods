@@ -64,20 +64,19 @@ NIFOrbitalBombardmentWeapon = Class(DefaultProjectileWeapon) {
         '/effects/emitters/cannon_muzzle_smoke_11_emit.bp',
     },
 
-    --Remove queue item after firing weapon.
-    RackSalvoFiringState = State(DefaultProjectileWeapon.RackSalvoFiringState) {
-        Main = function(self)
-            DefaultProjectileWeapon.RackSalvoFiringState.Main(self)
-            table.remove(self.unit.OrbitalBombardmentQueue,1)
-        end,
-    },
+    -- LOUD-Fix: das fruehere RackSalvoFiringState-Override (table.remove nach dem Feuern) entfernt.
+    -- In LOUD lief der Code nach Main() nie (ChangeState zerstoert den Thread). Die Queue wird
+    -- jetzt in XNO0001.OrbitalBombardmentThread vor dem Feuern geleert.
 
     --allow setting the launcher to a unit other than the weapons owner, so any veterancy is passed to it instead.
     ---@param self NIFOrbitalBomardmentWeapon
     ---@param bone any
     CreateProjectileForWeapon = function(self, bone)
         local proj = DefaultProjectileWeapon.CreateProjectileForWeapon(self, bone)
-        proj.Launcher = self.unit.AssignedUnit or proj.Launcher
+        if proj then
+            proj.Launcher = self.unit.AssignedUnit or proj.Launcher
+        end
+        return proj
     end,
 }
 

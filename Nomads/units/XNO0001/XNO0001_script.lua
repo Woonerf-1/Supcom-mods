@@ -30,12 +30,18 @@ xno0001 = Class(NOrbitUnit, NCommandFrigateUnit) {
         self.OrbitalStrikeCurWepTarget = {}
         self.OrbitalStrikeDbKey = {}
         self.OrbitalSpawnQueue = {}
+        -- LOUD-Fix: Queue pro Fregatte (war Klassenfeld = von allen Fregatten aller Spieler geteilt)
+        self.OrbitalBombardmentQueue = {}
         self:Landing(false)
     end,
 
     LandingThread = function(self, EnableThrusters)
+        -- LOUD-Fix: Folgen nicht mehr vom Ende der Landeanimation abhaengig machen
+        -- (WaitFor(LaunchAnim) kann haengen -> Fregatte folgte nie). Eigener Thread.
+        if not self.MovementThreadHandle then
+            self.MovementThreadHandle = self:ForkThread(self.MovementThread)
+        end
         NCommandFrigateUnit.LandingThread(self, EnableThrusters)
-        self.MovementThread(self) --after landing enable following its target
     end,
 
 -- =========================================================================================
@@ -77,9 +83,14 @@ xno0001 = Class(NOrbitUnit, NCommandFrigateUnit) {
     end,
     
     OrbitalBombardmentThread = function(self)
+        -- LOUD-Fix: Eintrag VOR dem Feuern entnehmen. Das table.remove im RackSalvoFiringState
+        -- der Waffe lief in LOUD nie (ChangeState beendet den Thread) -> Queue wurde nie leer,
+        -- Fregatte schoss immer wieder auf das erste Ziel.
         while table.getn(self.OrbitalBombardmentQueue) > 0 do
-            self:LaunchOrbitalStrike(self.OrbitalBombardmentQueue[1][1], self.OrbitalBombardmentQueue[1][2])
-            WaitSeconds(0.1)
+            local entry = table.remove(self.OrbitalBombardmentQueue, 1)
+            local wait = self:LaunchOrbitalStrike(entry[1], entry[2])
+            -- LOUD: OnFire wirkt nur im IdleState -> Salve abwarten, sonst geht das naechste Ziel verloren
+            WaitSeconds(wait or 0.1)
         end
         self.BombardmentThread = nil
     end,
@@ -89,8 +100,11 @@ xno0001 = Class(NOrbitUnit, NCommandFrigateUnit) {
         if HeavyBombardment then weaponLabel = 'OrbitalMissileLauncherHeavy' end
         
         local weapon = self:GetWeaponByLabel(weaponLabel)
+        if not weapon then return 0.1 end
         weapon:SetTargetGround( targetPosition )
         weapon:OnFire()
+        local bp = weapon:GetBlueprint()
+        return (bp.MuzzleSalvoSize or 1) * (bp.MuzzleSalvoDelay or 0) + 1 / (bp.RateOfFire or 1) + 0.5
     end,
 
 -- =========================================================================================
@@ -214,7 +228,11 @@ xno0001 = Class(NOrbitUnit, NCommandFrigateUnit) {
 -- movement behaviour
 
     MovementThread = function(self)
-        while self and not self:BeenDestroyed() do
+        WaitSeconds(5) -- Landung abwarten
+        while self and not self:BeenDestroyed() and not self.Dead do
+            if self.UnitToFollow and (self.UnitToFollow.Dead or self.UnitToFollow:BeenDestroyed()) then
+                self.UnitToFollow = nil
+            end
             if self.UnitToFollow then
                 self.MovementLocation = self.UnitToFollow:GetPosition()
             elseif not self.MovementLocation then
@@ -228,7 +246,7 @@ xno0001 = Class(NOrbitUnit, NCommandFrigateUnit) {
                 IssueMove({self}, self.MovementLocation)
             end
             
-            WaitSeconds(3)
+            WaitSeconds(1) -- LOUD: war 3 s, Fregatte hing zu weit hinterher
         end
     end,
 
