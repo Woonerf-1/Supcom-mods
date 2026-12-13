@@ -121,6 +121,13 @@ ues0206 = Class(TSubUnit) {
     end,
 
     OnDamage = function(self, instigator, amount, vector, damagetype)
+        -- Keine Kettenreaktion: Schaden von eigenen oder verbuendeten Minen (auch der eigenen Explosion)
+        -- wird ignoriert, sonst zerlegt eine Mine wegen DamageFriendly das ganze Minenfeld.
+        if IsUnit(instigator) and EntityCategoryContains(categories.MINE, instigator)
+            and IsAlly(self:GetArmy(), instigator:GetArmy()) then
+            return
+        end
+
         -- Detonate our mine should it be hit with damage greater then its current hitpoint total
         if IsUnit(instigator) and damagetype == 'Normal' then
             if amount >= self:GetHealth() and not self.Detonated then

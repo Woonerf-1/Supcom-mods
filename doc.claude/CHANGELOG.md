@@ -1,3 +1,12 @@
+## 2026-12-13 - NavyRebalance: Barnacle - keine Kettenreaktion mehr
+
+- **Wunsch Paul:** Minen sollen sich nicht gegenseitig zerstoeren.
+- **Geaendert:** `NavyRebalance\units\UES0206\UES0206_Script.lua` `OnDamage` - Schaden von eigenen oder
+  verbuendeten Einheiten der Kategorie `MINE` wird ignoriert (`EntityCategoryContains`, `IsAlly`, wie in
+  `LOUD\gamedata\lua\lua\sim\Unit.lua` Z. 6155). `DamageFriendly = true` bleibt: eigene Schiffe im Radius
+  nehmen weiter Schaden.
+- **Getestet:** nein. Lua-Syntax geprueft.
+
 ## 2026-12-13 - NavyRebalance: Barnacle robust gegen fehlende Emitter, Desync-Ursache
 
 - **Anlass:** `LOUD.log` von Cobble123cutter aus der Partie mit Desync bei Beat 12401 (Tick 1240):
