@@ -1,3 +1,16 @@
+## 2026-12-13 - NavyRebalance: Barnacle robust gegen fehlende Emitter, Desync-Ursache
+
+- **Anlass:** `LOUD.log` von Cobble123cutter aus der Partie mit Desync bei Beat 12401 (Tick 1240):
+  68x `Failed to create emitter ... naval_mine_water_splash_ripples_01_emit.bp`, danach
+  `ues0206_script.lua(134): attempt to call method 'ScaleEmitter' (a nil value)` - die Mine brach in
+  `OnWeaponFired` ab und explodierte nicht. Ausserdem `UnitWeapon:CreateProjectile ... expected 2 args, but got 8`
+  aus LOUDs `BareBonesWeapon.OnFire` (`defaultweapons.lua` Z. 1834).
+- **Desync-Ursache:** unterschiedliche Dateien. dirk.alpers: `Loaded 20 resources from mod at /mods/navyrebalance`,
+  Cobble123cutter: `Loaded 14 resources` - die 6 neuen Emitter fehlten bei ihm.
+- **Geaendert:** `NavyRebalance\units\UES0206\UES0206_Script.lua` - Emitter vor `ScaleEmitter` auf nil pruefen
+  (auch in `DiveEffects`); `Suicide.OnFire` ueberschrieben -> loest direkt aus statt `BareBonesWeapon.OnFire`.
+- **Getestet:** nein. Lua-Syntax geprueft.
+
 ## 2026-12-13 - NavyRebalance: Barnacle loest nicht aus -> Waffe nach LOUD-MineStructureUnit
 
 - **Anlass:** Test nach Commit 6ed61be (Screenshot Paul): gegnerisches Schiff faehrt ueber die Minen, keine Explosion.

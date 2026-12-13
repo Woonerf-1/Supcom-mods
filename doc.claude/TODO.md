@@ -64,6 +64,9 @@ muss diese Einheiten erst erforschen.
       Mine weg, im Log keine `ues0206::CreateProjectile`-Flut, kein `Can't find texture .../ues0206_albedo.dds`.
       Seit 2. Fix: Waffe nach `MineStructureUnit`-Muster. Ungeprueft: ob die Mine auf Sub-Ebene Ueberwasser-Schiffe
       erfasst (`FireTargetLayerCapsTable`, `MaxRadius` 3). Falls weiter keine Explosion: neues `LOUD.log` schicken.
+- [ ] **Mehrspieler-Test Barnacle (2026-12-13):** alle Spieler auf demselben Stand (im Log je Spieler
+      `Loaded 20 resources from mod at /mods/navyrebalance`). Pruefen: kein Desync, keine `ScaleEmitter`-
+      oder `CreateProjectile`-Fehler. Ungeprueft.
 - [ ] **4DC-Original meldet** (optional): gleicher Fehler in `4D-CompatabilityPack\mods\4DC\units\UES0206\UES0206_unit.bp`.
 
 ### T4UnitAdditions (`mods\T4UnitAdditions.md`)
