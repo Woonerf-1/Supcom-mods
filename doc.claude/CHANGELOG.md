@@ -1,3 +1,29 @@
+## 2026-12-13 - Nomads: Orbital-Schlag (2 Stufen, Ziel, Folgen), XNB4305, Sounds
+
+- **ACU XNL0001** (`Nomads\units\XNL0001\XNL0001_unit.bp`): `BUILTBYTIER42COMMANDER NOMADS` in
+  `Economy.BuildableCategory` (wie LOUD UEL0001: alle Stufen in der Grundliste) -> XNB4305 baubar.
+  Neue Enhancements `OrbitalBombardmentHeavy` (E 150000, M 6400, Zeit 3000, Icon `hoa`, Voraussetzung
+  `OrbitalBombardment`) und `OrbitalBombardmentHeavyRemove` - zwei Stufen wie FAF-Nomads.
+- **Fregatte XNO0001** (`..._unit.bp`): Stufe 1 `OrbitalMissileLauncher` Salve 6 -> 2, neue Waffe
+  `OrbitalMissileLauncherHeavy` (Salve 8) aus FAF-Nomads.
+- **Falsches Ziel:** `NIFOrbitalBombardmentWeapon` (`Nomads\lua\nomadsweapons.lua`) entfernte den Queue-Eintrag
+  nach `RackSalvoFiringState.Main` - in LOUD laeuft Code danach nie (`ChangeState` zerstoert den alten Thread,
+  `LOUD\gamedata\lua\lua\system\class.lua` Z. 342-384). Queue wurde nie leer, Fregatte schoss immer auf das
+  erste Ziel. Jetzt: Queue pro Fregatte (`OnCreate`, vorher Klassenfeld = global geteilt), Eintrag wird vor dem
+  Feuern entnommen, danach wird die Salve abgewartet (LOUD-`OnFire` wirkt nur im `IdleState`,
+  `defaultweapons.lua` Z. 921). `CreateProjectileForWeapon` gibt das Projektil zurueck.
+- **Stufe 2 Zielwaffe:** `TargetFinder` hat `EnabledByEnhancement = "OrbitalBombardment"`; LOUDs
+  `SetWeaponEnabled` (`weapon.lua` Z. 852-923) aktiviert nur bei genau dieser Enhancement. Override in
+  `XNL0001_script.lua` laesst sie auch mit `OrbitalBombardmentHeavy` zu.
+- **Munition doppelt abgezogen:** `OrbitalStrikeTargets` zog 1 Ladung ab, LOUDs RackSalvoFiringState bei
+  `CountedProjectile` noch einmal (`defaultweapons.lua` Z. 1376-1385). Abzug im Skript entfernt.
+- **Folgen:** `MovementThread` startete erst nach `WaitFor(LaunchAnim)` am Ende der Landung - jetzt eigener Thread
+  (5 s Wartezeit), Takt 3 s -> 1 s, toter Verfolgter wird verworfen. `SetOrbitalBombardEnabled(false)` setzt
+  `SetMovementTarget(false)` wie FAF; fehlt die Fregatte, wird sie gesucht/erzeugt. **Ursache nicht belegt.**
+- **Sounds:** XNL0107 Kanone -> `UELWeapon`/`UEL0201_Cannon_Sgl`; ACU-Meteor-Einschlag -> `Impacts`/
+  `UEF_Expl_Med_Impact` bzw. `Impact_Water_Splash_UEF`.
+- **Getestet:** nein. Lua-Syntax aller Dateien geprueft, Blueprints geladen.
+
 ## 2026-12-13 - NavyRebalance: Balance Turtle, Yathsou, Cooper (Paul)
 
 - **WEB0404 Turtle** (`NavyRebalance\units\WEB0404\WEB0404_unit.bp`): 4 Gauss-Kanonen (TDFGauss04, wie Fatboy UEL0401)

@@ -5,19 +5,22 @@ ProjectileBlueprint {
             Cue = 'MeteorFlightLoop',
             LodCutoff = 'DefaultLodCutoff',
         },
+        -- vorher NomadsMisc/MeteorImpactTerrain: viel zu laut (Paul 2026-12-13); LOUD-Cue wie UEF-Projektile
         Impact = Sound {
-            Bank = 'NomadsMisc',
-            Cue = 'MeteorImpactTerrain',
+            Bank = 'Impacts',
+            Cue = 'UEF_Expl_Med_Impact',
             LodCutoff = 'DefaultLodCutoff',
         },
+        -- vorher NomadsMisc/MeteorImpactTerrain: viel zu laut (Paul 2026-12-13); LOUD-Cue wie UEF-Projektile
         ImpactTerrain = Sound {
-            Bank = 'NomadsMisc',
-            Cue = 'MeteorImpactTerrain',
+            Bank = 'Impacts',
+            Cue = 'UEF_Expl_Med_Impact',
             LodCutoff = 'DefaultLodCutoff',
         },
+        -- vorher NomadsMisc/MeteorImpactUnderWater: viel zu laut (Paul 2026-12-13); LOUD-Cue wie UEF-Projektile
         ImpactUnderWater = Sound {
-            Bank = 'NomadsMisc',
-            Cue = 'MeteorImpactUnderWater',
+            Bank = 'Impacts',
+            Cue = 'Impact_Water_Splash_UEF',
             LodCutoff = 'DefaultLodCutoff',
         },
         ImpactWater = Sound {

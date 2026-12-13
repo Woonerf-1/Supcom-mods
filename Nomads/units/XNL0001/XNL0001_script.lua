@@ -84,7 +84,23 @@ XNL0001 = Class(ACUUnit) {
 
 
         DeathWeapon = Class(DeathNuke) {},
-        TargetFinder = Class(NIFTargetFinderWeapon) {},
+        TargetFinder = Class(NIFTargetFinderWeapon) {
+            -- LOUD-Fix: Blueprint hat EnabledByEnhancement='OrbitalBombardment'. LOUDs
+            -- SetWeaponEnabled aktiviert dann nur, wenn genau diese Enhancement im Slot steckt.
+            -- Nach dem Upgrade auf OrbitalBombardmentHeavy waere die Waffe tot -> hier erlauben.
+            SetWeaponEnabled = function(self, enable)
+                if enable and self.unit:HasEnhancement('OrbitalBombardmentHeavy') then
+                    if not self.WeaponIsEnabled then
+                        self:SetEnabled(true)
+                        self.WeaponIsEnabled = true
+                        if self.OnEnableWeapon then self:OnEnableWeapon() end
+                        ChangeState(self, self.IdleState)
+                    end
+                    return
+                end
+                NIFTargetFinderWeapon.SetWeaponEnabled(self, enable)
+            end,
+        },
     },
 
     init = function(self)
@@ -790,7 +806,8 @@ XNL0001 = Class(ACUUnit) {
         if self.OrbitalUnit then
             for _, location in targetPositions do
                 if self:GetTacticalSiloAmmoCount() > 0 then
-                    self:RemoveTacticalSiloAmmo(1)
+                    -- LOUD-Fix: kein RemoveTacticalSiloAmmo hier - LOUDs RackSalvoFiringState zieht bei
+                    -- CountedProjectile schon 1 ab (sonst kostete jeder Schlag 2 Ladungen)
                     self.OrbitalUnit:OnGivenNewTarget(location, heavyBombardment)
                 else
                     WARN('Nomads: Ordered Orbital Bombardment ability on unit with no ammo in storage - aborting launch.')
@@ -802,10 +819,16 @@ XNL0001 = Class(ACUUnit) {
     SetOrbitalBombardEnabled = function(self, condition)
         -- remove the brain:SetUnitSpecialAbility calls entirely
         self.Sync.OrbitalBombardEnabled = (true == condition)
-        if condition then
-            self.OrbitalUnit:SetMovementTarget(self)
-        else
-
+        if not self.OrbitalUnit or self.OrbitalUnit.Dead then
+            self.OrbitalUnit = nil
+            self:GetOrbitalUnit()
+        end
+        if self.OrbitalUnit then
+            if condition then
+                self.OrbitalUnit:SetMovementTarget(self)
+            else
+                self.OrbitalUnit:SetMovementTarget(false) -- wie FAF
+            end
         end
     end,
 

@@ -248,6 +248,9 @@ UnitBlueprint{
             "BUILTBYTIER2COMMANDER NOMADS",
             "BUILTBYTIER3COMMANDER NOMADS",
             "BUILTBYTIER4COMMANDER NOMADS",
+            -- XNB4305: ohne Eintrag hier hebt T4Engineering (BuildableCategoryAdds) nur eine Sperre auf,
+            -- die Engine laesst den Bau aber nie zu. Muster LOUD UEL0001 (alle Stufen in der Grundliste).
+            "BUILTBYTIER42COMMANDER NOMADS",
         },
         MaxBuildDistance = 10,
         NaturalProducer = true,
@@ -502,6 +505,38 @@ UnitBlueprint{
                 "Orbital Bombardment",
             },
             UpgradeUnitAmbientBones = { "Abb1" },
+        },
+        -- Stufe 2, wie FAF-Nomads (Paul 2026-12-13: wieder zwei Stufen). Masse wie bei Stufe 1 gegenueber FAF verdoppelt.
+        OrbitalBombardmentHeavy = {
+            BuildCostEnergy = 150000,
+            BuildCostMass = 6400,
+            BuildTime = 3000,
+            Icon = "hoa",
+            Name = "Heavy Orbital Bombardment",
+            Prerequisite = "OrbitalBombardment",
+            ShowBones = { "Orbital Bombardment" },
+            Slot = "Back",
+            UpgradeEffectBones = {
+                "ShoulderL",
+                "ElbowPTL",
+                "Orbital Bombardment",
+            },
+            UpgradeUnitAmbientBones = { "Abb1" },
+        },
+        OrbitalBombardmentHeavyRemove = {
+            BuildCostEnergy = 1,
+            BuildCostMass = 1,
+            BuildTime = 0.1,
+            HideBones = { "Orbital Bombardment" },
+            Icon = "hoa",
+            Name = "Heavy Orbital Bombardment Remove",
+            Prerequisite = "OrbitalBombardmentHeavy",
+            RemoveEnhancements = {
+                "OrbitalBombardment",
+                "OrbitalBombardmentHeavy",
+                "OrbitalBombardmentHeavyRemove",
+            },
+            Slot = "Back",
         },
         OrbitalBombardmentRemove = {
             BuildCostEnergy = 1,
