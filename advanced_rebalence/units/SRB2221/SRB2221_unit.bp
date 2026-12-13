@@ -40,8 +40,6 @@ UnitBlueprint {
             '<LOC ability_aquatic>Aquatic',
             '<LOC ability_cloak>Cloaking',
             '<LOC ability_personalstealth>Personal Stealth',
-            '<LOC ability_radar>Radar',
-            '<LOC ability_sonar>Sonar',
             '<LOC ability_suicideweapon>Suicide Weapon',
         },
 		
