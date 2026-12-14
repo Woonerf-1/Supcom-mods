@@ -15,7 +15,7 @@ local  CreateBuildCubeThread = EffectUtil.CreateBuildCubeThread
 
 SEA0401 = Class(TAirUnit) {
 
-    BeamExhaustCruise = import( '/lua/game.lua' ).BrewLANLOUDPath() .. '/effects/emitters/brewlan_missile_exhaust_fire_beam_01_emit.bp',
+    -- BeamExhaustCruise entfernt: BrewLANLOUDPath() gibt in dieser Installation nil zurueck
     DestroyNoFallRandomChance = 1.1,
     DestructionPartsChassisToss = {'SEA0401',},
     EngineRotateBones = {'Engine_Body001', 'Engine_Body002','Engine_Body003', 'Engine_Body004',},
@@ -65,7 +65,7 @@ SEA0401 = Class(TAirUnit) {
 				
                 self.ExhaustEffects = EffectUtil.CreateBoneEffects( self.unit, 'GGun_Barrel_Muzzle', self.unit:GetArmy(), Effects.WeaponSteam01 )
 				
-                TDFPlasmaCannonWeapon.PlayFxRackSalvoChargeSequence(self)
+                TDFPlasmaCannonWeapon.PlayFxRackSalvoReloadSequence(self)
 				
             end,
 			
@@ -90,8 +90,10 @@ SEA0401 = Class(TAirUnit) {
 		
         -- create the engine thrust manipulators
         for key, value in self.EngineRotateBones do                                            --XMAX, XMIN,  YMAX, YMIN, ZMAX, ZMIN,TURNMULT, TURNSPEED
-            local thruster = CreateThrustController(self, "thruster", value):SetThrustingParam( -0.05, 0.05, -0.25, 0.25, -0.1, 0.1, 1.0,      0.25 )
-            self.Trash:Add(table.insert(self.EngineManipulators, thruster))
+            local thruster = CreateThrustController(self, "thruster", value)
+            thruster:SetThrustingParam( -0.05, 0.05, -0.25, 0.25, -0.1, 0.1, 1.0,      0.25 )
+            table.insert(self.EngineManipulators, thruster)
+            self.Trash:Add(thruster)
         end
 		
         self.EnginePropBones = {
