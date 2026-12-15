@@ -181,7 +181,7 @@ UnitBlueprint{
             SizeY = 2.35,
             SizeZ = 13,
         },
-        MaxAcceleration = 3,
+        MaxAcceleration = 1,
         MaxBrake = 3.2,
         MaxSpeed = 3.2,
         MaxSpeedReverse = 3,

@@ -206,7 +206,7 @@ UnitBlueprint{
         CatchUpAcc = 10,
         DragCoefficient = 0.2,
         Elevation = -1.5,
-        MaxAcceleration = 4,
+        MaxAcceleration = 1.5,
         MaxBrake = 4,
         MaxSpeed = 3.7,
         MaxSpeedReverse = 4,
