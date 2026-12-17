@@ -1,11 +1,10 @@
-local NomadsEffectTemplate = import('/mods/nomads/lua/nomadseffecttemplate.lua')
-local NEnergyCreationUnit = import('/mods/nomads/lua/nomadsunits.lua').NEnergyCreationUnit
+local NomadsEffectTemplate = import('/lua/nomadseffecttemplate.lua')
+local NEnergyCreationUnit = import('/lua/nomadsunits.lua').NEnergyCreationUnit
 
 
---- CNB1202 - verbessertes Hydrocarbon-Kraftwerk (Script wie XNB1102). Aktiv nur mit ImprovedHydrocarbonPowerPlants,
---- siehe hook\lua\system\Blueprints.lua und doc.claude\mods\Nomads.md.
----@class CNB1202 : NEnergyCreationUnit
-CNB1202 = Class(NEnergyCreationUnit) {
+--- Tech 1 Hydrocarbon Power Plant
+---@class XNB1102 : NEnergyCreationUnit
+XNB1102 = Class(NEnergyCreationUnit) {
 
     ActiveEffectBone = 'exhaust.001',
     ActiveEffectTemplateName = 'T1HydroPowerPlantSurface1',
@@ -14,7 +13,7 @@ CNB1202 = Class(NEnergyCreationUnit) {
     DestructionPartsLowToss = {'exhaust.001', 'exhaust.002', 'exhaust.003', 'exhaust.004', 'exhaust.005', },
     DestructionPartsChassisToss = { 0 },
 
-    ---@param self CNB1202
+    ---@param self XNB1102
     PlayActiveEffects = function(self)
         -- adding additional effects on top of the regular active effects
 
@@ -40,4 +39,4 @@ CNB1202 = Class(NEnergyCreationUnit) {
         return NEnergyCreationUnit.PlayActiveEffects(self)
     end,
 }
-TypeClass = CNB1202
+TypeClass = XNB1102

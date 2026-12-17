@@ -110,7 +110,7 @@ UnitBlueprint{
         Icon = "amph",
         SelectionPriority = 5,
         TechLevel = "RULEUTL_Basic",
-        UnitName = "<LOC cnb1302_name>Guenter",
+        UnitName = "<LOC cnb1302_name>Günter",
         UnitWeight = 1,
         UpgradesFrom = 'cnb1202',
 		UpgradesFromBase = 'xnb1102',
