@@ -14,7 +14,22 @@ Vermerk "Aufgeraeumt 2026-10-14" dabei.
 
 ## Dringend
 
-_Nichts offen._
+ **redestribute bi man Mod**
+
+- [ ] CNB →HCPP
+- [ ] SAB 4401 → square shields
+- [ ] SEA 0106 →Navy /air?
+- [ ] SEA 0401 → air if kept
+- [ ] SSB 3301 → Dynamic g meplay
+- [ ] WAB 0201 → Basegame revamp
+- [ ] XEA0002→ rm if nomads Base structure restored; commander upgrade: Intel probe/intel probe ADV. see if fixable
+
+**Bi-men**
+- [ ] Fix Shield
+**Airforce rebalance**
+
+- [ ] remove penetration figthers
+- [ ] remove ASF changes (Put Nomade asf to same level as well)
 
 ## Am Ende
 
