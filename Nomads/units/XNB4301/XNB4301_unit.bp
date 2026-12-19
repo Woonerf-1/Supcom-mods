@@ -91,7 +91,6 @@ UnitBlueprint{
         BuildRate = 40,
         BuildTime = 4000,
         MaintenanceConsumptionPerSecondEnergy = 600,
-        BuildableCategory = { "xnb4305"},
         RebuildBonusIds = { "xnb4301"},
     },
     Footprint = {

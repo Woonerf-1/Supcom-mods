@@ -108,6 +108,7 @@ UnitBlueprint{
             RULEUCC_RetaliateToggle = false,
             RULEUCC_Stop = false,
             RULEUCC_Transport = false,
+            RULEUCC_Pause = true,
         },
         FactionName = "Nomads",
         Icon = "land",

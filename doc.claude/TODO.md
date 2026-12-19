@@ -15,7 +15,7 @@ Vermerk "Aufgeraeumt 2026-10-14" dabei.
 # Dringend
 
 ## 1. Redistribute Bi-Men Mod
-
+(nicht so relevant aktuell)
 - [ ] `CNB` → `HCPP`
 - [ ] `SAB 4401` → Square Shields
 - [ ] `SEA 0106` → Navy / Air? (Zuordnung noch prüfen)
@@ -60,8 +60,8 @@ Relevanter Fehler:
 
 Das Unit-Script wird nicht korrekt geladen. Das Spiel fällt deshalb auf die Basisklasse `Unit` zurück.
 
-- [ ] Script-Fehler in `sea0401_script.lua` beheben.
-- [ ] Anschließend prüfen, ob die Unit wieder korrekt funktioniert.
+- [x] Script-Fehler in `sea0401_script.lua` beheben.
+- [x] Anschließend prüfen, ob die Unit wieder korrekt funktioniert.
 
 Fehlermeldung:
 
@@ -72,7 +72,7 @@ Falling back to 'Unit' in '/lua/sim/unit.lua'.
 
 ### Engineering Transporter
 
-- [ ] Upgrades der Engineering Transporter reparieren; aktuell funktionieren sie nicht wie vorgesehen.
+- [ ] Upgrades der Engineering Transporter reparieren; aktuell funktionieren sie nicht wie vorgesehen. Unit soll mehr health haben nachdem sie geupgradet wird sowas
 
 ## 5. Pause-Button / Upgrade-Verhalten
 
@@ -82,14 +82,13 @@ Falling back to 'Unit' in '/lua/sim/unit.lua'.
 ## 6. Beamber
 
 - [ ] Beamber darf nur unsichtbar werden, wenn es mindestens 3 Sekunden stillsteht.
-- [ ] Cooldown: 3 Sekunden.
-- [ ] Alle übrigen bisherigen Regeln bleiben unverändert.
+- [ ] Cooldown: 3 Sekunden. (Alle übrigen bisherigen Regeln bleiben unverändert.)
 
 ## 7. Upgrade-Bereinigung
 
 - [ ] T2 → T3 Energy Storage: Upgrade ergänzen bzw. prüfen.
-- [ ] T3 Shield Upgrade entfernen.
-- [ ] Kein T3 → T3 Stealth-Upgrade und keine entsprechenden Build-Upgrade-Sachen.
+- [x] T3 Shield Upgrade entfernen.
+- [x] Kein T3 → T3 Stealth-Upgrade und keine entsprechenden Build-Upgrade-Sachen.
 
 ## 8. Nova
 
