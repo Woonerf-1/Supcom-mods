@@ -12,24 +12,113 @@ Vermerk "Aufgeraeumt 2026-10-14" dabei.
 
 ---
 
-## Dringend
+# Dringend
 
- **redestribute bi man Mod**
+## 1. Redistribute Bi-Men Mod
 
-- [ ] CNB →HCPP
-- [ ] SAB 4401 → square shields
-- [ ] SEA 0106 →Navy /air?
-- [ ] SEA 0401 → air if kept
-- [ ] SSB 3301 → Dynamic g meplay
-- [ ] WAB 0201 → Basegame revamp
-- [ ] XEA0002→ rm if nomads Base structure restored; commander upgrade: Intel probe/intel probe ADV. see if fixable
+- [ ] `CNB` → `HCPP`
+- [ ] `SAB 4401` → Square Shields
+- [ ] `SEA 0106` → Navy / Air? (Zuordnung noch prüfen)
+- [ ] `SEA 0401` → Air, falls die Unit beibehalten wird
+- [ ] `SSB 3301` → Dynamic Gameplay
+- [ ] `WAB 0201` → Basegame Revamp
 
-**Bi-men**
-- [ ] Fix Shield
-**Airforce rebalance**
+## 2. Bi-Men
 
-- [ ] remove penetration figthers
-- [ ] remove ASF changes (Put Nomade asf to same level as well)
+- [ ] Shield-Funktion reparieren.
+- [ ] Prüfen und beheben, warum die Bi-Men-Units während des Transits beschädigt wurden.
+
+### SAB 4401 – Shield-Problem
+
+Das Schild `SAB4401` verhält sich nicht wie vorgesehen: Es generiert keine Schilde für umliegende Units.
+
+- [ ] Ursache prüfen. Vermutung: Es wird noch auf `Nomads-4-loud` zugegriffen.
+- [ ] Shield-Implementierung bzw. Kompatibilität mit der aktuellen LOUD-Version korrigieren.
+
+Relevanter Fehler:
+
+```text
+...\gamedata\lua.scd\lua\sim\unit.lua(5154): in function `OnShieldEnabled'
+...\gamedata\lua.scd\lua\shield.lua(545): in function <...\gamedata\lua.scd\lua\shield.lua:513>
+```
+
+## 3. Airforce Rebalance
+
+- [ ] Penetration Fighters entfernen.
+- [ ] Änderungen am ASF entfernen.
+- [ ] Nomads-ASF ebenfalls auf dasselbe Level wie die übrigen ASF setzen.
+
+## 4. Nomads – Units und Upgrades
+
+### XEA0002
+
+- [ ] `XEA0002` entfernen, falls die Nomads-Basisstruktur wiederhergestellt wird.
+- [ ] Commander-Upgrades prüfen: `Intel Probe` und `Intel Probe ADV`.
+- [ ] Prüfen, ob sich die Upgrade-Probleme beheben lassen.
+
+### SEA0401
+
+Das Unit-Script wird nicht korrekt geladen. Das Spiel fällt deshalb auf die Basisklasse `Unit` zurück.
+
+- [ ] Script-Fehler in `sea0401_script.lua` beheben.
+- [ ] Anschließend prüfen, ob die Unit wieder korrekt funktioniert.
+
+Fehlermeldung:
+
+```text
+Problems loading module '/mods/nomads-try_b4_ur_bi/units/sea0401/sea0401_script.lua'.
+Falling back to 'Unit' in '/lua/sim/unit.lua'.
+```
+
+### Engineering Transporter
+
+- [ ] Upgrades der Engineering Transporter reparieren; aktuell funktionieren sie nicht wie vorgesehen.
+
+## 5. Pause-Button / Upgrade-Verhalten
+
+- [ ] Sicherstellen, dass alle Units, die eine Pause-Funktion benötigen, einen Pause-Button haben. (storages speziell)
+- [ ] Das gilt ausdrücklich auch für Mass Storages, die Upgrades durchführen können.
+
+## 6. Beamber
+
+- [ ] Beamber darf nur unsichtbar werden, wenn es mindestens 3 Sekunden stillsteht.
+- [ ] Cooldown: 3 Sekunden.
+- [ ] Alle übrigen bisherigen Regeln bleiben unverändert.
+
+## 7. Upgrade-Bereinigung
+
+- [ ] T2 → T3 Energy Storage: Upgrade ergänzen bzw. prüfen.
+- [ ] T3 Shield Upgrade entfernen.
+- [ ] Kein T3 → T3 Stealth-Upgrade und keine entsprechenden Build-Upgrade-Sachen.
+
+## 8. Nova
+
+- [ ] Long-Range-Waffe reparieren: Sie soll auch dann feuern, wenn das Short-Range-Ziel bzw. die Short-Range-Waffe nicht in Reichweite ist.
+- [ ] Prüfen, warum die Long-Range-Waffe aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat.
+
+## 9. UI / Layout
+
+- [ ] UI-Layout korrigieren: Die Unit-UI sitzt zu tief, dadurch überlappen sich Elemente.
+```text
+warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3198): attempt to loop over field `?' (a nil value)
+         stack traceback:
+         	...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3198): in function `ConvertID'
+         	...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3222): in function `OnSelection'
+         	...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua(714): in function <...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua:664>
+         	...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua(1316): in function <...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua:1313>
+```
+- [ ] Abstände und Positionierung der UI-Elemente prüfen und so anpassen, dass Buttons, Icons und Tooltip-/Infobereiche nicht ineinanderlaufen.
+- [ ] Im Spiel mit verschiedenen Auflösungen bzw. UI-Skalierungen testen.
+
+## 10. Allgemeiner Test
+
+- [ ] Nach den Änderungen die betroffenen Nomads- und Bi-Men-Units im Spiel testen.
+- [ ] Insbesondere Shield-Erzeugung, Unit-Scripts, Upgrades, Pause-Verhalten und Waffenreichweiten prüfen.
+
+### Log-Kontext
+
+Im bereitgestellten LOUD-Startlog werden unter anderem die Mods `nomads`, `nomads-try_b4_ur_bi`, `squareshields`, `airforcerebalance`, `basegamerevamp`, `dynamicgameplay` und `navyrebalance` als gemountet aufgeführt. Das Startlog selbst enthält in dem bereitgestellten Ausschnitt keine weiteren konkreten Fehler zu den oben genannten Units.
+
 
 ## Am Ende
 
