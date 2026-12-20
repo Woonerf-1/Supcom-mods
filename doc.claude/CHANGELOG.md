@@ -24,6 +24,11 @@
   Enttarnen (Bewegung, Abheben, Schuss). Tarnschalter, Schuss- und Treibstoffregel wie bisher.
 - **UI**: `Nomads\hook\lua\ui\game\construction.lua` - `OnSelection` brach mit Nomads-Ingenieur ab
   (`construction.lua` Z. 3183-3198, Praefix-Tabelle ohne NOMADS).
+- **XNL0303 Raketen** (`Nomads\units\XNL0303\XNL0303_unit.bp`): Reichweite 45 (FAF: 20), aber `SlavedToBody` mit
+  `TurretYawRange` 20 - der Rumpf dreht nur zum Ziel der Hauptkanone (28), also feuerten die Raketen nie allein.
+  Jetzt `SlavedToBody = false`, `TurretYawRange` 180.
+- **NLandUnit** (`Nomads\lua\nomadsunits.lua`): `OnCmdrUpgradeStart`/`-Finished` wie bei den Transportern - Upgrades
+  von XNL0303 (Schild), XNL0305, XNL0402 brachen sonst ab.
 - **Getestet:** nein. Lua-Syntax aller Dateien geprueft.
 
 ## 2026-12-13 - Nomads: ACU-Upgrade-Slots wie LOUD

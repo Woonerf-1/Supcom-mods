@@ -322,7 +322,15 @@ NExperimentalAirTransportUnit = Class(NAirTransportUnit) {
 --  LAND UNITS
 ---------------------------------------------------------------
 ---@class NLandUnit : LandUnit
-NLandUnit = Class(LandUnit) {}
+NLandUnit = Class(LandUnit) {
+    -- LOUD-Fix: Unit.WorkingState ruft beide bei jedem Upgrade (LOUD\gamedata\lua\lua\sim\Unit.lua Z. 4650, 4674);
+    -- MobileUnit hat sie nicht -> Upgrades von XNL0303/XNL0305/XNL0402 brachen ab.
+    OnCmdrUpgradeStart = function(self)
+    end,
+
+    OnCmdrUpgradeFinished = function(self)
+    end,
+}
 
 
 ---------------------------------------------------------------

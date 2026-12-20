@@ -382,7 +382,7 @@ UnitBlueprint{
             RackSlavedToTurret = true,
             RangeCategory = "UWRC_IndirectFire",
             RateOfFire = 10/40, --10/integer interval in ticks
-            SlavedToBody = true,
+            SlavedToBody = false, -- LOUD-Fix: Reichweite 45 > Hauptkanone 28; der Rumpf dreht nur zum Kanonenziel -> Raketen feuerten nie allein
             SlavedToBodyArcRange = 20,
             TargetCheckInterval = 0.5,
             TargetPriorities = {
@@ -402,7 +402,7 @@ UnitBlueprint{
             TurretPitchRange = 15,
             TurretPitchSpeed = 60,
             TurretYaw = 0,
-            TurretYawRange = 20,
+            TurretYawRange = 180, -- frei schwenkbar (vorher 20, nur mit SlavedToBody sinnvoll)
             TurretYawSpeed = 60,
             Turreted = true,
             WeaponCategory = "Direct Fire",

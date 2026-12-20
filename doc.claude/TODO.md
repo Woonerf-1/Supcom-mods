@@ -97,8 +97,8 @@ warning: Error running lua script: ...liance\loud\bin\..\gamedata\lua.scd\lua\si
 
 ## 8. Unit firing
 
-- [ ] **Rückfrage: welche Einheit?** Long-Range-Waffe reparieren: Sie soll auch dann feuern, wenn das Short-Range-Ziel bzw. die Short-Range-Waffe nicht in Reichweite ist.
-- [ ] Prüfen, warum die Long-Range-Waffe aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat.
+- [x] (2026-12-20, XNL0303, ungetestet) Long-Range-Waffe reparieren: Sie soll auch dann feuern, wenn das Short-Range-Ziel bzw. die Short-Range-Waffe nicht in Reichweite ist.
+- [x] Prüfen, warum die Long-Range-Waffe aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat. **Ursache:** Raketen (Reichweite 45) waren `SlavedToBody` mit 20° Schwenkbereich; der Rumpf dreht nur zum Ziel der Hauptkanone (28).
 - [x] fix this error (2026-12-20: `self.Trash` in LOUD-Projektilen erst nach ForkThread vorhanden - `nomadsprojectiles.lua` legt ihn an)
 ```
 warning: Error running OnCreate script in Entity /mods/nomads/projectiles/ntacticalmissile2/ntacticalmissile2_proj.bp at 000020001C39D000: ...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(483): attempt to call method `Add' (a nil value)
