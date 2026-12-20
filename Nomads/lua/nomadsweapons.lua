@@ -507,6 +507,7 @@ TacticalMissileWeapon1 = Class(DefaultProjectileWeapon) {
         if bp.TrackTargetDelay then data.TrackTargetDelay = bp.TrackTargetDelay end
         if bp.TrackTargetProjectileVelocity then data.TrackTargetProjectileVelocity = bp.TrackTargetProjectileVelocity end
         proj:PassData(data)
+        return proj
     end,
 
     ---@param self TacticalMissileWeapon1

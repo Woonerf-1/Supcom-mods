@@ -10,12 +10,7 @@ UnitList = {
         Seraphim = {'ssa0314', 15},     -- Sinnaino             (BrewLAN)
     },
 
-    T3FighterAdv = {
-        Aeon = {'saa0313', 100},        -- Helios               (BrewLAN)
-        Cybran = {'sra0313', 100},      -- Twilight Patron      (BrewLAN)
-        UEF = {'sea0313', 100},         -- Tomcat               (BrewLAN)
-        Seraphim = {'ssa0313', 100},    -- Ialosaare            (BrewLAN)
-    },
+    -- T3FighterAdv (Penetration Fighter SAA/SRA/SSA/SEA0313) entfernt 2026-12-20 (Paul)
 
     T3Gunship = {
         Seraphim = {'bsa0310', 100},    -- Vulthatha-Ioz        (BlackOps)

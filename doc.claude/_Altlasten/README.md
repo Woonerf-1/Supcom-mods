@@ -237,3 +237,13 @@ Enthielt u. a. CNB1202 Eckard (Improved Hydrocarbon Power Plant) und CNB1302 Gue
 Power Plant) - Ziel der in `Nomads\hook\lua\hotbuild\upgradetab.lua` ausgelassenen Kette xnb1102 -> cnb1202.
 Weitere Blueprints ohne Namen: CAS0401, SAB4401, SEA0106, SEA0401, SSB3301, WAB0201, XEA0002 (ungeprueft, ob
 Aenderungen an LOUD-Einheiten). Mod-Icon `icon\modicon.bmp` ist ein JPEG (Scherzbild-Verdacht, nicht angesehen).
+
+---
+
+## Dringend-Liste 2026-12-20
+
+| Was | kam aus | Grund |
+|---|---|---|
+| `AirForceRebalance\units\SAA0313`, `SRA0313`, `SSA0313`, `SEA0313` | `usermods\AirForceRebalance\units\` | Paul: Penetration Fighter entfernen |
+| `AirForceRebalance\units\UAA0303`, `URA0303`, `XSA0303`, `UEA0303` | ebenda | Paul: ASF-Aenderungen entfernen (LOUD-Werte gelten) |
+| `NOMADS-try_b4_ur_BI\units\XEA0002` | `usermods\NOMADS-try_b4_ur_BI\units\` | ueberschrieb LOUDs UEF-Satelliten; identische Kopie lag hier schon, daher nur aus dem Mod entfernt |

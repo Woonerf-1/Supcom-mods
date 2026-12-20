@@ -14,7 +14,15 @@ local CreateAttachedEmitterColoured = NomadsUtils.CreateAttachedEmitterColoured
 -- ===========================================================================
 -- Cloak helpers
 -- ===========================================================================
+-- Tarnregel (Paul, 2026-12-20): erst nach mindestens 3 s Stillstand, 3 s Abklingzeit nach jedem Enttarnen.
+-- Uebrige Regeln unveraendert: Upgrade AdaptiveCamouflage, volle Gesundheit, 30 s nach einem Schuss.
+local CLOAK_STILL_TICKS = 30
+local CLOAK_COOLDOWN_TICKS = 30
+
 local function SetCloakState(self, state)
+    if not state and self.IntelFxOn then
+        self.DecloakTick = GetGameTick()
+    end
     if state then
         if self.IntelFxOn then return end
         self:EnableUnitIntel('Cloak')
@@ -46,7 +54,12 @@ end
 local function EvaluateCloakEligibility(self)
     if not self.CloakUpgradeActive then return end
     local atFullHealth = self:GetHealth() >= self:GetBlueprint().Defense.MaxHealth
-    local canCloak = atFullHealth and not self.FiredRecently
+    local now = GetGameTick()
+    local stillLongEnough = self.StillSinceTick and (now - self.StillSinceTick) >= CLOAK_STILL_TICKS
+    local cooledDown = (now - (self.DecloakTick or 0)) >= CLOAK_COOLDOWN_TICKS
+    -- CloakManuallyDisabled: vorher ignoriert -> HealthWatchingThread tarnte trotz ausgeschaltetem Schalter wieder
+    local canCloak = atFullHealth and not self.FiredRecently and not self.CloakManuallyDisabled
+        and stillLongEnough and cooledDown
     if canCloak and not self.IntelFxOn then
         SetCloakState(self, true)
     elseif not canCloak and self.IntelFxOn then
@@ -109,6 +122,8 @@ XNL0402 = Class(NLandUnit) {
         self.FiredRecently         = false
         self.CloakUpgradeActive    = false
         self.CloakManuallyDisabled = false   -- NEW: tracks player toggle state
+        self.StillSinceTick        = GetGameTick()
+        self.DecloakTick           = 0
         self.IntelFxOn             = nil
         self.FireCooldownThread    = nil
         self.HealthWatchThread     = nil
@@ -154,6 +169,15 @@ XNL0402 = Class(NLandUnit) {
 
     OnMotionHorzEventChange = function(self, new, old)
         NLandUnit.OnMotionHorzEventChange(self, new, old)
+        -- Tarnung: Stillstand messen, bei Bewegung sofort enttarnen
+        if new == 'Stopped' then
+            self.StillSinceTick = GetGameTick()
+        else
+            self.StillSinceTick = nil
+            if self.IntelFxOn then
+                SetCloakState(self, false)
+            end
+        end
         local goal = 0
         if new == 'TopSpeed' then goal = 30 end
 
@@ -230,7 +254,7 @@ XNL0402 = Class(NLandUnit) {
 
     HealthWatchingThread = function(self)
         while not self.Dead do
-            WaitSeconds(1)
+            WaitTicks(2)   -- war 1 s; fuer die 3-s-Regeln feiner
             if self.CloakUpgradeActive then
                 EvaluateCloakEligibility(self)
             end

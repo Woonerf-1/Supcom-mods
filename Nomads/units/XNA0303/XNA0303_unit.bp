@@ -11,7 +11,7 @@ UnitBlueprint{
         BreakOffDistance = 15,
         BreakOffTrigger = 20,
         CanFly = true,
-        CombatTurnSpeed = 1.9,
+        CombatTurnSpeed = 1.2, -- wie LOUD-ASF, vorher 1.9
         EngageDistance = 50,
         KLift = 3,
         KLiftDamping = 2.5,
@@ -22,7 +22,7 @@ UnitBlueprint{
         KTurn = 1.5,
         KTurnDamping = 2.3,
         LiftFactor = 7,
-        MaxAirspeed = 26,
+        MaxAirspeed = 24, -- wie LOUD-ASF (UEA0303/UAA0303/URA0303/XSA0303), vorher 26
         MinAirspeed = 8,
         StartTurnDistance = 5,
         TightTurnMultiplier = 1.03,
@@ -67,11 +67,11 @@ UnitBlueprint{
     },
     Defense = {
         AirThreatLevel = 9,
-        ArmorType = "ASF",
+        ArmorType = "Light", -- wie LOUD-ASF; "ASF" gibt es in LOUDs armordefinition.lua nicht
         EconomyThreatLevel = 0,
-        Health = 2500,
-        MaxHealth = 2500,
-        RegenRate = 3,
+        Health = 2200,
+        MaxHealth = 2200, -- wie LOUD-ASF (UEA0303/UAA0303/URA0303/XSA0303), vorher 2500
+        RegenRate = 6, -- wie LOUD-ASF (UEA0303/UAA0303/URA0303/XSA0303), vorher 3
         SubThreatLevel = 0,
         SurfaceThreatLevel = 0,
     },
@@ -149,9 +149,9 @@ UnitBlueprint{
         UniformScale = 0.15,
     },
     Economy = {
-        BuildCostEnergy = 100000,
-        BuildCostMass = 1000,
-        BuildTime = 9000,
+        BuildCostEnergy = 48000, -- wie LOUD-ASF (UEA0303/UAA0303/URA0303/XSA0303), vorher 100000
+        BuildCostMass = 660, -- wie LOUD-ASF (UEA0303/UAA0303/URA0303/XSA0303), vorher 1000
+        BuildTime = 7579, -- wie LOUD-ASF (UEA0303/UAA0303/URA0303/XSA0303), vorher 9000
     },
     Footprint = {
         MaxSlope = 0.25,
@@ -182,7 +182,7 @@ UnitBlueprint{
         UnitName = "<LOC XNA0303_name>Thunder",
         UnitWeight = 1,
     },
-    Intel = { VisionRadius = 50 },
+    Intel = { VisionRadius = 36 }, -- wie LOUD-ASF (UEA0303/UAA0303/URA0303/XSA0303), vorher 50
     Interface = { HelpText = "<LOC XNA0303_help>Fast and agile anti-air fighter. Designed to engage all aircraft." },
     LifeBarHeight = 0.075,
     LifeBarOffset = 0.65,
@@ -197,7 +197,7 @@ UnitBlueprint{
             LAYER_Water = false,
         },
         FuelRechargeRate = 15,
-        FuelUseTime = 500,
+        FuelUseTime = 400, -- wie LOUD-ASF (UEA0303/UAA0303/URA0303/XSA0303), vorher 500
 
         Elevation = 18,
         GroundCollisionOffset = 2,
@@ -238,7 +238,7 @@ UnitBlueprint{
             BallisticArc = "RULEUBA_None",
             CannotAttackGround = true,
             CollideFriendly = false,
-            Damage = 535,
+            Damage = 410, -- wie LOUD-ASF (UEA0303/UAA0303/URA0303/XSA0303), vorher 535
             DamageFriendly = false,
             DamageRadius = 0,
             DamageType = "Normal",
@@ -249,7 +249,7 @@ UnitBlueprint{
             },
             FiringTolerance = 0,
             Label = "MainGun",
-            MaxRadius = 46,
+            MaxRadius = 40, -- wie LOUD-ASF (UEA0303/UAA0303/URA0303/XSA0303), vorher 46
             MuzzleSalvoDelay = 0,
             MuzzleSalvoSize = 1,
             MuzzleVelocity = 120,

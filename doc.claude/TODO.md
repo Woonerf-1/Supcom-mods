@@ -16,7 +16,7 @@ Vermerk "Aufgeraeumt 2026-10-14" dabei.
 
 ## 1. UI / Layout
 
-- [ ] UI-Layout korrigieren: Die Unit-UI sitzt zu tief, dadurch überlappen sich Elemente.
+- [ ] UI-Layout korrigieren: Die Unit-UI sitzt zu tief, dadurch überlappen sich Elemente. **2026-12-20:** Fehler in `construction.lua` behoben (Nomads-Hook `Nomads\hook\lua\ui\game\construction.lua`); prüfen, ob das Layout damit wieder stimmt.
 ```text
 warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3198): attempt to loop over field `?' (a nil value)
          stack traceback:
@@ -30,9 +30,9 @@ warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...e\loud
 
 ## 2. Unit firing
 
-- [ ] Long-Range-Waffe nova reparieren: Sie soll auch dann feuern, wenn das Short-Range-Ziel bzw. die Short-Range-Waffe nicht in Reichweite ist.
-- [ ] Prüfen, warum die Long-Range-Waffe (nova) aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat.
-- [ ] fix this error
+- [x] (2026-12-20, XNL0303 Nova, ungetestet) Long-Range-Waffe nova reparieren: Sie soll auch dann feuern, wenn das Short-Range-Ziel bzw. die Short-Range-Waffe nicht in Reichweite ist.
+- [x] Prüfen, warum die Long-Range-Waffe (nova) aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat. **Ursache:** Raketen (Reichweite 45) waren `SlavedToBody` mit 20° Schwenkbereich; der Rumpf dreht nur zum Ziel der Hauptkanone (28).
+- [x] fix this error (2026-12-20: `self.Trash` in LOUD-Projektilen erst nach ForkThread vorhanden - `nomadsprojectiles.lua` legt ihn an)
 ```
 warning: Error running OnCreate script in Entity /mods/nomads/projectiles/ntacticalmissile2/ntacticalmissile2_proj.bp at 000020001C39D000: ...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(483): attempt to call method `Add' (a nil value)
          stack traceback:
@@ -49,9 +49,9 @@ warning: Error running OnCreate script in Entity /mods/nomads/projectiles/ntacti
 
 ### XEA0002
 
-- [ ] `XEA0002` entfernen, falls die Nomads-Basisstruktur wiederhergestellt wird.
-- [ ] Commander-Upgrades prüfen: `Intel Probe` und `Intel Probe ADV`.
-- [ ] Prüfen, ob sich die Upgrade-Probleme beheben lassen.
+- [x] `XEA0002` entfernen, falls die Nomads-Basisstruktur wiederhergestellt wird. (2026-12-20: Bi-Men-Kopie überschrieb LOUDs UEF-Satelliten; entfernt, Nomads-ACU nutzt LOUDs XEA0002)
+- [x] Commander-Upgrades prüfen: `Intel Probe` und `Intel Probe ADV`. (2026-12-20: Energieverbrauch war 0, Entfernen nahm Buffs/Schalter nicht zurück - behoben, ungetestet)
+- [x] Prüfen, ob sich die Upgrade-Probleme beheben lassen. (siehe oben)
 
 ### SEA0401
 
@@ -69,7 +69,7 @@ Falling back to 'Unit' in '/lua/sim/unit.lua'.
 
 ### Engineering Transporter
 
-- [ ] Upgrades der Engineering Transporter reparieren; aktuell funktionieren sie nicht wie vorgesehen. Unit soll mehr health haben nachdem sie geupgradet wird sowas
+- [x] (2026-12-20, ungetestet) Upgrades der Engineering Transporter reparieren; aktuell funktionieren sie nicht wie vorgesehen. Unit soll mehr health haben nachdem sie geupgradet wird sowas
 ```
 warning: Error running lua script: ...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua(4650): attempt to call method `OnCmdrUpgradeStart' (a nil value)
          stack traceback:
@@ -77,20 +77,20 @@ warning: Error running lua script: ...liance\loud\bin\..\gamedata\lua.scd\lua\si
 ```
 ## 4. Beamer
 
-- [ ] Beamer darf nur unsichtbar werden, wenn es mindestens 3 Sekunden stillsteht.
-- [ ] Cooldown: 3 Sekunden. (Alle übrigen bisherigen Regeln bleiben unverändert.)
+- [x] Beamer darf nur unsichtbar werden, wenn es mindestens 3 Sekunden stillsteht. (2026-12-20, XNL0402, ungetestet)
+- [x] Cooldown: 3 Sekunden. (Alle übrigen bisherigen Regeln bleiben unverändert.)
 
 ## 5. Bi-Men
 
-- [ ] Shield-Funktion reparieren.
-- [ ] Prüfen und beheben, warum die Bi-Men-Units während des Transits beschädigt wurden.
+- [x] Shield-Funktion reparieren. (2026-12-20, siehe SAB 4401; ungetestet)
+- [ ] Prüfen und beheben, warum die Bi-Men-Units während des Transits beschädigt wurden. **Rückfrage:** welche Einheit, welcher Transporter?
 
 ### SAB 4401 – Shield-Problem
 
 Das Schild `SAB4401` verhält sich nicht wie vorgesehen: Es generiert keine Schilde für umliegende Units.
 
-- [ ] Ursache prüfen. Vermutung: Es wird noch auf `Nomads-4-loud` zugegriffen.
-- [ ] Shield-Implementierung bzw. Kompatibilität mit der aktuellen LOUD-Version korrigieren.
+- [x] Ursache prüfen. Vermutung: Es wird noch auf `Nomads-4-loud` zugegriffen. **Bestätigt (2026-12-20):** Schild-Meshes und -Emitter `/effects/Entities/Shield05/...` gab es nur über das archivierte nomads-4-loud; fehlende Emitter ließen `Unit.OnShieldEnabled` abbrechen.
+- [x] Shield-Implementierung bzw. Kompatibilität mit der aktuellen LOUD-Version korrigieren. Pfade auf `/mods/nomads/effects/Entities/...`, Skript nil-sicher. Ungetestet.
 
 Relevanter Fehler:
 
@@ -118,9 +118,9 @@ Relevanter Fehler:
 
 ## 8. Airforce Rebalance
 
-- [ ] Penetration Fighters entfernen.
-- [ ] Änderungen am ASF entfernen.
-- [ ] Nomads-ASF ebenfalls auf dasselbe Level wie die übrigen ASF setzen.
+- [x] Penetration Fighters entfernen. (2026-12-20: SAA/SRA/SSA/SEA0313 nach `_Altlasten`, KI-Eintrag und Texte raus)
+- [x] Änderungen am ASF entfernen. (2026-12-20: UAA/URA/XSA/UEA0303 nach `_Altlasten` - LOUD-Originalwerte)
+- [x] Nomads-ASF ebenfalls auf dasselbe Level wie die übrigen ASF setzen. (2026-12-20: XNA0303 auf LOUD-ASF-Werte; ungetestet)
 
 ## 9. Upgrade-Bereinigung
 
@@ -354,6 +354,10 @@ _Nichts offen._
 - [ ] **Testlauf Korrekturen 2026-12-13** (`mods\Nomads.md` 12): Orbital-Schlag Stufe 1/2 trifft den Klickpunkt,
       mehrere Ziele nacheinander, Fregatte folgt dem ACU (Ursache des Nicht-Folgens **unbelegt**), 1 Ladung pro Schlag;
       XNB4305 baubar; Sounds XNL0107 / ACU-Landung.
+- [ ] **Testlauf Dringend-Liste 2026-12-20** (`CHANGELOG.md`): SAB4401 projiziert Schilde; Ingenieur-Transporter
+      XNA0104/XNA0107 Upgrades (mehr Leben, Bau-Freigaben, Entfernen); ACU Intel/Intel Probe ADV (Energie, Satellit,
+      Entfernen); Taktikraketen unter Wasser ohne Fehler; Nomads-ASF; Nova XNL0303 Raketen ohne Kanonenziel;
+      Beamer XNL0402 Tarnung (3 s Stillstand, 3 s Abklingzeit); Nomads-Ingenieur auswaehlen ohne `construction.lua`-Fehler.
 - [ ] **Testlauf ACU-Slots** (`mods\Nomads.md` 12): Nomads-ACU kann Bau-Kette (links) und Kanone (rechts)
       gleichzeitig haben; Tempo im Command-Slot, Power Armor auf dem Ruecken.
 - [ ] **Testlauf 4** (Korrekturen aus Testlauf 3, `mods\Nomads.md` 11): Nomads-Bodenplatten und Leuchteffekte

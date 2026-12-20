@@ -2,8 +2,6 @@
 
 Description['sra0201']      = "<LOC Unit_Description_BrewLAN_T2A003>Tactical counter-intelligence and reconnaissance aircraft. Equipped with a stealth field generator."
 Description['sea0310']      = "<LOC Unit_Description_BrewLAN_T3A006>Lightly armored decoy plane. Equipped with powerful radar jamming equipment designed to create multiple false radar signals. Mimics air superiority fighter movements."
-Description['sea0313']      = "<LOC Unit_Description_RND_026>Top-end long range stealth fighter. Equipped with twin burst helical railguns, air-to-air missiles, and anti-missile flares."
-Description['sra0313']      = "<LOC Unit_Description_RND_025>Top-end long-range stealth fighter. Equipped with heavy particle cannons, and anti-missile flares. Capable of hunting spy planes."
 Description['ssa0314']      = "<LOC Unit_Description_RND_023>Top-end long-range stealth strategic bomber. Equipped with bombs, air-to-surface standoff missiles, torpedoes, and anti-missile flares."
 Description['srl0320']      = "<LOC Unit_Description_BrewLAN_T3L009>Mobile Cloaking AA SAM Missile launcher. Must decloak to fire."
 Description['bsa0310']      = "Armed with high-yield missiles and a pair of shield disruptors, the Vulthatha-Ioz can take on large groups of enemies and break through even the toughest shields with ease."

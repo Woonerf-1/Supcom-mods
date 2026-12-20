@@ -1,3 +1,38 @@
+## 2026-12-20 - Dringend-Liste (Paul): Bi-Men-Schild, Transporter-Upgrades, ACU-Intel, ASF, Orlok, UI
+
+- **SAB4401 Schild** (`NOMADS-try_b4_ur_BI\units\SAB4401\`): Meshes/Emitter zeigten auf `/effects/Entities/Shield05/...`
+  (gab es nur ueber das archivierte nomads-4-loud). Fehlende Emitter liessen `Unit.OnShieldEnabled`
+  (`LOUD\gamedata\lua\lua\sim\Unit.lua` Z. 5144-5158) abbrechen -> nie `OnShieldIsUp` -> keine Projektion.
+  Jetzt `/mods/nomads/effects/Entities/...`; Skript nil-sicher, Felder vor dem Elternaufruf gesetzt.
+- **Ingenieur-Transporter XNA0104/XNA0107**: Upgrades brachen in `Unit.WorkingState` ab (`OnCmdrUpgradeStart` gibt es in
+  LOUD nur fuer StructureUnit/WalkingLandUnit, `defaultunits.lua` Z. 692-695, 3503-3510). `NAirTransportUnit`
+  (`Nomads\lua\nomadsunits.lua`) hat sie jetzt, dazu gemeinsame Upgrade-Logik: Buff je Einheit und Stufe (vorher
+  teilten beide Einheiten die Namen), Remove nimmt Buffs und Bau-Freigaben richtig zurueck, neue Lebenspunkte werden
+  aufgefuellt. XNA0107: `OnCreate` rief die Basisklasse nicht auf; T2 `NewHealth` 100 -> 1000.
+- **ACU Intel / Intel Probe ADV** (`Nomads\units\XNL0001\XNL0001_script.lua`): Energie wurde nie verbraucht,
+  Entfernen nahm Buffs, Schalter und Verbrauch nicht zurueck - neu geordnet, `RemoveIntelPackage`.
+- **XEA0002** aus dem Bi-Men-Mod nach `_Altlasten` (identische Kopie lag dort schon): ueberschrieb LOUDs UEF-Satelliten
+  (`LOUD\gamedata\units\XEA0002\`) mit Kategorie NOMADS und ohne Treibstoff. Der Nomads-ACU erzeugt LOUDs XEA0002.
+- **Taktikrakete NTacticalMissile2 unter Wasser** (`Nomads\lua\nomadsprojectiles.lua`): `self.Trash` gibt es in LOUD-
+  Projektilen erst nach `ForkThread` (`Projectile.lua` Z. 79-90) -> Helfer `GetProjTrash`. `TacticalMissileWeapon1`
+  gibt das Projektil zurueck.
+- **AirForceRebalance**: Penetration Fighter SAA/SRA/SSA/SEA0313 und ASF-Aenderungen UAA/URA/XSA/UEA0303 nach
+  `_Altlasten` (LOUD-Originale gelten wieder; SRA/SSA0313 gibt es ohne den Mod nicht). KI-Eintrag `T3FighterAdv` und
+  Beschreibungen raus. **Nomads-ASF XNA0303** auf LOUD-ASF-Werte (HP 2200, Regen 6, M 660, E 48000, Zeit 7579,
+  24 Tempo, 410 DPS, 40 Reichweite, Sicht 36, Treibstoff 400, Panzerung `Light` - `ASF` gibt es in LOUD nicht).
+- **Beamer XNL0402** (`Nomads\units\XNL0402\XNL0402_Script.lua`): Tarnung erst nach 3 s Stillstand, 3 s Abklingzeit
+  nach jedem Enttarnen; Bewegung enttarnt sofort. Uebrige Regeln (Upgrade, volle Gesundheit, 30 s nach Schuss) bleiben.
+  Dabei behoben: der manuell ausgeschaltete Tarnschalter wurde ignoriert. (Eine zuerst an der Orlok SRA4212 gebaute
+  Fassung - Fehldeutung von "Beamber" - ist zurueckgenommen.)
+- **UI**: `Nomads\hook\lua\ui\game\construction.lua` - `OnSelection` brach mit Nomads-Ingenieur ab
+  (`construction.lua` Z. 3183-3198, Praefix-Tabelle ohne NOMADS).
+- **XNL0303 Raketen** (`Nomads\units\XNL0303\XNL0303_unit.bp`): Reichweite 45 (FAF: 20), aber `SlavedToBody` mit
+  `TurretYawRange` 20 - der Rumpf dreht nur zum Ziel der Hauptkanone (28), also feuerten die Raketen nie allein.
+  Jetzt `SlavedToBody = false`, `TurretYawRange` 180.
+- **NLandUnit** (`Nomads\lua\nomadsunits.lua`): `OnCmdrUpgradeStart`/`-Finished` wie bei den Transportern - Upgrades
+  von XNL0303 (Schild), XNL0305, XNL0402 brachen sonst ab.
+- **Getestet:** nein. Lua-Syntax aller Dateien geprueft.
+
 ## 2026-12-13 - Nomads: ACU-Upgrade-Slots wie LOUD
 
 - **Anlass:** Paul: Upgrade-Struktur der Nomads-Commander passt nicht zu LOUD. Beim Nomads-ACU lagen Bau-Kette und
