@@ -84,9 +84,9 @@ warning: Error running lua script: ...liance\loud\bin\..\gamedata\lua.scd\lua\si
 - [x] Sicherstellen, dass alle Units, die eine Pause-Funktion benötigen, einen Pause-Button haben. (storages speziell)
 - [x] Das gilt ausdrücklich auch für Mass Storages, die Upgrades durchführen können.
 
-## 6. Beamber
+## 6. Beamer
 
-- [ ] Beamber darf nur unsichtbar werden, wenn es mindestens 3 Sekunden stillsteht.
+- [ ] Beamer darf nur unsichtbar werden, wenn es mindestens 3 Sekunden stillsteht.
 - [ ] Cooldown: 3 Sekunden. (Alle übrigen bisherigen Regeln bleiben unverändert.)
 
 ## 7. Upgrade-Bereinigung
