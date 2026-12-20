@@ -15,43 +15,59 @@ Vermerk "Aufgeraeumt 2026-10-14" dabei.
 # Dringend
 
 ## 1. UI / Layout
-
+- [ ] nomaden bauanimationen aktivieren (wurden deaktiwiert da sie nicht ausgingen, diesen feher auch beheben)
 - [ ] UI-Layout korrigieren: Die Unit-UI sitzt zu tief, dadurch überlappen sich Elemente. **2026-12-20:** Fehler in `construction.lua` behoben (Nomads-Hook `Nomads\hook\lua\ui\game\construction.lua`); prüfen, ob das Layout damit wieder stimmt.
 ```text
-warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3198): attempt to loop over field `?' (a nil value)
+warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...nce\loud\bin\..\gamedata\lua.scd\lua\maui\bitmap.lua(51): Game object has been destroyed
          stack traceback:
-         	...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3198): in function `ConvertID'
-         	...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3222): in function `OnSelection'
-         	...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua(714): in function <...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua:664>
-         	...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua(1316): in function <...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua:1313>
+         	[C]: in function `SetNewTexture'
+         	...nce\loud\bin\..\gamedata\lua.scd\lua\maui\bitmap.lua(51): in function `OnDirty'
+         	...lliance\loud\bin\..\gamedata\lua.scd\lua\lazyvar.lua(120): in function `SetValue'
+         	...lliance\loud\bin\..\gamedata\lua.scd\lua\lazyvar.lua(131): in function `Set'
+         	...nce\loud\bin\..\gamedata\lua.scd\lua\maui\bitmap.lua(63): in function `SetTexture'
+         	...e\loud\bin\..\gamedata\lua.scd\lua\maui\checkbox.lua(43): in function `SetCheck'
+         	...bin\..\gamedata\lua.scd\lua\ui\game\construction.lua(477): in function `CreateTabs'
+         	...bin\..\gamedata\lua.scd\lua\ui\game\construction.lua(299): in function `OnCheck'
+         	...e\loud\bin\..\gamedata\lua.scd\lua\maui\checkbox.lua(45): in function `SetCheck'
+         	...bin\..\gamedata\lua.scd\lua\ui\game\construction.lua(3268): in function <...bin\..\gamedata\lua.scd\lua\ui\game\construction.lua:3006>
+         	[C]: in function `pcall'
+         	...bin\..\gamedata\lua.scd\lua\ui\game\construction.lua(3554): in function `OnSelection'
+         	...oud\bin\..\gamedata\lua.scd\lua\ui\game\gamemain.lua(714): in function <...oud\bin\..\gamedata\lua.scd\lua\ui\game\gamemain.lua:664>
+         	...oud\bin\..\gamedata\lua.scd\lua\ui\game\gamemain.lua(2204): in function <...oud\bin\..\gamedata\lua.scd\lua\ui\game\gamemain.lua:2201>
+         stack traceback:
+         	[C]: in function `error'
+         	...bin\..\gamedata\lua.scd\lua\ui\game\construction.lua(3561): in function `OnSelection'
+         	...oud\bin\..\gamedata\lua.scd\lua\ui\game\gamemain.lua(714): in function <...oud\bin\..\gamedata\lua.scd\lua\ui\game\gamemain.lua:664>
+         	...oud\bin\..\gamedata\lua.scd\lua\ui\game\gamemain.lua(2204): in function <...oud\bin\..\gamedata\lua.scd\lua\ui\game\gamemain.lua:2201>
 ```
 - [ ] Abstände und Positionierung der UI-Elemente prüfen und so anpassen, dass Buttons, Icons und Tooltip-/Infobereiche nicht ineinanderlaufen.
 - [ ] Im Spiel mit verschiedenen Auflösungen bzw. UI-Skalierungen testen.
 
 ## 2. Unit firing
 
-- [x] (2026-12-20, XNL0303 Nova, ungetestet) Long-Range-Waffe nova reparieren: Sie soll auch dann feuern, wenn das Short-Range-Ziel bzw. die Short-Range-Waffe nicht in Reichweite ist.
-- [x] Prüfen, warum die Long-Range-Waffe (nova) aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat. **Ursache:** Raketen (Reichweite 45) waren `SlavedToBody` mit 20° Schwenkbereich; der Rumpf dreht nur zum Ziel der Hauptkanone (28).
-- [x] fix this error (2026-12-20: `self.Trash` in LOUD-Projektilen erst nach ForkThread vorhanden - `nomadsprojectiles.lua` legt ihn an)
+- [ ] (2026-12-20, XNL0303 Nova, ungetestet) Long-Range-Waffe nova reparieren: Sie soll auch dann feuern, wenn das Short-Range-Ziel bzw. die Short-Range-Waffe nicht in Reichweite ist.
+- [ ] Prüfen, warum die Long-Range-Waffe (nova) aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat. **(war nicht der grund)** Raketen (Reichweite 45) waren `SlavedToBody` mit 20° Schwenkbereich; der Rumpf dreht nur zum Ziel der Hauptkanone (28). (war nicht der grund)
+- [ ] fix this error (2026-12-20: `self.Trash` in LOUD-Projektilen erst nach ForkThread vorhanden - `nomadsprojectiles.lua` legt ihn an)
 ```
-warning: Error running OnCreate script in Entity /mods/nomads/projectiles/ntacticalmissile2/ntacticalmissile2_proj.bp at 000020001C39D000: ...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(483): attempt to call method `Add' (a nil value)
+warning: Error running OnImpact script in Entity /mods/nomads/projectiles/nbombproj4/nbombproj4_proj.bp at 000020001E27E800: attempt to use as number a nil value
          stack traceback:
-         	...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(483): in function `CreateUnderWaterEffects'
-         	...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(388): in function `OnCreate'
-         	...tiles\ntacticalmissile2\ntacticalmissile2_script.lua(8): in function <...tiles\ntacticalmissile2\ntacticalmissile2_script.lua:6>
-         	[C]: ?
-         	...ance\loud\bin\..\gamedata\lua.scd\lua\sim\weapon.lua(634): in function `CreateProjectileForWeapon'
-         	...d\bin\..\gamedata\lua.scd\lua\sim\defaultweapons.lua(177): in function `CreateProjectileAtMuzzle'
-         	...ce\loud\bin\..\usermods\nomads\lua\nomadsweapons.lua(502): in function `CreateProjectileAtMuzzle'
-         	...d\bin\..\gamedata\lua.scd\lua\sim\defaultweapons.lua(1371): in function <...d\bin\..\gamedata\lua.scd\lua\sim\defaultweapons.lua:1197>
+         	[C]: in function `DamageArea'
+         	...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(2174): in function <...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua:2170>
+```
+und
+```
+warning: Error running OnImpact script in Entity /mods/nomads/projectiles/nbombproj4/nbombproj4_proj.bp at 000020001E27E800: attempt to use as number a nil value
+         stack traceback:
+         	[C]: in function `DamageArea'
+         	...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(2174): in function <...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua:2170>
 ```
 ## 3. Nomads – Units und Upgrades
 
 ### XEA0002
 
 - [x] `XEA0002` entfernen, falls die Nomads-Basisstruktur wiederhergestellt wird. (2026-12-20: Bi-Men-Kopie überschrieb LOUDs UEF-Satelliten; entfernt, Nomads-ACU nutzt LOUDs XEA0002)
-- [x] Commander-Upgrades prüfen: `Intel Probe` und `Intel Probe ADV`. (2026-12-20: Energieverbrauch war 0, Entfernen nahm Buffs/Schalter nicht zurück - behoben, ungetestet)
-- [x] Prüfen, ob sich die Upgrade-Probleme beheben lassen. (siehe oben)
+- [ ] Commander-Upgrades prüfen: `Intel Probe` und `Intel Probe ADV`.
+- [ ] Prüfen, ob sich die Upgrade-Probleme beheben lassen und auf original NOMADS code zurucksetzten lässt (ohne louds nea0002 satalite sondern mit den nomads intel probs und den augen effekten: "\LOUD\usermods\Nomads\textures\ui\common\game\orders\intelprobe_btn_over.dds" unter anderem)
 
 ### SEA0401
 
@@ -129,7 +145,7 @@ Relevanter Fehler:
 - [x] Kein T3 → T3 Stealth-Upgrade und keine entsprechenden Build-Upgrade-Sachen.
 
 ## 10. Allgemeiner Test
-
+- [ ] Wenn [x] von menschen abgeharkt bitte in korrekte ##mods kategorie verschieben (penetration fighter entfernt bspw in die ### AirForceRebalance (`mods\AirForceRebalance.md`) sektion)
 - [ ] Nach den Änderungen die betroffenen Nomads- und Bi-Men-Units im Spiel testen.
 - [ ] Insbesondere Shield-Erzeugung, Unit-Scripts, Upgrades, Pause-Verhalten und Waffenreichweiten prüfen.
 
@@ -151,6 +167,7 @@ Im bereitgestellten LOUD-Startlog werden unter anderem die Mods `nomads`, `nomad
       **Erste Fassung erzeugt 2026-10-14:** `team\LOUD-Mods_Aenderungen.pdf`, Werkzeug
       `tools\teamdiff\` (README dort). Am Ende neu erzeugen; Texte "Ausserhalb der Werte"
       in `tools\teamdiff\teamdiff.html` bei jeder Mod-Aenderung mitpflegen.
+
 
 ## Hinweis RESEARCHLOCKED
 
