@@ -14,41 +14,38 @@ Vermerk "Aufgeraeumt 2026-10-14" dabei.
 
 # Dringend
 
-## 1. Redistribute Bi-Men Mod
-(nicht so relevant aktuell)
-- [ ] `CNB` → `HCPP`
-- [ ] `SAB 4401` → Square Shields
-- [ ] `SEA 0106` → Navy / Air? (Zuordnung noch prüfen)
-- [ ] `SEA 0401` → Air, falls die Unit beibehalten wird
-- [ ] `SSB 3301` → Dynamic Gameplay
-- [ ] `WAB 0201` → Basegame Revamp
+## 1. UI / Layout
 
-## 2. Bi-Men
-
-- [x] Shield-Funktion reparieren. (2026-12-20, siehe SAB 4401; ungetestet)
-- [ ] Prüfen und beheben, warum die Bi-Men-Units während des Transits beschädigt wurden. **Offen, Rückfrage:** welche Einheit, welcher Transporter?
-
-### SAB 4401 – Shield-Problem
-
-Das Schild `SAB4401` verhält sich nicht wie vorgesehen: Es generiert keine Schilde für umliegende Units.
-
-- [x] Ursache prüfen. Vermutung: Es wird noch auf `Nomads-4-loud` zugegriffen. **Bestätigt (2026-12-20):** Schild-Meshes und -Emitter `/effects/Entities/Shield05/...` gab es nur über das archivierte nomads-4-loud; fehlende Emitter ließen `Unit.OnShieldEnabled` abbrechen.
-- [x] Shield-Implementierung bzw. Kompatibilität mit der aktuellen LOUD-Version korrigieren. Pfade auf `/mods/nomads/effects/Entities/...`, Skript nil-sicher. Ungetestet.
-
-Relevanter Fehler:
-
+- [ ] UI-Layout korrigieren: Die Unit-UI sitzt zu tief, dadurch überlappen sich Elemente. **2026-12-20:** Fehler in `construction.lua` behoben (Nomads-Hook `Nomads\hook\lua\ui\game\construction.lua`); prüfen, ob das Layout damit wieder stimmt.
 ```text
-...\gamedata\lua.scd\lua\sim\unit.lua(5154): in function `OnShieldEnabled'
-...\gamedata\lua.scd\lua\shield.lua(545): in function <...\gamedata\lua.scd\lua\shield.lua:513>
+warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3198): attempt to loop over field `?' (a nil value)
+         stack traceback:
+         	...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3198): in function `ConvertID'
+         	...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3222): in function `OnSelection'
+         	...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua(714): in function <...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua:664>
+         	...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua(1316): in function <...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua:1313>
 ```
+- [ ] Abstände und Positionierung der UI-Elemente prüfen und so anpassen, dass Buttons, Icons und Tooltip-/Infobereiche nicht ineinanderlaufen.
+- [ ] Im Spiel mit verschiedenen Auflösungen bzw. UI-Skalierungen testen.
 
-## 3. Airforce Rebalance
+## 2. Unit firing
 
-- [x] Penetration Fighters entfernen. (2026-12-20: SAA/SRA/SSA/SEA0313 nach `_Altlasten`, KI-Eintrag und Texte raus)
-- [x] Änderungen am ASF entfernen. (2026-12-20: UAA/URA/XSA/UEA0303 nach `_Altlasten` - LOUD-Originalwerte)
-- [x] Nomads-ASF ebenfalls auf dasselbe Level wie die übrigen ASF setzen. (2026-12-20: XNA0303 auf LOUD-ASF-Werte; ungetestet)
-
-## 4. Nomads – Units und Upgrades
+- [x] (2026-12-20, XNL0303 Nova, ungetestet) Long-Range-Waffe nova reparieren: Sie soll auch dann feuern, wenn das Short-Range-Ziel bzw. die Short-Range-Waffe nicht in Reichweite ist.
+- [x] Prüfen, warum die Long-Range-Waffe (nova) aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat. **Ursache:** Raketen (Reichweite 45) waren `SlavedToBody` mit 20° Schwenkbereich; der Rumpf dreht nur zum Ziel der Hauptkanone (28).
+- [x] fix this error (2026-12-20: `self.Trash` in LOUD-Projektilen erst nach ForkThread vorhanden - `nomadsprojectiles.lua` legt ihn an)
+```
+warning: Error running OnCreate script in Entity /mods/nomads/projectiles/ntacticalmissile2/ntacticalmissile2_proj.bp at 000020001C39D000: ...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(483): attempt to call method `Add' (a nil value)
+         stack traceback:
+         	...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(483): in function `CreateUnderWaterEffects'
+         	...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(388): in function `OnCreate'
+         	...tiles\ntacticalmissile2\ntacticalmissile2_script.lua(8): in function <...tiles\ntacticalmissile2\ntacticalmissile2_script.lua:6>
+         	[C]: ?
+         	...ance\loud\bin\..\gamedata\lua.scd\lua\sim\weapon.lua(634): in function `CreateProjectileForWeapon'
+         	...d\bin\..\gamedata\lua.scd\lua\sim\defaultweapons.lua(177): in function `CreateProjectileAtMuzzle'
+         	...ce\loud\bin\..\usermods\nomads\lua\nomadsweapons.lua(502): in function `CreateProjectileAtMuzzle'
+         	...d\bin\..\gamedata\lua.scd\lua\sim\defaultweapons.lua(1371): in function <...d\bin\..\gamedata\lua.scd\lua\sim\defaultweapons.lua:1197>
+```
+## 3. Nomads – Units und Upgrades
 
 ### XEA0002
 
@@ -78,54 +75,58 @@ warning: Error running lua script: ...liance\loud\bin\..\gamedata\lua.scd\lua\si
          stack traceback:
          	...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua(4650): in function <...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua:4648>
 ```
+## 4. Beamer
 
-## 5. Pause-Button / Upgrade-Verhalten
+- [ ] Beamer darf nur unsichtbar werden, wenn es mindestens 3 Sekunden stillsteht.
+- [ ] Cooldown: 3 Sekunden. (Alle übrigen bisherigen Regeln bleiben unverändert.)
+
+## 5. Bi-Men
+
+- [x] Shield-Funktion reparieren. (2026-12-20, siehe SAB 4401; ungetestet)
+- [ ] Prüfen und beheben, warum die Bi-Men-Units während des Transits beschädigt wurden. **Rückfrage:** welche Einheit, welcher Transporter?
+
+### SAB 4401 – Shield-Problem
+
+Das Schild `SAB4401` verhält sich nicht wie vorgesehen: Es generiert keine Schilde für umliegende Units.
+
+- [x] Ursache prüfen. Vermutung: Es wird noch auf `Nomads-4-loud` zugegriffen. **Bestätigt (2026-12-20):** Schild-Meshes und -Emitter `/effects/Entities/Shield05/...` gab es nur über das archivierte nomads-4-loud; fehlende Emitter ließen `Unit.OnShieldEnabled` abbrechen.
+- [x] Shield-Implementierung bzw. Kompatibilität mit der aktuellen LOUD-Version korrigieren. Pfade auf `/mods/nomads/effects/Entities/...`, Skript nil-sicher. Ungetestet.
+
+Relevanter Fehler:
+
+```text
+...\gamedata\lua.scd\lua\sim\unit.lua(5154): in function `OnShieldEnabled'
+...\gamedata\lua.scd\lua\shield.lua(545): in function <...\gamedata\lua.scd\lua\shield.lua:513>
+```
+- [ ] stop xns3301 from viewing when targetet unit dies (eye of piffpuff)
+
+
+
+## 6. Pause-Button / Upgrade-Verhalten
 
 - [x] Sicherstellen, dass alle Units, die eine Pause-Funktion benötigen, einen Pause-Button haben. (storages speziell)
 - [x] Das gilt ausdrücklich auch für Mass Storages, die Upgrades durchführen können.
 
-## 6. Beamber
+## 7. Redistribute Bi-Men Mod
+(nicht so relevant aktuell)
+- [ ] `CNB` → `HCPP`
+- [ ] `SAB 4401` → Square Shields
+- [ ] `SEA 0106` → Navy / Air? (Zuordnung noch prüfen)
+- [ ] `SEA 0401` → Air, falls die Unit beibehalten wird
+- [ ] `SSB 3301` → Dynamic Gameplay
+- [ ] `WAB 0201` → Basegame Revamp
 
-- [x] Beamber darf nur unsichtbar werden, wenn es mindestens 3 Sekunden stillsteht. (2026-12-20 an der **Orlok SRA4212** umgesetzt - Annahme, Paul bestätigen; ungetestet)
-- [x] Cooldown: 3 Sekunden. (Alle übrigen bisherigen Regeln bleiben unverändert.)
+## 8. Airforce Rebalance
 
-## 7. Upgrade-Bereinigung
+- [x] Penetration Fighters entfernen. (2026-12-20: SAA/SRA/SSA/SEA0313 nach `_Altlasten`, KI-Eintrag und Texte raus)
+- [x] Änderungen am ASF entfernen. (2026-12-20: UAA/URA/XSA/UEA0303 nach `_Altlasten` - LOUD-Originalwerte)
+- [x] Nomads-ASF ebenfalls auf dasselbe Level wie die übrigen ASF setzen. (2026-12-20: XNA0303 auf LOUD-ASF-Werte; ungetestet)
+
+## 9. Upgrade-Bereinigung
 
 - [x] T2 → T3 Energy Storage: Upgrade ergänzen bzw. prüfen.
 - [x] T3 Shield Upgrade entfernen.
 - [x] Kein T3 → T3 Stealth-Upgrade und keine entsprechenden Build-Upgrade-Sachen.
-
-## 8. Unit firing
-
-- [x] (2026-12-20, XNL0303, ungetestet) Long-Range-Waffe reparieren: Sie soll auch dann feuern, wenn das Short-Range-Ziel bzw. die Short-Range-Waffe nicht in Reichweite ist.
-- [x] Prüfen, warum die Long-Range-Waffe aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat. **Ursache:** Raketen (Reichweite 45) waren `SlavedToBody` mit 20° Schwenkbereich; der Rumpf dreht nur zum Ziel der Hauptkanone (28).
-- [x] fix this error (2026-12-20: `self.Trash` in LOUD-Projektilen erst nach ForkThread vorhanden - `nomadsprojectiles.lua` legt ihn an)
-```
-warning: Error running OnCreate script in Entity /mods/nomads/projectiles/ntacticalmissile2/ntacticalmissile2_proj.bp at 000020001C39D000: ...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(483): attempt to call method `Add' (a nil value)
-         stack traceback:
-         	...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(483): in function `CreateUnderWaterEffects'
-         	...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(388): in function `OnCreate'
-         	...tiles\ntacticalmissile2\ntacticalmissile2_script.lua(8): in function <...tiles\ntacticalmissile2\ntacticalmissile2_script.lua:6>
-         	[C]: ?
-         	...ance\loud\bin\..\gamedata\lua.scd\lua\sim\weapon.lua(634): in function `CreateProjectileForWeapon'
-         	...d\bin\..\gamedata\lua.scd\lua\sim\defaultweapons.lua(177): in function `CreateProjectileAtMuzzle'
-         	...ce\loud\bin\..\usermods\nomads\lua\nomadsweapons.lua(502): in function `CreateProjectileAtMuzzle'
-         	...d\bin\..\gamedata\lua.scd\lua\sim\defaultweapons.lua(1371): in function <...d\bin\..\gamedata\lua.scd\lua\sim\defaultweapons.lua:1197>
-```
-
-## 9. UI / Layout
-
-- [ ] UI-Layout korrigieren: Die Unit-UI sitzt zu tief, dadurch überlappen sich Elemente. **2026-12-20:** Fehler in `construction.lua` behoben (Nomads-Hook); prüfen, ob das Layout damit wieder stimmt.
-```text
-warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3198): attempt to loop over field `?' (a nil value)
-         stack traceback:
-         	...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3198): in function `ConvertID'
-         	...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3222): in function `OnSelection'
-         	...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua(714): in function <...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua:664>
-         	...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua(1316): in function <...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua:1313>
-```
-- [ ] Abstände und Positionierung der UI-Elemente prüfen und so anpassen, dass Buttons, Icons und Tooltip-/Infobereiche nicht ineinanderlaufen.
-- [ ] Im Spiel mit verschiedenen Auflösungen bzw. UI-Skalierungen testen.
 
 ## 10. Allgemeiner Test
 
@@ -355,8 +356,8 @@ _Nichts offen._
       XNB4305 baubar; Sounds XNL0107 / ACU-Landung.
 - [ ] **Testlauf Dringend-Liste 2026-12-20** (`CHANGELOG.md`): SAB4401 projiziert Schilde; Ingenieur-Transporter
       XNA0104/XNA0107 Upgrades (mehr Leben, Bau-Freigaben, Entfernen); ACU Intel/Intel Probe ADV (Energie, Satellit,
-      Entfernen); Taktikraketen unter Wasser ohne Fehler; Nomads-ASF; Orlok-Tarnung (3 s Stillstand, 3 s Abklingzeit);
-      Auswahl eines Nomads-Ingenieurs ohne `construction.lua`-Fehler.
+      Entfernen); Taktikraketen unter Wasser ohne Fehler; Nomads-ASF; Nova XNL0303 Raketen ohne Kanonenziel;
+      Beamer XNL0402 Tarnung (3 s Stillstand, 3 s Abklingzeit); Nomads-Ingenieur auswaehlen ohne `construction.lua`-Fehler.
 - [ ] **Testlauf ACU-Slots** (`mods\Nomads.md` 12): Nomads-ACU kann Bau-Kette (links) und Kanone (rechts)
       gleichzeitig haben; Tempo im Command-Slot, Power Armor auf dem Ruecken.
 - [ ] **Testlauf 4** (Korrekturen aus Testlauf 3, `mods\Nomads.md` 11): Nomads-Bodenplatten und Leuchteffekte
