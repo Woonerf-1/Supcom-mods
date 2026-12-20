@@ -1,4 +1,13 @@
 local DefaultProjectileFile = import('/lua/sim/defaultprojectiles.lua')
+
+-- LOUD-Fix: LOUD-Projektile legen self.Trash erst in ForkThread an (LOUD\gamedata\lua\lua\sim\Projectile.lua Z. 79-90).
+-- In OnCreate fehlte er daher -> "attempt to call method `Add' (a nil value)" (NTacticalMissile2 unter Wasser).
+local function GetProjTrash(self)
+    if not self.Trash then
+        self.Trash = TrashBag()
+    end
+    return self.Trash
+end
 local EmitterProjectile = DefaultProjectileFile.EmitterProjectile
 local OnWaterEntryEmitterProjectile = DefaultProjectileFile.OnWaterEntryEmitterProjectile
 local SingleBeamProjectile = DefaultProjectileFile.SingleBeamProjectile
@@ -340,7 +349,7 @@ NIFOrbitalMissile = Class(NIFMissile) {
 
         if self and not self:BeenDestroyed() then
             for k, v in  NomadsEffectTemplate.OrbitalStrikeMissile_AtmosphereTrail do
-                self.Trash:Add( CreateAttachedEmitter( self, -1, self.Army, v ) )
+                GetProjTrash(self):Add( CreateAttachedEmitter( self, -1, self.Army, v ) )
             end
         end
     end,
@@ -480,7 +489,7 @@ NIFArtilleryMissile = Class(NIFMissile) {
         for k, v in NomadsEffectTemplate.TacticalMissileTrailFxUnderWaterAddon do
             emit = CreateAttachedEmitter( self, -1, army, v )
             EffectsBag:Add( emit )
-            self.Trash:Add( emit )
+            GetProjTrash(self):Add( emit )
         end
     end,
 }
@@ -619,7 +628,7 @@ NIFCruiseMissile = Class(NIFMissile) {
         for k, v in NomadsEffectTemplate.TacticalMissileTrailFxUnderWaterAddon do
             emit = CreateAttachedEmitter( self, -1, army, v )
             EffectsBag:Add( emit )
-            self.Trash:Add( emit )
+            GetProjTrash(self):Add( emit )
         end
     end,
 }
@@ -1719,7 +1728,7 @@ TacticalMissile = Class(SingleCompositeEmitterProjectile) {
         for k, v in NomadsEffectTemplate.TacticalMissileTrailFxUnderWaterAddon do
             emit = CreateAttachedEmitter( self, -1, army, v )
             EffectsBag:Add( emit )
-            self.Trash:Add( emit )
+            GetProjTrash(self):Add( emit )
         end
 
         -- monitor projectile height to see when it's below water surface

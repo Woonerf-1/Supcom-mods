@@ -989,91 +989,77 @@ XNL0001 = Class(ACUUnit) {
             -- self:SetIntelProbe( 'IntelProbe' )
         -- end,
     -- },
+    -- gemeinsamer Rueckbau fuer IntelRemove / IntelProbeAdvRemove
+    RemoveIntelPackage = function(self)
+        if self.IntelPackageOn then
+            self:SetScriptBit('RULEUTC_IntelToggle', true)   -- aus: Verbrauch abziehen, Intel aus, Satellit weg
+        end
+        self.SpysatEnabled = false
+        if self.Satellite and not self.Satellite.Dead and not self.Satellite.IsDying then
+            self.Satellite:Kill()
+        end
+        self.Satellite = nil
+        self.StealthEnh = false
+        self.EnergyConsumption['Command'] = 0
+        for _, b in {'ACU_T3_Intel_Package', 'ACU_T2_Intel_Package'} do
+            if Buff.HasBuff(self, b) then
+                Buff.RemoveBuff(self, b)
+            end
+        end
+        self.IntelPackage = false
+        self.IntelPackageOn = false
+        self:RemoveToggleCap('RULEUTC_IntelToggle')
+        if self.IntelEffectsBag then
+            EffectUtil.CleanupEffectBag(self,'IntelEffectsBag')
+            self.IntelEffectsBag = nil
+        end
+        self:HideBone('IntelProbe1', true)
+        self:HideBone('IntelProbe2', true)
+    end,
+
     EnhancementBehaviours = {
+        -- LOUD-Fix (Intel/IntelProbeAdv): Energie wurde nie berechnet (erst abgezogen, dann derselbe Wert
+        -- addiert -> 0), die "Remove"-Faelle nahmen Buffs, Schalter und Verbrauch nicht zurueck.
+        -- Ablauf jetzt: Intel aus (zieht alten Verbrauch ab) -> neuen Verbrauch setzen -> Intel an (addiert ihn).
+        -- Buffs ACU_T2/T3_Intel_Package aus LOUD\gamedata\lua\lua\sim\buffdefinitions.lua Z. 1406/1430.
         Intel = function(self, bp)
-            
             self.IntelPackage = true
-            self.IntelPackageOn = true  -- the existing intel will already be On
-
-            self:AddToggleCap('RULEUTC_IntelToggle')    -- add the toggle
-
-            self:SetScriptBit('RULEUTC_IntelToggle', true )   -- turn off the basic intel
-            
-            self.EnergyConsumption[bp.Slot] = bp.ConsumptionPerSecondEnergy
-			
-            Buff.ApplyBuff(self, 'ACU_T2_Intel_Package')    -- add the buff 
-            
-            self:SetScriptBit('RULEUTC_IntelToggle', false )   -- turn intel back on
-
-            self:ShowBone('IntelProbe1',true)
-
+            self:AddToggleCap('RULEUTC_IntelToggle')
+            self:SetScriptBit('RULEUTC_IntelToggle', true)    -- aus (falls an)
+            self.EnergyConsumption[bp.Slot] = bp.ConsumptionPerSecondEnergy or 0
+            Buff.ApplyBuff(self, 'ACU_T2_Intel_Package')
+            self:SetScriptBit('RULEUTC_IntelToggle', false)   -- an: Verbrauch + Radar/Sonar/Omni
+            self:ShowBone('IntelProbe1', true)
         end,
 
         IntelRemove = function(self, bp)
-            self.StealthEnh = false
-
-            if self.IntelPackageOn then
-                self:SetScriptBit('RULEUTC_IntelToggle', true )   -- turn off existing intel
-            end
-
-			self.SpysatEnabled = false
-			
-			if self.Satellite and not self.Satellite:IsDead() and not self.Satellite.IsDying then
-				self.Satellite:Kill()
-			end
-			
-			self.Satellite = nil
-			
-            if self.IntelEffectsBag then
-                EffectUtil.CleanupEffectBag(self,'IntelEffectsBag')
-                self.IntelEffectsBag = nil
-            end
+            self:RemoveIntelPackage()
         end,
-        
+
         IntelProbeAdv = function(self, bp)
-
-
-            self:SetScriptBit('RULEUTC_IntelToggle', true )   -- turn off existing intel
-
-            self.EnergyConsumption[bp.Slot] = bp.ConsumptionPerSecondEnergy
+            self.IntelPackage = true
+            self:AddToggleCap('RULEUTC_IntelToggle')
+            self:SetScriptBit('RULEUTC_IntelToggle', true)    -- aus: alter Verbrauch weg, Satellit weg
+            self.EnergyConsumption[bp.Slot] = bp.ConsumptionPerSecondEnergy or 0
+            if not Buff.HasBuff(self, 'ACU_T2_Intel_Package') then
+                Buff.ApplyBuff(self, 'ACU_T2_Intel_Package')
+            end
             Buff.ApplyBuff(self, 'ACU_T3_Intel_Package')
-
-			self.SpysatEnabled = true
-			self.Satellite = false
-
+            self.SpysatEnabled = true
+            self.Satellite = false
             if self.IntelEffectsBag then
                 EffectUtil.CleanupEffectBag(self,'IntelEffectsBag')
                 self.IntelEffectsBag = nil
             end
-
-            self.StealthEnh = true      -- this should allow a visual effect
-            
-            self:SetScriptBit('RULEUTC_IntelToggle', false )   -- turn intel back on
-
-            self:ShowBone('IntelProbe2',true)
+            self.StealthEnh = true
+            self:SetScriptBit('RULEUTC_IntelToggle', false)   -- an: Verbrauch + Satellit (EXSatSpawn)
+            self:ShowBone('IntelProbe1', true)
+            self:ShowBone('IntelProbe2', true)
         end,
 
         IntelProbeAdvRemove = function(self, bp)
-            self.StealthEnh = false
-
-            if self.IntelPackageOn then
-                self:SetScriptBit('RULEUTC_IntelToggle', true )   -- turn off existing intel
-            end
-
-			self.SpysatEnabled = false
-			
-			if self.Satellite and not self.Satellite:IsDead() and not self.Satellite.IsDying then
-				self.Satellite:Kill()
-			end
-			
-			self.Satellite = nil
-			
-            if self.IntelEffectsBag then
-                EffectUtil.CleanupEffectBag(self,'IntelEffectsBag')
-                self.IntelEffectsBag = nil
-            end
+            self:RemoveIntelPackage()
         end,
-        
 
         GunUpgrade = function(self, bp)
             local wep = self:GetWeaponByLabel('MainGun')

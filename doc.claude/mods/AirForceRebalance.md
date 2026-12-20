@@ -29,6 +29,10 @@ nachweislich nicht funktioniert (Abschnitt 6).
 
 ## 2. Die Einheiten
 
+> **2026-12-20 (Paul):** Penetration Fighter (2.4) und die ASF-Aenderungen (2.1) ganz herausgenommen, Ordner in
+> `doc.claude\_Altlasten\AirForceRebalance\units\`. Es gelten LOUDs Originalwerte; SRA0313/SSA0313 gibt es ohne
+> diesen Mod nicht mehr. Orlok-Tarnung: erst nach 3 s Stillstand am Boden, 3 s Abklingzeit (`CHANGELOG.md`).
+
 > **2026-10-16: Bayblade (SAA0306) ganz herausgenommen** (Paul). Ordner in
 > `doc.claude\_Altlasten\AirForceRebalance\units\SAA0306\`, Beschreibungen `saa0306`/`saa0306-ptsg`
 > aus dem Hook entfernt. Die Bayblade-Angaben unten bleiben als Nachweis stehen, durchgestrichen.

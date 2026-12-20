@@ -51,9 +51,9 @@ UnitBlueprint {
 		
         Shield = {
             ImpactEffects = 'AeonShieldHit01',
-            ImpactMesh = "/effects/Entities/ShieldSection05/ShieldSection05_mesh",
-            Mesh = "/effects/Entities/Shield05/Shield05_mesh",
-            MeshZ = "/effects/Entities/Shield05/Shield05z_mesh",
+            ImpactMesh = "/mods/nomads/effects/Entities/ShieldSection05/ShieldSection05_mesh",
+            Mesh = "/mods/nomads/effects/Entities/Shield05/Shield05_mesh",
+            MeshZ = "/mods/nomads/effects/Entities/Shield05/Shield05z_mesh",
             RegenAssistMult = 60,
 			
             ShieldEnergyDrainRechargeTime = 8,
@@ -71,9 +71,9 @@ UnitBlueprint {
 		
         TargetShield = {
             ImpactEffects = 'AeonShieldHit01',
-            ImpactMesh = "/effects/Entities/ShieldSection05/ShieldSection05_mesh",
-            Mesh = "/effects/Entities/Shield05/Shield05_mesh",
-            MeshZ = "/effects/Entities/Shield05/Shield05z_mesh",
+            ImpactMesh = "/mods/nomads/effects/Entities/ShieldSection05/ShieldSection05_mesh",
+            Mesh = "/mods/nomads/effects/Entities/Shield05/Shield05_mesh",
+            MeshZ = "/mods/nomads/effects/Entities/Shield05/Shield05z_mesh",
             RegenAssistMult = 60,
 			
             ShieldEnergyDrainRechargeTime = 9,

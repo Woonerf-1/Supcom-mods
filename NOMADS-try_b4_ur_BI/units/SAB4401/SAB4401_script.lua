@@ -8,9 +8,13 @@ local EffectTemplate = import('/lua/EffectTemplates.lua')
 
 SAB4401 = Class(AShieldStructureUnit) {
 
+    -- LOUD-Fix: Pfade zeigten auf /effects/Entities/Shield05/... - das gab es nur ueber das archivierte
+    -- nomads-4-loud (doc.claude\_Altlasten\nomads-4-loud). Heute liegen die Dateien im Nomads-Mod.
+    -- Fehlende Emitter liessen Unit.OnShieldEnabled (LOUD\gamedata\lua\lua\sim\Unit.lua Z. 5144-5158)
+    -- abbrechen -> Schild kam nie in OnShieldIsUp -> keine Projektion auf Nachbar-Einheiten.
     ShieldEffects = {
-        '/effects/Entities/Shield05/Shield05_emit.bp',
-        '/effects/Entities/Shield05/Shield05b_emit.bp',
+        '/mods/nomads/effects/Entities/Shield05/Shield05_emit.bp',
+        '/mods/nomads/effects/Entities/Shield05/Shield05b_emit.bp',
     },
 
     --------------------------------------------------------------------------------
@@ -19,8 +23,7 @@ SAB4401 = Class(AShieldStructureUnit) {
 
     OnStopBeingBuilt = function(self, builder, layer)
 
-        AShieldStructureUnit.OnStopBeingBuilt(self, builder, layer)
-
+        -- vor dem Elternaufruf: der kann den Schild schon hochfahren (OnShieldIsUp braucht die Felder)
         self.ProjectedUnits = {}
         self.ShieldEffectsBag = {}
         self.ShieldProjectionEnabled = false
@@ -32,6 +35,8 @@ SAB4401 = Class(AShieldStructureUnit) {
             {'Orb', 'x', 45},
             {'Orb', 'z', 45},
         }
+
+        AShieldStructureUnit.OnStopBeingBuilt(self, builder, layer)
 
         self:ForkThread(function()
             WaitTicks(2)
@@ -47,22 +52,22 @@ SAB4401 = Class(AShieldStructureUnit) {
 
         self.ShieldProjectionEnabled = true
 
-        if not self.Manipulators[1][4] then
+        if self.Manipulators and not self.Manipulators[1][4] then
             for _, v in ipairs(self.Manipulators) do
                 v[4] = CreateRotator(self, v[1], v[2], nil, 0, v[3], v[3])
                 self.Trash:Add(v[4])
             end
         end
 
-        for _, v in ipairs(self.Manipulators) do
-            v[4]:SetTargetSpeed(v[3])
+        for _, v in ipairs(self.Manipulators or {}) do
+            if v[4] then v[4]:SetTargetSpeed(v[3]) end
         end
 
-        if not self.ShieldEffectsBag or table.getn(self.ShieldEffectsBag) == 0 then
-            for _, v in ipairs(self.ShieldEffects) do
-                table.insert(self.ShieldEffectsBag,
-                    CreateAttachedEmitter(self, 0, self:GetArmy(), v):ScaleEmitter(1.17)
-                )
+        -- Unit.OnShieldEnabled legt die ShieldEffects bereits an; hier nur skalieren (nil-sicher)
+        self.ShieldEffectsBag = self.ShieldEffectsBag or {}
+        for _, emit in self.ShieldEffectsBag do
+            if emit and emit.ScaleEmitter then
+                emit:ScaleEmitter(1.17)
             end
         end
 
@@ -215,7 +220,7 @@ SAB4401 = Class(AShieldStructureUnit) {
 
         if self.ShieldEffectsBag then
             for _, v in pairs(self.ShieldEffectsBag) do
-                v:Destroy()
+                if v then v:Destroy() end
             end
             self.ShieldEffectsBag = {}
         end

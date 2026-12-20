@@ -332,3 +332,11 @@ Details `CHANGELOG.md` (2026-12-13, Nomads). Stand:
 6. Zwei Stufen Orbital-Schlag wie FAF-Nomads - eingebaut, ungetestet.
 7. Taktik-U-Boot XNS0304 verlaesst die Fabrik nicht - Ursache nicht gefunden; Paul: nicht weiter verfolgen.
 8. ACU-Spawn-Sound (Meteor-Einschlag) -> LOUD-Cues. Erledigt, ungetestet.
+
+## 13. Dringend-Liste 2026-12-20
+
+Details `CHANGELOG.md` (2026-12-20). Kurz: Ingenieur-Transporter-Upgrades (gemeinsame Logik in `NAirTransportUnit`),
+ACU-Intel-Upgrades, Taktikraketen-`Trash`, Nomads-ASF XNA0303 auf LOUD-ASF-Werte, UI-Hook `construction.lua`.
+Der Nomads-ACU erzeugt fuer Intel Probe ADV LOUDs UEF-Satelliten XEA0002 (Bi-Men-Kopie entfernt).
+Bi-Men-SAB4401 nutzt die Schild-Dateien des Nomads-Mods (`/mods/nomads/effects/Entities/Shield05/...`) - braucht
+Nomads aktiv.

@@ -1,3 +1,4 @@
+local Buff = import('/lua/sim/Buff.lua')
 local DefaultUnits = import('/lua/defaultunits.lua')
 AirFactoryUnit = DefaultUnits.FactoryUnit
 local AirStagingPlatformUnit = DefaultUnits.AirStagingPlatformUnit
@@ -230,6 +231,84 @@ NAirUnit = Class(AirUnit) {
 NAirTransportUnit = Class(AirTransport) {
     BeamExhaustCruise = NomadsEffectTemplate.AirThrusterCruisingBeam,
     BeamExhaustIdle = NomadsEffectTemplate.AirThrusterIdlingBeam,
+
+    -- LOUD-Fix: Unit.WorkingState ruft OnCmdrUpgradeStart/-Finished (LOUD\gamedata\lua\lua\sim\Unit.lua Z. 4650, 4674),
+    -- die LOUD nur fuer StructureUnit und WalkingLandUnit definiert (defaultunits.lua Z. 692-695, 3503-3510).
+    -- Ohne sie brach jedes Upgrade der Ingenieur-Transporter (XNA0104, XNA0107) sofort ab.
+    OnCmdrUpgradeStart = function(self)
+        self.Upgrading = true
+    end,
+
+    OnCmdrUpgradeFinished = function(self)
+        self.Upgrading = nil
+    end,
+
+    -- Gemeinsame Upgrade-Logik der Ingenieur-Transporter (ersetzt die Einzelfaelle in XNA0104/XNA0107).
+    -- Je Einheit und Stufe ein eigener Buff (vorher teilten sich beide Einheiten die Namen und die
+    -- Werte der zuerst gebauten galten fuer beide). BuffType je Einheit mit REPLACE: eine neue Stufe
+    -- ersetzt die alte (LOUD\gamedata\lua\lua\sim\Buff.lua Z. 118). NewHealth/NewBuildRate/NewRegenRate
+    -- sind Gesamtwerte der Stufe.
+    EngineeringBuildRestriction = function(self)
+        return categories.NOMADS * (categories.BUILTBYTIER1ENGINEER + categories.BUILTBYTIER2COMMANDER + categories.BUILTBYTIER3COMMANDER + categories.BUILTBYTIER4COMMANDER)
+    end,
+
+    EngineeringEnhancement = function(self, enh)
+        local ubp = __blueprints[self.BlueprintID]
+        local enhs = ubp.Enhancements or {}
+        local bp = enhs[enh]
+        if not bp then return end
+
+        local buffType = 'NOMADSTRANSPORTENG_'..self.BlueprintID
+
+        -- alte Stufe entfernen, Bau-Freigaben zuruecksetzen
+        for name, _ in enhs do
+            local buffName = buffType..'_'..name
+            if Buff.HasBuff(self, buffName) then
+                Buff.RemoveBuff(self, buffName)
+            end
+        end
+        self:RestoreBuildRestrictions()
+        self:AddBuildRestriction(self:EngineeringBuildRestriction())
+
+        if string.sub(enh, -6) == 'Remove' then
+            return
+        end
+
+        -- Bau-Freigaben der ganzen Kette (diese Stufe und ihre Voraussetzungen)
+        local e = enh
+        while e and enhs[e] do
+            local adds = enhs[e].BuildableCategoryAdds
+            if type(adds) == 'string' then
+                self:RemoveBuildRestriction(ParseEntityCategory(adds))
+            elseif type(adds) == 'table' then
+                for _, c in adds do
+                    self:RemoveBuildRestriction(ParseEntityCategory(c))
+                end
+            end
+            e = enhs[e].Prerequisite
+        end
+
+        local buffName = buffType..'_'..enh
+        if not Buffs[buffName] then
+            BuffBlueprint {
+                Name = buffName,
+                DisplayName = buffName,
+                BuffType = buffType,
+                Stacks = 'REPLACE',
+                Duration = -1,
+                Affects = {
+                    BuildRate = { Add = (bp.NewBuildRate or ubp.Economy.BuildRate or 0) - (ubp.Economy.BuildRate or 0), Mult = 1 },
+                    MaxHealth = { Add = bp.NewHealth or 0, Mult = 1.0 },
+                    Regen = { Add = bp.NewRegenRate or 0, Mult = 1.0 },
+                },
+            }
+        end
+        Buff.ApplyBuff(self, buffName)
+        -- neue Lebenspunkte gleich auffuellen (Buff hebt nur das Maximum an)
+        if bp.NewHealth and bp.NewHealth > 0 then
+            self:AdjustHealth(self, bp.NewHealth)
+        end
+    end,
 }
 
 ---@class NExperimentalAirTransportUnit : NAirTransportUnit

@@ -222,7 +222,7 @@ UnitBlueprint{
             BuildTime = 250,
 
             NewBuildRate = 12,
-            NewHealth = 100,
+            NewHealth = 1000, -- war 100 (weniger als T1 = 500); Stufen ersetzen sich, daher Gesamtwert
             NewRegenRate = 5,
 			
             BuildableCategoryAdds = 'BUILTBYTIER2COMMANDER NOMADS',
