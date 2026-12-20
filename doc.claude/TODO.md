@@ -16,6 +16,7 @@ Vermerk "Aufgeraeumt 2026-10-14" dabei.
 
 ## 1. UI / Layout
 - [ ] nomaden bauanimationen aktivieren (wurden deaktiwiert da sie nicht ausgingen, diesen feher auch beheben)
+- [ ] display upgrades wie bei scu's bei der auswahl auch für andere units wie den xnl0303 oder den yoinker air transport
 - [ ] UI-Layout korrigieren: Die Unit-UI sitzt zu tief, dadurch überlappen sich Elemente. **2026-12-20:** Fehler in `construction.lua` behoben (Nomads-Hook `Nomads\hook\lua\ui\game\construction.lua`); prüfen, ob das Layout damit wieder stimmt.
 ```text
 warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...nce\loud\bin\..\gamedata\lua.scd\lua\maui\bitmap.lua(51): Game object has been destroyed
