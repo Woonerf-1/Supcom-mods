@@ -41,7 +41,7 @@ Relevanter Fehler:
 ...\gamedata\lua.scd\lua\sim\unit.lua(5154): in function `OnShieldEnabled'
 ...\gamedata\lua.scd\lua\shield.lua(545): in function <...\gamedata\lua.scd\lua\shield.lua:513>
 ```
-
+- [ ] stop xns3301 from viewing when targetet unit dies (eye of piffpuff)
 ## 3. Airforce Rebalance
 
 - [ ] Penetration Fighters entfernen.
