@@ -14,41 +14,38 @@ Vermerk "Aufgeraeumt 2026-10-14" dabei.
 
 # Dringend
 
-## 1. Redistribute Bi-Men Mod
-(nicht so relevant aktuell)
-- [ ] `CNB` → `HCPP`
-- [ ] `SAB 4401` → Square Shields
-- [ ] `SEA 0106` → Navy / Air? (Zuordnung noch prüfen)
-- [ ] `SEA 0401` → Air, falls die Unit beibehalten wird
-- [ ] `SSB 3301` → Dynamic Gameplay
-- [ ] `WAB 0201` → Basegame Revamp
+## 1. UI / Layout
 
-## 2. Bi-Men
-
-- [ ] Shield-Funktion reparieren.
-- [ ] Prüfen und beheben, warum die Bi-Men-Units während des Transits beschädigt wurden.
-
-### SAB 4401 – Shield-Problem
-
-Das Schild `SAB4401` verhält sich nicht wie vorgesehen: Es generiert keine Schilde für umliegende Units.
-
-- [ ] Ursache prüfen. Vermutung: Es wird noch auf `Nomads-4-loud` zugegriffen.
-- [ ] Shield-Implementierung bzw. Kompatibilität mit der aktuellen LOUD-Version korrigieren.
-
-Relevanter Fehler:
-
+- [ ] UI-Layout korrigieren: Die Unit-UI sitzt zu tief, dadurch überlappen sich Elemente.
 ```text
-...\gamedata\lua.scd\lua\sim\unit.lua(5154): in function `OnShieldEnabled'
-...\gamedata\lua.scd\lua\shield.lua(545): in function <...\gamedata\lua.scd\lua\shield.lua:513>
+warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3198): attempt to loop over field `?' (a nil value)
+         stack traceback:
+         	...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3198): in function `ConvertID'
+         	...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3222): in function `OnSelection'
+         	...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua(714): in function <...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua:664>
+         	...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua(1316): in function <...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua:1313>
 ```
-- [ ] stop xns3301 from viewing when targetet unit dies (eye of piffpuff)
-## 3. Airforce Rebalance
+- [ ] Abstände und Positionierung der UI-Elemente prüfen und so anpassen, dass Buttons, Icons und Tooltip-/Infobereiche nicht ineinanderlaufen.
+- [ ] Im Spiel mit verschiedenen Auflösungen bzw. UI-Skalierungen testen.
 
-- [ ] Penetration Fighters entfernen.
-- [ ] Änderungen am ASF entfernen.
-- [ ] Nomads-ASF ebenfalls auf dasselbe Level wie die übrigen ASF setzen.
+## 2. Unit firing
 
-## 4. Nomads – Units und Upgrades
+- [ ] Long-Range-Waffe nova reparieren: Sie soll auch dann feuern, wenn das Short-Range-Ziel bzw. die Short-Range-Waffe nicht in Reichweite ist.
+- [ ] Prüfen, warum die Long-Range-Waffe (nova) aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat.
+- [ ] fix this error
+```
+warning: Error running OnCreate script in Entity /mods/nomads/projectiles/ntacticalmissile2/ntacticalmissile2_proj.bp at 000020001C39D000: ...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(483): attempt to call method `Add' (a nil value)
+         stack traceback:
+         	...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(483): in function `CreateUnderWaterEffects'
+         	...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(388): in function `OnCreate'
+         	...tiles\ntacticalmissile2\ntacticalmissile2_script.lua(8): in function <...tiles\ntacticalmissile2\ntacticalmissile2_script.lua:6>
+         	[C]: ?
+         	...ance\loud\bin\..\gamedata\lua.scd\lua\sim\weapon.lua(634): in function `CreateProjectileForWeapon'
+         	...d\bin\..\gamedata\lua.scd\lua\sim\defaultweapons.lua(177): in function `CreateProjectileAtMuzzle'
+         	...ce\loud\bin\..\usermods\nomads\lua\nomadsweapons.lua(502): in function `CreateProjectileAtMuzzle'
+         	...d\bin\..\gamedata\lua.scd\lua\sim\defaultweapons.lua(1371): in function <...d\bin\..\gamedata\lua.scd\lua\sim\defaultweapons.lua:1197>
+```
+## 3. Nomads – Units und Upgrades
 
 ### XEA0002
 
@@ -78,54 +75,58 @@ warning: Error running lua script: ...liance\loud\bin\..\gamedata\lua.scd\lua\si
          stack traceback:
          	...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua(4650): in function <...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua:4648>
 ```
-
-## 5. Pause-Button / Upgrade-Verhalten
-
-- [x] Sicherstellen, dass alle Units, die eine Pause-Funktion benötigen, einen Pause-Button haben. (storages speziell)
-- [x] Das gilt ausdrücklich auch für Mass Storages, die Upgrades durchführen können.
-
-## 6. Beamer
+## 4. Beamer
 
 - [ ] Beamer darf nur unsichtbar werden, wenn es mindestens 3 Sekunden stillsteht.
 - [ ] Cooldown: 3 Sekunden. (Alle übrigen bisherigen Regeln bleiben unverändert.)
 
-## 7. Upgrade-Bereinigung
+## 5. Bi-Men
+
+- [ ] Shield-Funktion reparieren.
+- [ ] Prüfen und beheben, warum die Bi-Men-Units während des Transits beschädigt wurden.
+
+### SAB 4401 – Shield-Problem
+
+Das Schild `SAB4401` verhält sich nicht wie vorgesehen: Es generiert keine Schilde für umliegende Units.
+
+- [ ] Ursache prüfen. Vermutung: Es wird noch auf `Nomads-4-loud` zugegriffen.
+- [ ] Shield-Implementierung bzw. Kompatibilität mit der aktuellen LOUD-Version korrigieren.
+
+Relevanter Fehler:
+
+```text
+...\gamedata\lua.scd\lua\sim\unit.lua(5154): in function `OnShieldEnabled'
+...\gamedata\lua.scd\lua\shield.lua(545): in function <...\gamedata\lua.scd\lua\shield.lua:513>
+```
+- [ ] stop xns3301 from viewing when targetet unit dies (eye of piffpuff)
+
+
+
+## 6. Pause-Button / Upgrade-Verhalten
+
+- [x] Sicherstellen, dass alle Units, die eine Pause-Funktion benötigen, einen Pause-Button haben. (storages speziell)
+- [x] Das gilt ausdrücklich auch für Mass Storages, die Upgrades durchführen können.
+
+## 7. Redistribute Bi-Men Mod
+(nicht so relevant aktuell)
+- [ ] `CNB` → `HCPP`
+- [ ] `SAB 4401` → Square Shields
+- [ ] `SEA 0106` → Navy / Air? (Zuordnung noch prüfen)
+- [ ] `SEA 0401` → Air, falls die Unit beibehalten wird
+- [ ] `SSB 3301` → Dynamic Gameplay
+- [ ] `WAB 0201` → Basegame Revamp
+
+## 8. Airforce Rebalance
+
+- [ ] Penetration Fighters entfernen.
+- [ ] Änderungen am ASF entfernen.
+- [ ] Nomads-ASF ebenfalls auf dasselbe Level wie die übrigen ASF setzen.
+
+## 9. Upgrade-Bereinigung
 
 - [x] T2 → T3 Energy Storage: Upgrade ergänzen bzw. prüfen.
 - [x] T3 Shield Upgrade entfernen.
 - [x] Kein T3 → T3 Stealth-Upgrade und keine entsprechenden Build-Upgrade-Sachen.
-
-## 8. Unit firing
-
-- [ ] Long-Range-Waffe nova reparieren: Sie soll auch dann feuern, wenn das Short-Range-Ziel bzw. die Short-Range-Waffe nicht in Reichweite ist.
-- [ ] Prüfen, warum die Long-Range-Waffe (nova) aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat.
-- [ ] fix this error
-```
-warning: Error running OnCreate script in Entity /mods/nomads/projectiles/ntacticalmissile2/ntacticalmissile2_proj.bp at 000020001C39D000: ...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(483): attempt to call method `Add' (a nil value)
-         stack traceback:
-         	...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(483): in function `CreateUnderWaterEffects'
-         	...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(388): in function `OnCreate'
-         	...tiles\ntacticalmissile2\ntacticalmissile2_script.lua(8): in function <...tiles\ntacticalmissile2\ntacticalmissile2_script.lua:6>
-         	[C]: ?
-         	...ance\loud\bin\..\gamedata\lua.scd\lua\sim\weapon.lua(634): in function `CreateProjectileForWeapon'
-         	...d\bin\..\gamedata\lua.scd\lua\sim\defaultweapons.lua(177): in function `CreateProjectileAtMuzzle'
-         	...ce\loud\bin\..\usermods\nomads\lua\nomadsweapons.lua(502): in function `CreateProjectileAtMuzzle'
-         	...d\bin\..\gamedata\lua.scd\lua\sim\defaultweapons.lua(1371): in function <...d\bin\..\gamedata\lua.scd\lua\sim\defaultweapons.lua:1197>
-```
-
-## 9. UI / Layout
-
-- [ ] UI-Layout korrigieren: Die Unit-UI sitzt zu tief, dadurch überlappen sich Elemente.
-```text
-warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3198): attempt to loop over field `?' (a nil value)
-         stack traceback:
-         	...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3198): in function `ConvertID'
-         	...e\loud\gamedata\lua.scd\lua\ui\game\construction.lua(3222): in function `OnSelection'
-         	...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua(714): in function <...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua:664>
-         	...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua(1316): in function <...iance\loud\gamedata\lua.scd\lua\ui\game\gamemain.lua:1313>
-```
-- [ ] Abstände und Positionierung der UI-Elemente prüfen und so anpassen, dass Buttons, Icons und Tooltip-/Infobereiche nicht ineinanderlaufen.
-- [ ] Im Spiel mit verschiedenen Auflösungen bzw. UI-Skalierungen testen.
 
 ## 10. Allgemeiner Test
 
