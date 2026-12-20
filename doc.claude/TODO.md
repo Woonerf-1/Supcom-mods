@@ -77,8 +77,8 @@ warning: Error running lua script: ...liance\loud\bin\..\gamedata\lua.scd\lua\si
 ```
 ## 4. Beamer
 
-- [ ] Beamer darf nur unsichtbar werden, wenn es mindestens 3 Sekunden stillsteht.
-- [ ] Cooldown: 3 Sekunden. (Alle übrigen bisherigen Regeln bleiben unverändert.)
+- [x] Beamer darf nur unsichtbar werden, wenn es mindestens 3 Sekunden stillsteht. (2026-12-20, XNL0402, ungetestet)
+- [x] Cooldown: 3 Sekunden. (Alle übrigen bisherigen Regeln bleiben unverändert.)
 
 ## 5. Bi-Men
 

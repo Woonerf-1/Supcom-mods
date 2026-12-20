@@ -20,8 +20,10 @@
   `_Altlasten` (LOUD-Originale gelten wieder; SRA/SSA0313 gibt es ohne den Mod nicht). KI-Eintrag `T3FighterAdv` und
   Beschreibungen raus. **Nomads-ASF XNA0303** auf LOUD-ASF-Werte (HP 2200, Regen 6, M 660, E 48000, Zeit 7579,
   24 Tempo, 410 DPS, 40 Reichweite, Sicht 36, Treibstoff 400, Panzerung `Light` - `ASF` gibt es in LOUD nicht).
-- **Orlok SRA4212** (Annahme: der "Beamber"): Tarnung erst nach 3 s Stillstand am Boden, 3 s Abklingzeit nach jedem
-  Enttarnen (Bewegung, Abheben, Schuss). Tarnschalter, Schuss- und Treibstoffregel wie bisher.
+- **Beamer XNL0402** (`Nomads\units\XNL0402\XNL0402_Script.lua`): Tarnung erst nach 3 s Stillstand, 3 s Abklingzeit
+  nach jedem Enttarnen; Bewegung enttarnt sofort. Uebrige Regeln (Upgrade, volle Gesundheit, 30 s nach Schuss) bleiben.
+  Dabei behoben: der manuell ausgeschaltete Tarnschalter wurde ignoriert. (Eine zuerst an der Orlok SRA4212 gebaute
+  Fassung - Fehldeutung von "Beamber" - ist zurueckgenommen.)
 - **UI**: `Nomads\hook\lua\ui\game\construction.lua` - `OnSelection` brach mit Nomads-Ingenieur ab
   (`construction.lua` Z. 3183-3198, Praefix-Tabelle ohne NOMADS).
 - **XNL0303 Raketen** (`Nomads\units\XNL0303\XNL0303_unit.bp`): Reichweite 45 (FAF: 20), aber `SlavedToBody` mit
