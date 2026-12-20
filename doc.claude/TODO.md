@@ -73,11 +73,16 @@ Falling back to 'Unit' in '/lua/sim/unit.lua'.
 ### Engineering Transporter
 
 - [ ] Upgrades der Engineering Transporter reparieren; aktuell funktionieren sie nicht wie vorgesehen. Unit soll mehr health haben nachdem sie geupgradet wird sowas
+```
+warning: Error running lua script: ...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua(4650): attempt to call method `OnCmdrUpgradeStart' (a nil value)
+         stack traceback:
+         	...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua(4650): in function <...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua:4648>
+```
 
 ## 5. Pause-Button / Upgrade-Verhalten
 
-- [ ] Sicherstellen, dass alle Units, die eine Pause-Funktion benötigen, einen Pause-Button haben. (storages speziell)
-- [ ] Das gilt ausdrücklich auch für Mass Storages, die Upgrades durchführen können.
+- [x] Sicherstellen, dass alle Units, die eine Pause-Funktion benötigen, einen Pause-Button haben. (storages speziell)
+- [x] Das gilt ausdrücklich auch für Mass Storages, die Upgrades durchführen können.
 
 ## 6. Beamber
 
@@ -86,14 +91,27 @@ Falling back to 'Unit' in '/lua/sim/unit.lua'.
 
 ## 7. Upgrade-Bereinigung
 
-- [ ] T2 → T3 Energy Storage: Upgrade ergänzen bzw. prüfen.
+- [x] T2 → T3 Energy Storage: Upgrade ergänzen bzw. prüfen.
 - [x] T3 Shield Upgrade entfernen.
 - [x] Kein T3 → T3 Stealth-Upgrade und keine entsprechenden Build-Upgrade-Sachen.
 
-## 8. Nova
+## 8. Unit firing
 
 - [ ] Long-Range-Waffe reparieren: Sie soll auch dann feuern, wenn das Short-Range-Ziel bzw. die Short-Range-Waffe nicht in Reichweite ist.
 - [ ] Prüfen, warum die Long-Range-Waffe aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat.
+- [ ]fix this error
+```
+warning: Error running OnCreate script in Entity /mods/nomads/projectiles/ntacticalmissile2/ntacticalmissile2_proj.bp at 000020001C39D000: ...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(483): attempt to call method `Add' (a nil value)
+         stack traceback:
+         	...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(483): in function `CreateUnderWaterEffects'
+         	...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(388): in function `OnCreate'
+         	...tiles\ntacticalmissile2\ntacticalmissile2_script.lua(8): in function <...tiles\ntacticalmissile2\ntacticalmissile2_script.lua:6>
+         	[C]: ?
+         	...ance\loud\bin\..\gamedata\lua.scd\lua\sim\weapon.lua(634): in function `CreateProjectileForWeapon'
+         	...d\bin\..\gamedata\lua.scd\lua\sim\defaultweapons.lua(177): in function `CreateProjectileAtMuzzle'
+         	...ce\loud\bin\..\usermods\nomads\lua\nomadsweapons.lua(502): in function `CreateProjectileAtMuzzle'
+         	...d\bin\..\gamedata\lua.scd\lua\sim\defaultweapons.lua(1371): in function <...d\bin\..\gamedata\lua.scd\lua\sim\defaultweapons.lua:1197>
+```
 
 ## 9. UI / Layout
 
