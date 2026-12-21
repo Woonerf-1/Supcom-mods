@@ -200,9 +200,6 @@ XNL0001 = Class(ACUUnit) {
         self.CapActiveThread = nil
         self.Sync.AutoCapacitor = false
         
-        self.SpysatEnabled = false
-        self.IntelPackage = false
-        self.IntelPackageOn = false
         self:RemoveToggleCap('RULEUTC_IntelToggle')
         self:RemoveToggleCap('RULEUTC_SpecialToggle')
         self.CapChargingEnabled = false
@@ -632,10 +629,6 @@ XNL0001 = Class(ACUUnit) {
 
     OnKilled = function(self, instigator, type, overkillRatio)
         self:SetOrbitalBombardEnabled(false)
-        if self.Satellite and not self.Satellite:IsDead() and not self.Satellite.IsDying then
-            self.Satellite:Kill()
-			self.Satellite = nil
-        end
         if self.OrbitalUnit then self.OrbitalUnit.AssignedUnit = nil end
         ACUUnit.OnKilled(self, instigator, type, overkillRatio)
     end,
@@ -736,34 +729,6 @@ XNL0001 = Class(ACUUnit) {
         self:ForkThread(self.DoMeteorAnim)
     end,
 
-    EXSatSpawn = function(self)
-
-        while self.SpysatEnabled and self.IntelPackageOn and not self.Dead do
-	
-			local location = self:GetPosition('IntelProbe1')
-			
-			self.Satellite = CreateUnitHPR('XEA0002', self:GetArmy(), location[1], location[2], location[3], 0,0,0 )
-
-			self.Satellite:AttachTo(self, 'IntelProbe1')
-			
-			TrashAdd( self.Trash, self.Satellite )
-			
-			self.Satellite.Parent = self
-			self.Satellite:SetParent(self, 'SpySat')
-			
-			self:PlayUnitSound('LaunchSat')
-			
-			self.Satellite:DetachFrom()
-			self.Satellite:Open()
-            
-			-- for respawns --
-			while not self.Satellite.Dead and self.IntelPackageOn do
-				WaitTicks(100)
-			end
-	
-        end
-    end,
-
     HeadRotationThread = function(self)
         -- keeps the head pointed at the current target (position)
         local nav = self:GetNavigator()
@@ -835,6 +800,64 @@ XNL0001 = Class(ACUUnit) {
 
 
 
+    -- =====================================================================================================================
+    -- INTEL-SONDE (wie FAF-Nomads)
+
+    -- condition: 'IntelProbe', 'IntelProbeAdv' oder false
+    SetIntelProbe = function(self, condition)
+        local brain = self:GetAIBrain()
+        brain:SetUnitSpecialAbility(self, 'NomadsIntelProbeAdvanced', {Enabled = ('IntelProbeAdv' == condition), AvailableNowUnit = 1})
+        brain:SetUnitSpecialAbility(self, 'NomadsIntelProbe', {Enabled = ('IntelProbe' == condition), AvailableNowUnit = 1})
+        if not self.OrbitalUnit or self.OrbitalUnit.Dead then
+            self.OrbitalUnit = nil
+            self:GetOrbitalUnit()
+        end
+        if not self.OrbitalUnit then return end
+        if condition then
+            self.OrbitalUnit:SetMovementTarget(self)
+        elseif not self:HasEnhancement('OrbitalBombardment') and not self:HasEnhancement('OrbitalBombardmentHeavy') then
+            self.OrbitalUnit:SetMovementTarget(false)
+        end
+    end,
+
+    -- aufgerufen von den Task-Skripten root\lua\sim\tasks\NomadsIntelProbe(Advanced).lua
+    RequestProbe = function(self, location, probeType, data)
+        if not self.OrbitalUnit or self.OrbitalUnit.Dead then
+            self.OrbitalUnit = nil
+            self:GetOrbitalUnit()
+        end
+        if self.OrbitalUnit then
+            if not self.IntelProbeEntity or self.IntelProbeEntity:BeenDestroyed() then
+                self.IntelProbeEntity = self.OrbitalUnit:LaunchProbe(location, probeType, data)
+            else
+                WARN('Nomads: tried to create a duplicate intel probe, skipping creation')
+            end
+            self:ForkThread(self.ProbeCooldownThread, data.CoolDownTime or 60)
+            return self.IntelProbeEntity   -- LOUD-Fix: FAF gab nichts zurueck -> Task meldete sofort "Fail"
+        else
+            WARN('Nomads: tried to launch intel probe without orbital unit, aborting.')
+        end
+    end,
+
+    -- FAF ruft SetSpecialAbilityAvailability auf, das es nirgends gibt -> hier ueber das Brain
+    SetSpecialAbilityAvailability = function(self, abilityName, n)
+        self:GetAIBrain():SetUnitSpecialAbility(self, abilityName, {AvailableNowUnit = n})
+    end,
+
+    ProbeCooldownThread = function(self, duration)
+        self:SetSpecialAbilityAvailability('NomadsIntelProbe', 0)
+        self:SetSpecialAbilityAvailability('NomadsIntelProbeAdvanced', 0)
+        for i = 0, duration, 0.1 do
+            if self:BeenDestroyed() or self.Dead then return end
+            self:SetWorkProgress(i / duration)
+            WaitSeconds(0.1)
+        end
+        self:SetWorkProgress(0)
+        self:SetSpecialAbilityAvailability('NomadsIntelProbe', 1)
+        self:SetSpecialAbilityAvailability('NomadsIntelProbeAdvanced', 1)
+    end,
+
+
     OnScriptBitClear = function(self, bit)
         if bit == 0 then -- RULEUTC_SpecialToggle
             if self.HasCapacitorAbility then
@@ -843,24 +866,6 @@ XNL0001 = Class(ACUUnit) {
                 end
             end
         
-        elseif bit == 3 and self.IntelPackage and not self.IntelPackageOn then    -- Radar & Rhianne Intel
-
-            -- add command slot consumption when radar turned on
-            self.EnergyConsumption['Total'] = self.EnergyConsumption['Total'] + self.EnergyConsumption['Command']
-
-            self:EnableUnitIntel('Radar')
-            self:EnableUnitIntel('Sonar')
-            self:EnableUnitIntel('Omni')
-         
-            -- self.RadarDish1:SetTargetSpeed(32)
-
-            self.IntelPackageOn = true
-            
-            if self.SpysatEnabled then
-                self:ForkThread(self.EXSatSpawn)
-            end
-        
-
         elseif bit == 4 then
             self:SetProductionPerSecondMass(self.RASMassProductionHigh)
             self:SetProductionPerSecondEnergy(self.RASEnergyProductionLow)
@@ -926,23 +931,6 @@ XNL0001 = Class(ACUUnit) {
                 ACUUnit.OnScriptBitSet(self, bit)
         end
 
-        elseif bit == 3 and self.IntelPackage and self.IntelPackageOn then
-
-            self.EnergyConsumption['Total'] = self.EnergyConsumption['Total'] - self.EnergyConsumption['Command']
-
-            self:DisableUnitIntel('Radar')
-            self:DisableUnitIntel('Sonar')
-            self:DisableUnitIntel('Omni')
-         
-            -- self.RadarDish1:SetTargetSpeed(0) 
-
-            self.IntelPackageOn = false
-            
-            if self.SpysatEnabled and self.Satellite then
-                self.Satellite:Kill()
-                self.Satellite = nil
-            end
-
         elseif bit == 4 then
             self:SetProductionPerSecondMass(self.RASMassProductionLow)
             self:SetProductionPerSecondEnergy(self.RASEnergyProductionHigh)
@@ -989,76 +977,80 @@ XNL0001 = Class(ACUUnit) {
             -- self:SetIntelProbe( 'IntelProbe' )
         -- end,
     -- },
-    -- gemeinsamer Rueckbau fuer IntelRemove / IntelProbeAdvRemove
-    RemoveIntelPackage = function(self)
-        if self.IntelPackageOn then
-            self:SetScriptBit('RULEUTC_IntelToggle', true)   -- aus: Verbrauch abziehen, Intel aus, Satellit weg
-        end
-        self.SpysatEnabled = false
-        if self.Satellite and not self.Satellite.Dead and not self.Satellite.IsDying then
-            self.Satellite:Kill()
-        end
-        self.Satellite = nil
-        self.StealthEnh = false
-        self.EnergyConsumption['Command'] = 0
-        for _, b in {'ACU_T3_Intel_Package', 'ACU_T2_Intel_Package'} do
-            if Buff.HasBuff(self, b) then
-                Buff.RemoveBuff(self, b)
-            end
-        end
-        self.IntelPackage = false
-        self.IntelPackageOn = false
-        self:RemoveToggleCap('RULEUTC_IntelToggle')
-        if self.IntelEffectsBag then
-            EffectUtil.CleanupEffectBag(self,'IntelEffectsBag')
-            self.IntelEffectsBag = nil
-        end
-        self:HideBone('IntelProbe1', true)
-        self:HideBone('IntelProbe2', true)
-    end,
-
     EnhancementBehaviours = {
-        -- LOUD-Fix (Intel/IntelProbeAdv): Energie wurde nie berechnet (erst abgezogen, dann derselbe Wert
-        -- addiert -> 0), die "Remove"-Faelle nahmen Buffs, Schalter und Verbrauch nicht zurueck.
-        -- Ablauf jetzt: Intel aus (zieht alten Verbrauch ab) -> neuen Verbrauch setzen -> Intel an (addiert ihn).
-        -- Buffs ACU_T2/T3_Intel_Package aus LOUD\gamedata\lua\lua\sim\buffdefinitions.lua Z. 1406/1430.
-        Intel = function(self, bp)
-            self.IntelPackage = true
-            self:AddToggleCap('RULEUTC_IntelToggle')
-            self:SetScriptBit('RULEUTC_IntelToggle', true)    -- aus (falls an)
-            self.EnergyConsumption[bp.Slot] = bp.ConsumptionPerSecondEnergy or 0
-            Buff.ApplyBuff(self, 'ACU_T2_Intel_Package')
-            self:SetScriptBit('RULEUTC_IntelToggle', false)   -- an: Verbrauch + Radar/Sonar/Omni
+        -- Intel-Sonde wie FAF-Nomads (Quelle: FAF nomads units\XNL0001\XNL0001_script.lua):
+        -- Faehigkeit "Sonde starten" in der Faehigkeiten-Leiste, die Fregatte (XNO0001) wirft eine
+        -- Sonde (Projektil NIntelProbe1 -> Einheit XNY0001) ab. Kein LOUD-Satellit XEA0002 mehr.
+        IntelProbe = function(self, bp)
+            self:AddEnhancementEmitterToBone( true, 'IntelProbe1' )
+            self:SetIntelProbe( 'IntelProbe' )
+            if not Buffs['NomadsACUIntelProbe'] then
+                BuffBlueprint {
+                    Name = 'NomadsACUIntelProbe',
+                    DisplayName = 'NomadsACUIntelProbe',
+                    BuffType = 'PROBEINTEL',
+                    Stacks = 'REPLACE',
+                    Duration = -1,
+                    Affects = {
+                        OmniRadius = {
+                            Add = bp.ProbeExtraOmniRadius or 34,
+                            Mult = 1,
+                        },
+                    },
+                }
+            end
+            Buff.ApplyBuff(self, 'NomadsACUIntelProbe')
             self:ShowBone('IntelProbe1', true)
+            self.Sync.HasIntelProbeAbility = true
         end,
 
-        IntelRemove = function(self, bp)
-            self:RemoveIntelPackage()
+        IntelProbeRemove = function(self, bp)
+            self:AddEnhancementEmitterToBone( false, 'IntelProbe1' )
+            self:SetIntelProbe(false)
+            if Buff.HasBuff(self, 'NomadsACUIntelProbe') then
+                Buff.RemoveBuff(self, 'NomadsACUIntelProbe')
+            end
+            self:HideBone('IntelProbe1', true)
+            self:HideBone('IntelProbe2', true)
+            self.Sync.HasIntelProbeAbility = false
         end,
 
         IntelProbeAdv = function(self, bp)
-            self.IntelPackage = true
-            self:AddToggleCap('RULEUTC_IntelToggle')
-            self:SetScriptBit('RULEUTC_IntelToggle', true)    -- aus: alter Verbrauch weg, Satellit weg
-            self.EnergyConsumption[bp.Slot] = bp.ConsumptionPerSecondEnergy or 0
-            if not Buff.HasBuff(self, 'ACU_T2_Intel_Package') then
-                Buff.ApplyBuff(self, 'ACU_T2_Intel_Package')
+            self:SetIntelProbe( 'IntelProbeAdv' )
+            if not Buffs['NomadsACUIntelProbeAdv'] then
+                BuffBlueprint {
+                    Name = 'NomadsACUIntelProbeAdv',
+                    DisplayName = 'NomadsACUIntelProbeAdv',
+                    BuffType = 'PROBEINTEL',
+                    Stacks = 'REPLACE',
+                    Duration = -1,
+                    Affects = {
+                        OmniRadius = {
+                            Add = bp.ProbeAdvExtraOmniRadius or 74,
+                            Mult = 1,
+                        },
+                    },
+                }
             end
-            Buff.ApplyBuff(self, 'ACU_T3_Intel_Package')
-            self.SpysatEnabled = true
-            self.Satellite = false
-            if self.IntelEffectsBag then
-                EffectUtil.CleanupEffectBag(self,'IntelEffectsBag')
-                self.IntelEffectsBag = nil
-            end
-            self.StealthEnh = true
-            self:SetScriptBit('RULEUTC_IntelToggle', false)   -- an: Verbrauch + Satellit (EXSatSpawn)
+            Buff.ApplyBuff(self, 'NomadsACUIntelProbeAdv')   -- REPLACE: ersetzt NomadsACUIntelProbe
             self:ShowBone('IntelProbe1', true)
             self:ShowBone('IntelProbe2', true)
+            self.Sync.HasIntelProbeAbility = false
+            self.Sync.HasIntelProbeAdvancedAbility = true
         end,
 
         IntelProbeAdvRemove = function(self, bp)
-            self:RemoveIntelPackage()
+            self:AddEnhancementEmitterToBone( false, 'IntelProbe1' )
+            self:SetIntelProbe(false)
+            for _, b in {'NomadsACUIntelProbeAdv', 'NomadsACUIntelProbe'} do
+                if Buff.HasBuff(self, b) then
+                    Buff.RemoveBuff(self, b)
+                end
+            end
+            self:HideBone('IntelProbe1', true)
+            self:HideBone('IntelProbe2', true)
+            self.Sync.HasIntelProbeAbility = false
+            self.Sync.HasIntelProbeAdvancedAbility = false
         end,
 
         GunUpgrade = function(self, bp)

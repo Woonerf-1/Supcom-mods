@@ -1,3 +1,14 @@
+## 2026-12-21 - Nomads-ACU Intel-Sonde wie FAF, Nova-Raketen 2. Versuch
+
+- **ACU Intel Probe / Intel Probe ADV** (`Nomads\units\XNL0001\`): zurueck auf den FAF-Nomads-Code - Sonde ueber die
+  Faehigkeiten-Leiste, abgeworfen von der Fregatte, Augen-Leuchteffekt, Omni-Buff. LOUD-Satellit XEA0002, Intel-Schalter
+  und Dauer-Energieverbrauch entfallen. Upgrade-Namen wieder `IntelProbe`/`IntelProbeRemove`. Details `mods\Nomads.md` 14.
+- **XNL0303 Nova Raketen** (`Nomads\units\XNL0303\XNL0303_unit.bp`): erster Fix war laut Paul nicht die Ursache.
+  Mit `MuzzleVelocity` 15 und 15 Grad Neigung reichte der Bogen nur ca. 23 (Wurfweite v^2*sin(2a)/g) - die Waffe fand
+  ihr Ziel auf 45 nie erreichbar. Jetzt `MuzzleVelocity` 25, `TurretPitchRange` 25,
+  `ProjectileLifetimeUsesMultiplier` 1.5. Nicht belegt, dass das die Ursache ist (TODO).
+- **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
+
 ## 2026-12-20 - Dringend-Liste (Paul): Bi-Men-Schild, Transporter-Upgrades, ACU-Intel, ASF, Orlok, UI
 
 - **SAB4401 Schild** (`NOMADS-try_b4_ur_BI\units\SAB4401\`): Meshes/Emitter zeigten auf `/effects/Entities/Shield05/...`

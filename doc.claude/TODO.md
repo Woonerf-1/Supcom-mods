@@ -47,7 +47,7 @@ warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...nce\lo
 ## 2. Unit firing
 
 - [ ] (2026-12-20, XNL0303 Nova, ungetestet) Long-Range-Waffe nova reparieren: Sie soll auch dann feuern, wenn das Short-Range-Ziel bzw. die Short-Range-Waffe nicht in Reichweite ist.
-- [ ] Prüfen, warum die Long-Range-Waffe (nova) aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat. **(war nicht der grund)** Raketen (Reichweite 45) waren `SlavedToBody` mit 20° Schwenkbereich; der Rumpf dreht nur zum Ziel der Hauptkanone (28). (war nicht der grund)
+- [ ] Prüfen, warum die Long-Range-Waffe (nova) aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat. **(war nicht der grund)** Raketen (Reichweite 45) waren `SlavedToBody` mit 20° Schwenkbereich; der Rumpf dreht nur zum Ziel der Hauptkanone (28). (war nicht der grund) **2026-12-21, 2. Versuch:** Wurfweite zu kurz (v 15, Neigung 15° -> ca. 23 statt 45) - `MuzzleVelocity` 25, `TurretPitchRange` 25. Ungetestet.
 - [ ] fix this error (2026-12-20: `self.Trash` in LOUD-Projektilen erst nach ForkThread vorhanden - `nomadsprojectiles.lua` legt ihn an)
 ```
 warning: Error running OnImpact script in Entity /mods/nomads/projectiles/nbombproj4/nbombproj4_proj.bp at 000020001E27E800: attempt to use as number a nil value
@@ -67,8 +67,8 @@ warning: Error running OnImpact script in Entity /mods/nomads/projectiles/nbombp
 ### XEA0002
 
 - [x] `XEA0002` entfernen, falls die Nomads-Basisstruktur wiederhergestellt wird. (2026-12-20: Bi-Men-Kopie überschrieb LOUDs UEF-Satelliten; entfernt, Nomads-ACU nutzt LOUDs XEA0002)
-- [ ] Commander-Upgrades prüfen: `Intel Probe` und `Intel Probe ADV`.
-- [ ] Prüfen, ob sich die Upgrade-Probleme beheben lassen und auf original NOMADS code zurucksetzten lässt (ohne louds nea0002 satalite sondern mit den nomads intel probs und den augen effekten: "\LOUD\usermods\Nomads\textures\ui\common\game\orders\intelprobe_btn_over.dds" unter anderem)
+- [x] Commander-Upgrades prüfen: `Intel Probe` und `Intel Probe ADV`. (2026-12-21, ungetestet, siehe nächster Punkt)
+- [x] (2026-12-21, ungetestet; `mods\Nomads.md` 14 – FAF-Code mit Sonde über die Fregatte, kein XEA0002) Prüfen, ob sich die Upgrade-Probleme beheben lassen und auf original NOMADS code zurucksetzten lässt (ohne louds nea0002 satalite sondern mit den nomads intel probs und den augen effekten: "\LOUD\usermods\Nomads\textures\ui\common\game\orders\intelprobe_btn_over.dds" unter anderem)
 
 ### SEA0401
 
@@ -373,9 +373,11 @@ _Nichts offen._
       mehrere Ziele nacheinander, Fregatte folgt dem ACU (Ursache des Nicht-Folgens **unbelegt**), 1 Ladung pro Schlag;
       XNB4305 baubar; Sounds XNL0107 / ACU-Landung.
 - [ ] **Testlauf Dringend-Liste 2026-12-20** (`CHANGELOG.md`): SAB4401 projiziert Schilde; Ingenieur-Transporter
-      XNA0104/XNA0107 Upgrades (mehr Leben, Bau-Freigaben, Entfernen); ACU Intel/Intel Probe ADV (Energie, Satellit,
+      XNA0104/XNA0107 Upgrades (mehr Leben, Bau-Freigaben, Entfernen); ACU Intel/Intel Probe ADV (ersetzt 2026-12-21,
       Entfernen); Taktikraketen unter Wasser ohne Fehler; Nomads-ASF; Nova XNL0303 Raketen ohne Kanonenziel;
       Beamer XNL0402 Tarnung (3 s Stillstand, 3 s Abklingzeit); Nomads-Ingenieur auswaehlen ohne `construction.lua`-Fehler.
+- [ ] **Testlauf 2026-12-21:** ACU Intel Probe / Adv - Knopf in der Faehigkeiten-Leiste, Fregatte wirft Sonde, Sicht am
+      Ziel, Abklingzeit, Entfernen (`mods\Nomads.md` 14); Nova XNL0303 Raketen auf 45 Reichweite.
 - [ ] **Testlauf ACU-Slots** (`mods\Nomads.md` 12): Nomads-ACU kann Bau-Kette (links) und Kanone (rechts)
       gleichzeitig haben; Tempo im Command-Slot, Power Armor auf dem Ruecken.
 - [ ] **Testlauf 4** (Korrekturen aus Testlauf 3, `mods\Nomads.md` 11): Nomads-Bodenplatten und Leuchteffekte

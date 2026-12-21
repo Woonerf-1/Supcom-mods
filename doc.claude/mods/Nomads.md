@@ -337,6 +337,29 @@ Details `CHANGELOG.md` (2026-12-13, Nomads). Stand:
 
 Details `CHANGELOG.md` (2026-12-20). Kurz: Ingenieur-Transporter-Upgrades (gemeinsame Logik in `NAirTransportUnit`),
 ACU-Intel-Upgrades, Taktikraketen-`Trash`, Nomads-ASF XNA0303 auf LOUD-ASF-Werte, UI-Hook `construction.lua`.
-Der Nomads-ACU erzeugt fuer Intel Probe ADV LOUDs UEF-Satelliten XEA0002 (Bi-Men-Kopie entfernt).
+Bi-Men-Kopie von XEA0002 entfernt. Die ACU-Intel-Upgrades nutzen seit 2026-12-21 wieder die Nomads-Sonde (Abschnitt 14).
 Bi-Men-SAB4401 nutzt die Schild-Dateien des Nomads-Mods (`/mods/nomads/effects/Entities/Shield05/...`) - braucht
 Nomads aktiv.
+
+## 14. ACU Intel-Sonde wie FAF-Nomads (2026-12-21)
+
+Vorgabe Paul (TODO Dringend 3): zurueck zum Original-Nomads-Code, ohne LOUDs Satelliten XEA0002.
+Quelle: FAF-Nomads `units\XNL0001\XNL0001_script.lua` / `_unit.bp` (Klon `Repos\FAF`-Nomads).
+
+- **Blueprint** `Nomads\units\XNL0001\XNL0001_unit.bp`: Upgrades heissen wieder `IntelProbe`/`IntelProbeRemove`/
+  `IntelProbeAdv`/`IntelProbeAdvRemove` (vorher `Intel`/`IntelRemove`), kein Dauer-Energieverbrauch mehr.
+  Slot bleibt `Command` (FAF: `RCH`, dort liegt bei uns die Kanone, Abschnitt 12) - teilt sich den Slot mit
+  `MovementSpeedIncrease`. Kosten Adv weiter E 24000 / M 2800 / Zeit 1000 (FAF M 800 / 800).
+  `SpecialAbilities` um `NomadsIntelProbe`/`NomadsIntelProbeAdvanced` ergaenzt (wie FAF).
+- **Skript** `Nomads\units\XNL0001\XNL0001_script.lua`: `SetIntelProbe`, `RequestProbe`, `ProbeCooldownThread` aus
+  FAF; Omni-Buffs `NomadsACUIntelProbe`/`-Adv` (BuffType `PROBEINTEL`, REPLACE); Leucht-Emitter an `IntelProbe1`
+  (`Display.EnhancementBoneEmitter`); Sync-Flags `HasIntelProbeAbility`/`HasIntelProbeAdvancedAbility` fuer
+  `Nomads\hook\lua\abilitydefinition.lua`. Entfernt: `EXSatSpawn`, Intel-Schalter (bit 3), `RemoveIntelPackage`.
+- **LOUD-Abweichungen von FAF:** `SetSpecialAbilityAvailability` gab es in FAF-Nomads nicht -> neu ueber
+  `brain:SetUnitSpecialAbility(..., {AvailableNowUnit = n})` (`Nomads\hook\lua\aibrain.lua`). `RequestProbe` gibt die
+  Sonde zurueck (die Task-Skripte `Nomads\root\lua\sim\tasks\NomadsIntelProbe*.lua` werten sonst "Fail").
+  `SetIntelProbe` holt die Fregatte bei Bedarf (`GetOrbitalUnit`). Buff-Feld `OmniRadius`:
+  `LOUD\gamedata.entpackt\lua\lua\sim\Buff.lua` Z. 552.
+- **Ablauf:** Faehigkeiten-Leiste -> Task -> `RequestProbe` -> `XNO0001:LaunchProbe` -> Projektil `NIntelProbe1` ->
+  Einheit `XNY0001` (Radar/Sonar 70, Adv dazu Omni/Sicht 35) fuer `Lifetime` s; Abklingzeit `CoolDownTime` (60 s).
+- **Ungetestet** (TODO): Knopf erscheint, Sonde fliegt, Abklingzeit, Entfernen.

@@ -347,11 +347,11 @@ UnitBlueprint{
             MaxRadius = 45,
             MuzzleSalvoDelay = 0.1,
             MuzzleSalvoSize = 4,
-            MuzzleVelocity = 15,
+            MuzzleVelocity = 25, -- LOUD-Fix: bei 15 und TurretPitchRange 15 reicht der Bogen nur ~23 weit (v^2*sin30/4,9); 25 -> 45 bei ~10 Grad
             NotExclusive = true,
             ProjectileId = "/mods/nomads/projectiles/NRocketProj2/NRocketProj2_proj.bp",
             ProjectileLifetime = 0.9,
-            ProjectileLifetimeUsesMultiplier = 1,
+            ProjectileLifetimeUsesMultiplier = 1.5, -- Flugzeit bei 45 ~1,8 s > 45/25*1
             ProjectilesPerOnFire = 3,
             RackBones = {
                 {
@@ -399,7 +399,7 @@ UnitBlueprint{
             TurretBoneYaw = "rocket_turret",
             TurretDualManipulators = false,
             TurretPitch = 0,
-            TurretPitchRange = 15,
+            TurretPitchRange = 25, -- Reserve fuer Hoehenunterschiede (vorher 15)
             TurretPitchSpeed = 60,
             TurretYaw = 0,
             TurretYawRange = 180, -- frei schwenkbar (vorher 20, nur mit SlavedToBody sinnvoll)
