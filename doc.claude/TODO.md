@@ -15,8 +15,6 @@ Vermerk "Aufgeraeumt 2026-10-14" dabei.
 # Dringend
 
 ## 1. UI / Layout
-- [ ] nomaden bauanimationen aktivieren (wurden deaktiwiert da sie nicht ausgingen, diesen feher auch beheben)
-- [ ] display upgrades wie bei scu's bei der auswahl auch für andere units wie den xnl0303 oder den yoinker air transport
 - [ ] UI-Layout korrigieren: Die Unit-UI sitzt zu tief, dadurch überlappen sich Elemente. **2026-12-20:** Fehler in `construction.lua` behoben (Nomads-Hook `Nomads\hook\lua\ui\game\construction.lua`); prüfen, ob das Layout damit wieder stimmt.
 ```text
 warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...nce\loud\bin\..\gamedata\lua.scd\lua\maui\bitmap.lua(51): Game object has been destroyed
@@ -48,7 +46,7 @@ warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...nce\lo
 
 - [ ] (2026-12-20, XNL0303 Nova, ungetestet) Long-Range-Waffe nova reparieren: Sie soll auch dann feuern, wenn das Short-Range-Ziel bzw. die Short-Range-Waffe nicht in Reichweite ist.
 - [ ] Prüfen, warum die Long-Range-Waffe (nova) aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat. **(war nicht der grund)** Raketen (Reichweite 45) waren `SlavedToBody` mit 20° Schwenkbereich; der Rumpf dreht nur zum Ziel der Hauptkanone (28). (war nicht der grund) **2026-12-21, 2. Versuch:** Wurfweite zu kurz (v 15, Neigung 15° -> ca. 23 statt 45) - `MuzzleVelocity` 25, `TurretPitchRange` 25. Ungetestet.
-- [ ] fix this error (2026-12-20: `self.Trash` in LOUD-Projektilen erst nach ForkThread vorhanden - `nomadsprojectiles.lua` legt ihn an)
+- [ ] fix this error (2026-12-20: `self.Trash` in LOUD-Projektilen erst nach ForkThread vorhanden - `nomadsprojectiles.lua` legt ihn an) **2026-12-21:** der Fehler unten ist ein anderer - `DamageArea` mit `DamageRadius` nil (EnergyBomb/nbombproj4; LOUD setzt den Radius beim Schildtreffer auf nil). Jetzt nil-sicher, ungetestet.
 ```
 warning: Error running OnImpact script in Entity /mods/nomads/projectiles/nbombproj4/nbombproj4_proj.bp at 000020001E27E800: attempt to use as number a nil value
          stack traceback:
@@ -64,65 +62,13 @@ warning: Error running OnImpact script in Entity /mods/nomads/projectiles/nbombp
 ```
 ## 3. Nomads – Units und Upgrades
 
-### XEA0002
-
-- [x] `XEA0002` entfernen, falls die Nomads-Basisstruktur wiederhergestellt wird. (2026-12-20: Bi-Men-Kopie überschrieb LOUDs UEF-Satelliten; entfernt, Nomads-ACU nutzt LOUDs XEA0002)
-- [x] Commander-Upgrades prüfen: `Intel Probe` und `Intel Probe ADV`. (2026-12-21, ungetestet, siehe nächster Punkt)
-- [x] (2026-12-21, ungetestet; `mods\Nomads.md` 14 – FAF-Code mit Sonde über die Fregatte, kein XEA0002) Prüfen, ob sich die Upgrade-Probleme beheben lassen und auf original NOMADS code zurucksetzten lässt (ohne louds nea0002 satalite sondern mit den nomads intel probs und den augen effekten: "\LOUD\usermods\Nomads\textures\ui\common\game\orders\intelprobe_btn_over.dds" unter anderem)
-
-### SEA0401
-
-Das Unit-Script wird nicht korrekt geladen. Das Spiel fällt deshalb auf die Basisklasse `Unit` zurück.
-
-- [x] Script-Fehler in `sea0401_script.lua` beheben.
-- [x] Anschließend prüfen, ob die Unit wieder korrekt funktioniert.
-
-Fehlermeldung:
-
-```text
-Problems loading module '/mods/nomads-try_b4_ur_bi/units/sea0401/sea0401_script.lua'.
-Falling back to 'Unit' in '/lua/sim/unit.lua'.
-```
-
-### Engineering Transporter
-
-- [x] (2026-12-20, ungetestet) Upgrades der Engineering Transporter reparieren; aktuell funktionieren sie nicht wie vorgesehen. Unit soll mehr health haben nachdem sie geupgradet wird sowas
-```
-warning: Error running lua script: ...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua(4650): attempt to call method `OnCmdrUpgradeStart' (a nil value)
-         stack traceback:
-         	...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua(4650): in function <...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua:4648>
-```
-## 4. Beamer
-
-- [x] Beamer darf nur unsichtbar werden, wenn es mindestens 3 Sekunden stillsteht. (2026-12-20, XNL0402, ungetestet)
-- [x] Cooldown: 3 Sekunden. (Alle übrigen bisherigen Regeln bleiben unverändert.)
+Alles abgehakt - verschoben nach `### Nomads` unter **Mods** (2026-12-21). Beamer (4) ebenso.
 
 ## 5. Bi-Men
 
-- [x] Shield-Funktion reparieren. (2026-12-20, siehe SAB 4401; ungetestet)
 - [ ] Prüfen und beheben, warum die Bi-Men-Units während des Transits beschädigt wurden. **Rückfrage:** welche Einheit, welcher Transporter?
 
-### SAB 4401 – Shield-Problem
-
-Das Schild `SAB4401` verhält sich nicht wie vorgesehen: Es generiert keine Schilde für umliegende Units.
-
-- [x] Ursache prüfen. Vermutung: Es wird noch auf `Nomads-4-loud` zugegriffen. **Bestätigt (2026-12-20):** Schild-Meshes und -Emitter `/effects/Entities/Shield05/...` gab es nur über das archivierte nomads-4-loud; fehlende Emitter ließen `Unit.OnShieldEnabled` abbrechen.
-- [x] Shield-Implementierung bzw. Kompatibilität mit der aktuellen LOUD-Version korrigieren. Pfade auf `/mods/nomads/effects/Entities/...`, Skript nil-sicher. Ungetestet.
-
-Relevanter Fehler:
-
-```text
-...\gamedata\lua.scd\lua\sim\unit.lua(5154): in function `OnShieldEnabled'
-...\gamedata\lua.scd\lua\shield.lua(545): in function <...\gamedata\lua.scd\lua\shield.lua:513>
-```
-- [ ] stop xns3301 from viewing when targetet unit dies (eye of piffpuff)
-
-
-
-## 6. Pause-Button / Upgrade-Verhalten
-
-- [x] Sicherstellen, dass alle Units, die eine Pause-Funktion benötigen, einen Pause-Button haben. (storages speziell)
-- [x] Das gilt ausdrücklich auch für Mass Storages, die Upgrades durchführen können.
+Erledigtes (Schild SAB4401, SEA0401, SSB3301) unter `### NOMADS-try_b4_ur_BI` bei **Mods**; Pause (6), Air (8) und Upgrade-Bereinigung (9) ebenso einsortiert (2026-12-21).
 
 ## 7. Redistribute Bi-Men Mod
 (nicht so relevant aktuell)
@@ -133,20 +79,8 @@ Relevanter Fehler:
 - [ ] `SSB 3301` → Dynamic Gameplay
 - [ ] `WAB 0201` → Basegame Revamp
 
-## 8. Airforce Rebalance
-
-- [x] Penetration Fighters entfernen. (2026-12-20: SAA/SRA/SSA/SEA0313 nach `_Altlasten`, KI-Eintrag und Texte raus)
-- [x] Änderungen am ASF entfernen. (2026-12-20: UAA/URA/XSA/UEA0303 nach `_Altlasten` - LOUD-Originalwerte)
-- [x] Nomads-ASF ebenfalls auf dasselbe Level wie die übrigen ASF setzen. (2026-12-20: XNA0303 auf LOUD-ASF-Werte; ungetestet)
-
-## 9. Upgrade-Bereinigung
-
-- [x] T2 → T3 Energy Storage: Upgrade ergänzen bzw. prüfen.
-- [x] T3 Shield Upgrade entfernen.
-- [x] Kein T3 → T3 Stealth-Upgrade und keine entsprechenden Build-Upgrade-Sachen.
-
 ## 10. Allgemeiner Test
-- [ ] Wenn [x] von menschen abgeharkt bitte in korrekte ##mods kategorie verschieben (penetration fighter entfernt bspw in die ### AirForceRebalance (`mods\AirForceRebalance.md`) sektion)
+- **Regel:** Wenn [x] von menschen abgeharkt bitte in korrekte ##mods kategorie verschieben (penetration fighter entfernt bspw in die ### AirForceRebalance (`mods\AirForceRebalance.md`) sektion). Zuletzt erledigt 2026-12-21.
 - [ ] Nach den Änderungen die betroffenen Nomads- und Bi-Men-Units im Spiel testen.
 - [ ] Insbesondere Shield-Erzeugung, Unit-Scripts, Upgrades, Pause-Verhalten und Waffenreichweiten prüfen.
 
@@ -234,6 +168,12 @@ muss diese Einheiten erst erforschen.
 
 ### AirForceRebalance (`mods\AirForceRebalance.md`)
 
+#### Aus der Dringend-Liste (aus Dringend-Liste verschoben 2026-12-21)
+
+- [x] Penetration Fighters entfernen. (2026-12-20: SAA/SRA/SSA/SEA0313 nach `_Altlasten`, KI-Eintrag und Texte raus)
+- [x] Änderungen am ASF entfernen. (2026-12-20: UAA/URA/XSA/UEA0303 nach `_Altlasten` - LOUD-Originalwerte)
+- [x] Nomads-ASF ebenfalls auf dasselbe Level wie die übrigen ASF setzen. (2026-12-20: XNA0303 auf LOUD-ASF-Werte; ungetestet)
+
 - [ ] **TESTLAUF** - Pruefliste in `mods\AirForceRebalance.md` Abschnitt 11. Neu angelegt
       2026-10-14, nichts im Spiel gesehen. Wichtigste Punkte: Merge wirkt (Kosten im
       Baumenue), Longbow ohne Lua-Fehler, Ausbauten von Longbow/Vindicator bauen (Bayblade seit 2026-10-16 entfernt)
@@ -313,6 +253,56 @@ muss diese Einheiten erst erforschen.
       Erledigt ohne Mod: Sky Boxer (UEL0205, Colins Aenderung verworfen), Torrent
       (XAS0306, unveraendert gegenueber LOUD).
 
+### NOMADS-try_b4_ur_BI / Bi-Men (keine eigene Mod-Doku; Notizen in `mods\Nomads.md` 13, 15)
+
+#### Aus der Dringend-Liste (aus Dringend-Liste verschoben 2026-12-21)
+
+- [x] Shield-Funktion reparieren. (2026-12-20, siehe SAB 4401; ungetestet)
+- [x] stop xns3301 from viewing when targetet unit dies (eye of piffpuff) **2026-12-21, ungetestet:** SSB3301 beendet die Sicht, sobald das Ziel stirbt (`NOMADS-try_b4_ur_BI\units\SSB3301\SSB3301_script.lua`).
+
+#### SAB 4401 – Shield-Problem
+
+Das Schild `SAB4401` verhält sich nicht wie vorgesehen: Es generiert keine Schilde für umliegende Units.
+
+- [x] Ursache prüfen. Vermutung: Es wird noch auf `Nomads-4-loud` zugegriffen. **Bestätigt (2026-12-20):** Schild-Meshes und -Emitter `/effects/Entities/Shield05/...` gab es nur über das archivierte nomads-4-loud; fehlende Emitter ließen `Unit.OnShieldEnabled` abbrechen.
+- [x] Shield-Implementierung bzw. Kompatibilität mit der aktuellen LOUD-Version korrigieren. Pfade auf `/mods/nomads/effects/Entities/...`, Skript nil-sicher. Ungetestet.
+
+Relevanter Fehler:
+
+```text
+...\gamedata\lua.scd\lua\sim\unit.lua(5154): in function `OnShieldEnabled'
+...\gamedata\lua.scd\lua\shield.lua(545): in function <...\gamedata\lua.scd\lua\shield.lua:513>
+```
+
+#### SEA0401
+
+Das Unit-Script wird nicht korrekt geladen. Das Spiel fällt deshalb auf die Basisklasse `Unit` zurück.
+
+- [x] Script-Fehler in `sea0401_script.lua` beheben.
+- [x] Anschließend prüfen, ob die Unit wieder korrekt funktioniert.
+
+Fehlermeldung:
+
+```text
+Problems loading module '/mods/nomads-try_b4_ur_bi/units/sea0401/sea0401_script.lua'.
+Falling back to 'Unit' in '/lua/sim/unit.lua'.
+```
+
+### Ohne klare Mod-Zuordnung (aus Dringend-Liste verschoben 2026-12-21)
+
+Von Hand abgehakt; welcher Mod die Aenderung traegt, steht nicht in der Doku - bitte zuordnen.
+
+#### 6. Pause-Button / Upgrade-Verhalten
+
+- [x] Sicherstellen, dass alle Units, die eine Pause-Funktion benötigen, einen Pause-Button haben. (storages speziell)
+- [x] Das gilt ausdrücklich auch für Mass Storages, die Upgrades durchführen können.
+
+#### 9. Upgrade-Bereinigung
+
+- [x] T2 → T3 Energy Storage: Upgrade ergänzen bzw. prüfen.
+- [x] T3 Shield Upgrade entfernen.
+- [x] Kein T3 → T3 Stealth-Upgrade und keine entsprechenden Build-Upgrade-Sachen.
+
 ### AdjacencyRebalance (`mods\AdjacencyRebalance.md`)
 
 - [ ] **TESTLAUF** - Pruefliste in `mods\AdjacencyRebalance.md` Abschnitt 6. Neu angelegt
@@ -362,6 +352,31 @@ _Nichts offen._
 
 ### Nomads (`mods\Nomads.md`)
 
+#### Aus der Dringend-Liste (aus Dringend-Liste verschoben 2026-12-21)
+
+- [x] nomaden bauanimationen aktivieren (wurden deaktiwiert da sie nicht ausgingen, diesen feher auch beheben) **2026-12-21, ungetestet:** Bau-Wuerfel wieder an, Emitter werden selbst gehalten und zerstoert (`mods\Nomads.md` 15).
+- [x] display upgrades wie bei scu's bei der auswahl auch für andere units wie den xnl0303 oder den yoinker air transport **2026-12-21, ungetestet:** Upgrade-Icons ueber der Einheitenansicht fuer jede Einheit mit Upgrades (`mods\Nomads.md` 15). Yoinker = XNA0104.
+
+#### XEA0002
+
+- [x] `XEA0002` entfernen, falls die Nomads-Basisstruktur wiederhergestellt wird. (2026-12-20: Bi-Men-Kopie überschrieb LOUDs UEF-Satelliten; entfernt, Nomads-ACU nutzt LOUDs XEA0002)
+- [x] Commander-Upgrades prüfen: `Intel Probe` und `Intel Probe ADV`. (2026-12-21, ungetestet, siehe nächster Punkt)
+- [x] (2026-12-21, ungetestet; `mods\Nomads.md` 14 – FAF-Code mit Sonde über die Fregatte, kein XEA0002) Prüfen, ob sich die Upgrade-Probleme beheben lassen und auf original NOMADS code zurucksetzten lässt (ohne louds nea0002 satalite sondern mit den nomads intel probs und den augen effekten: "\LOUD\usermods\Nomads\textures\ui\common\game\orders\intelprobe_btn_over.dds" unter anderem)
+
+#### Engineering Transporter
+
+- [x] (2026-12-20, ungetestet) Upgrades der Engineering Transporter reparieren; aktuell funktionieren sie nicht wie vorgesehen. Unit soll mehr health haben nachdem sie geupgradet wird sowas
+```
+warning: Error running lua script: ...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua(4650): attempt to call method `OnCmdrUpgradeStart' (a nil value)
+         stack traceback:
+         	...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua(4650): in function <...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua:4648>
+```
+
+#### 4. Beamer
+
+- [x] Beamer darf nur unsichtbar werden, wenn es mindestens 3 Sekunden stillsteht. (2026-12-20, XNL0402, ungetestet)
+- [x] Cooldown: 3 Sekunden. (Alle übrigen bisherigen Regeln bleiben unverändert.)
+
 - [ ] **TESTLAUF** (Paul, am Ende aller Phasen) - Pruefliste in `mods\Nomads.md`.
 - [x] **Testlauf 3** (ausgewertet 2026-11-13, `mods\Nomads.md` 11; Testlauf 2 lief mit veraltetem Nomads-Stand, `mods\Nomads.md` Abschnitt 11): vorher beim
       Mitspieler Nomads-Ordner auf `origin/main` bringen und `LOUD\bin\LoudDataPath.lua` durch das LOUD-Original
@@ -376,7 +391,7 @@ _Nichts offen._
       XNA0104/XNA0107 Upgrades (mehr Leben, Bau-Freigaben, Entfernen); ACU Intel/Intel Probe ADV (ersetzt 2026-12-21,
       Entfernen); Taktikraketen unter Wasser ohne Fehler; Nomads-ASF; Nova XNL0303 Raketen ohne Kanonenziel;
       Beamer XNL0402 Tarnung (3 s Stillstand, 3 s Abklingzeit); Nomads-Ingenieur auswaehlen ohne `construction.lua`-Fehler.
-- [ ] **Testlauf 2026-12-21:** ACU Intel Probe / Adv - Knopf in der Faehigkeiten-Leiste, Fregatte wirft Sonde, Sicht am
+- [ ] **Testlauf 2026-12-21:** Nomads-Gebaeude: Bau-Wuerfel erscheint und verschwindet nach Fertigstellung/Abbruch; Upgrade-Icons ueber der Einheitenansicht bei XNL0303/XNA0104; Eye of pifpuff SSB3301 Sicht endet mit dem Ziel; Nomads-Bomber ohne `DamageArea`-Fehler. ACU Intel Probe / Adv - Knopf in der Faehigkeiten-Leiste, Fregatte wirft Sonde, Sicht am
       Ziel, Abklingzeit, Entfernen (`mods\Nomads.md` 14); Nova XNL0303 Raketen auf 45 Reichweite.
 - [ ] **Testlauf ACU-Slots** (`mods\Nomads.md` 12): Nomads-ACU kann Bau-Kette (links) und Kanone (rechts)
       gleichzeitig haben; Tempo im Command-Slot, Power Armor auf dem Ruecken.

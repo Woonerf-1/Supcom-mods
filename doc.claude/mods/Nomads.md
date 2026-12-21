@@ -363,3 +363,17 @@ Quelle: FAF-Nomads `units\XNL0001\XNL0001_script.lua` / `_unit.bp` (Klon `Repos\
 - **Ablauf:** Faehigkeiten-Leiste -> Task -> `RequestProbe` -> `XNO0001:LaunchProbe` -> Projektil `NIntelProbe1` ->
   Einheit `XNY0001` (Radar/Sonar 70, Adv dazu Omni/Sicht 35) fuer `Lifetime` s; Abklingzeit `CoolDownTime` (60 s).
 - **Ungetestet** (TODO): Knopf erscheint, Sonde fliegt, Abklingzeit, Entfernen.
+
+## 15. Bauanimation, Upgrade-Icons, Bi-Men SSB3301 (2026-12-21)
+
+- **Bau-Wuerfel** (`Nomads\lua\nomadsunits.lua` `AddNomadsBeingBuiltEffects`, fuer Fabriken, Speicher, Kraftwerke,
+  Extraktoren, Luftlandeplatz): FAF-Effekt wieder aktiv. Emitter in `NomadsBuildCubeEmitters` (fest gehalten), Abbau in
+  `StopBeingBuiltEffects`/`OnFailedToBeBuilt`/`OnKilled`/`OnDestroy`. Grund fuer das fruehere "geht nicht aus" ist
+  **nicht belegt** - die Absicherung deckt beide denkbaren LOUD-Ursachen ab (schwache TrashBag, Bag vor dem
+  Stop-Thread auf nil, `Unit.lua` Z. 3192-3210). Test steht aus (TODO).
+- **Upgrade-Icons**: `UpdateEnhancementIcons` im Hook `Nomads\hook\lua\ui\game\unitview.lua` ersetzt; gilt fuer alle
+  Einheiten mit `Enhancements` (auch anderer Fraktionen), da der Hook global wirkt.
+- **SSB3301 Eye of pifpuff** (Bi-Men-Mod): Faehigkeit nutzt LOUDs `/lua/RemoteViewing.lua` (nicht die Kopie
+  `NOMADS-try_b4_ur_BI\lua\RemoteViewing.lua`, die liegt unter `/mods/...` und wird nicht importiert).
+  Neu: `TargetWatch`-Thread beendet die Sicht beim Tod des Ziels.
+

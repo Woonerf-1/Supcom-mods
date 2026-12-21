@@ -41,6 +41,39 @@ end
 
 
 
+-- Upgrade-Icons ueber der Einheitenansicht auch fuer andere Einheiten mit Upgrades (TODO Dringend 1, 2026-12-21),
+-- z. B. Nova XNL0303, Transporter XNA0104 "Yoinker"/XNA0107. LOUD zeigt sie nur fuer COMMAND/SUBCOMMANDER:
+-- LOUD\gamedata.entpackt\lua\lua\ui\game\unitview.lua Z. 614-641 (UpdateEnhancementIcons, aufgerufen Z. 611).
+-- Gleicher Ablauf, nur die Kategorie-Bedingung ersetzt durch "Blueprint hat Enhancements".
+-- eigene Importe: nicht auf die Locals des Originals verlassen (TODO "Widerspruch Hook-Locals")
+local NomadsGetEnhancements = import('/lua/enhancementcommon.lua').GetEnhancements
+local NomadsUIUtil = import('/lua/ui/uiutil.lua')
+local NomadsLayoutHelpers = import('/lua/maui/layouthelpers.lua')
+function UpdateEnhancementIcons(info)
+    local GetEnhancements = NomadsGetEnhancements
+    local UIUtil = NomadsUIUtil
+    local LayoutHelpers = NomadsLayoutHelpers
+    local GetEnhancementPrefix = import('/lua/ui/game/construction.lua').GetEnhancementPrefix
+    local unit = info.userUnit
+    local existingEnhancements
+    if unit then
+        existingEnhancements = GetEnhancements(unit:GetEntityId())
+    end
+    local bp = unit and unit:GetBlueprint()
+    for slot, enhancement in controls.enhancements do
+        local enhancementBp = bp and bp.Enhancements and existingEnhancements and existingEnhancements[slot]
+            and bp.Enhancements[ existingEnhancements[slot] ]
+        if not enhancementBp or not enhancementBp.Icon then
+            enhancement:Hide()
+        else
+            local texture = GetEnhancementPrefix(bp.BlueprintId, enhancementBp.Icon) .. '_btn_up.dds'
+            enhancement:Show()
+            enhancement:SetTexture(UIUtil.UIFile(texture, true))
+            LayoutHelpers.SetDimensions(enhancement, 30, 30)
+        end
+    end
+end
+
 local oldCreateUI = CreateUI
 function CreateUI()
     oldCreateUI()
