@@ -128,12 +128,14 @@ muss diese Einheiten erst erforschen.
 
 ### NavyRebalance (`mods\NavyRebalance.md`)
 
-- [ ] **Barnacle-Emitter pruefen (2026-12-13):** in `LOUD\gamedata.entpackt` bzw. `$FA\gamedata.entpackt\effects`
-      nachsehen, welche der alten Emitter (`destruction_underwater_explosion_flash_01/02`, `water_splash_plume_01/02`,
-      `water_splash_ripples_ring_01/02`, `underwater_bubbles_01`, `underwater_vent_bubbles_02`) fehlen, und ob
-      `underwater_idle_bubbles_01_emit.bp` existiert. Dann Mine im Spiel zuenden, Effekt und Groesse (Skalierung 2.0)
-      ansehen, `LOUD.log` auf Emitter-Warnungen pruefen. `underwater_vent_bubbles_02` nutzt auch
-      `T4UnitAdditions\units\UEL0402\UEL0402_Script.lua`. Ungeprueft.
+- [ ] **Barnacle-Emitter pruefen (2026-12-13):** **Code-Teil erledigt 2026-12-21:** die alten Emitter-Namen werden
+      nicht mehr benutzt. `NavyRebalance\units\UES0206\UES0206_Script.lua` Z. 5-12 nimmt sechs `naval_mine_*`-Emitter aus
+      `NavyRebalance\effects\emitters\` - Inhalt gleich den LOUD-eigenen BlackOps-Minen
+      (`LOUD\gamedata\BlackOps\mods\BlackOpsUnleashed\effects\Emitters\`, Verwendung
+      `...\lua\BlackOpsEffectTemplates.lua` Z. 240), gleiche Basisspiel-Texturen `/textures/particles/...`.
+      `underwater_idle_bubbles_01_emit.bp` (Z. 96) nutzt auch LOUD selbst (`lua\EffectTemplates.lua` Z. 265,
+      `lua\TerrainTypes.lua` Z. 168), `underwater_vent_bubbles_02` LOUDs `WyvernBattlePack\...\WEL0304_Script.lua` Z. 91.
+      **Offen nur noch im Spiel:** Mine zuenden, Effekt und Skalierung 2.0 ansehen, Log auf Emitter-Warnungen.
 - [x] **Barnacle-Absturz pruefen (2026-12-13):** **Erledigt 2026-12-13 (Paul): Minen explodieren** (Stand 736750c). Mine legen, Gegner drueberfahren lassen. Erwartet: eine Explosion,
       Mine weg, im Log keine `ues0206::CreateProjectile`-Flut, kein `Can't find texture .../ues0206_albedo.dds`.
       Seit 2. Fix: Waffe nach `MineStructureUnit`-Muster. Ungeprueft: ob die Mine auf Sub-Ebene Ueberwasser-Schiffe
@@ -146,6 +148,32 @@ muss diese Einheiten erst erforschen.
 - [x] **Turtle Sonar 72 (1,44 km) < Torpedo-Reichweite 1,5 km** - erledigt 2026-12-13 (Paul): Sonar 100 (2 km).
 - [x] **Cooper "(FF)"**: geklaert 2026-12-13 (Paul) - gemeint war die AoE-Waffe (Wasserbombe) mit 350, Torpedo bleibt 540.
 - [ ] **4DC-Original meldet** (optional): gleicher Fehler in `4D-CompatabilityPack\mods\4DC\units\UES0206\UES0206_unit.bp`.
+
+
+(Zweiter, aelterer NavyRebalance-Abschnitt hier angehaengt, 2026-12-21)
+
+- [ ] **TESTLAUF** - Pruefliste in `mods\NavyRebalance.md` Abschnitt 8. Neu angelegt
+      2026-10-14, im Spiel ungeprueft.
+- [x] **Cooper (XES0102): Colin hat `STRUCTURE` aus den Zielprioritaeten der Wasserbombe
+      gestrichen, unser Merge nicht.** Entschieden 2026-10-14 (Paul): **bleibt wie LOUD** -
+      das Torpedoboot greift weiter Gebaeude an. Kein Eingriff noetig.
+- [ ] **T1-U-Boot-Torpedos uneinheitlich** (Abschnitt 5.2): Sylph/Sliver halbiert,
+      Tigershark -18 %, Sou-istle unveraendert. So lassen? (Entscheidung Paul)
+
+- [x] **Laeuft BrewLANs Hook `hook\lua\sim\AdjacencyBuffs.lua` unter LOUD ueberhaupt?**
+      Er referenziert `AdjBuffFuncs` und `DefaultBuffAffect`; beide sind in
+      `gamedata.entpackt\lua\lua\sim\AdjacencyBuffs.lua` **`local`** (Z. 1, 3, 4). ~~Ein
+      Hook laeuft in derselben Umgebung, sieht aber die Locals des Originalchunks nicht.~~ **2026-12-21:**
+      Hooks sehen die Locals (Punkt "Widerspruch Hook-Locals" unter Nomads) - der Hook duerfte also laufen.
+      **Nur mit einem Testlauf bei aktivem `BrewLAN_Units` zu klaeren.** Erwartete
+      Logzeile: `Hooked /lua/sim/AdjacencyBuffs.lua with ...`, danach entweder Ruhe oder
+      ein `attempt to index nil`.
+      **Aus dem Code beantwortet 2026-12-21:** ja. Der Hook
+      (`LOUD\gamedata\BrewLAN_LOUD\mods\BrewLAN_Units\BrewResearch\hook\lua\sim\AdjacencyBuffs.lua`) braucht
+      `AdjBuffFuncs`, `DefaultBuffAffect`, `DefaultBuffRemove` (Locals Z. 1, 3, 4 des Originals, fuer Hooks sichtbar),
+      die fuenf `AdjBuffFuncs.*BuffCheck` (alle in `lua\sim\AdjacencyBuffFunctions.lua`) und die globale Tabelle
+      `T1PowerGeneratorAdjacencyBuffs` (vorhanden). Wirkt nur mit aktivem BrewResearch. Logzeile beim naechsten Test
+      mit BrewLAN nebenbei ansehen.
 
 ### T4UnitAdditions (`mods\T4UnitAdditions.md`)
 
@@ -327,25 +355,6 @@ Von Hand abgehakt; welcher Mod die Aenderung traegt, steht nicht in der Doku - b
       angelegt 2026-10-14, im Spiel ungeprueft.
 - [ ] **Nutzt LOUDs KI Ausbauketten bei Verteidigungsgebaeuden?** Ungeprueft; bei
       Massenextraktoren tut sie es. Mechanismus in `LOUD\gamedata.entpackt\lua\` suchen.
-
-### NavyRebalance (`mods\NavyRebalance.md`)
-
-- [ ] **TESTLAUF** - Pruefliste in `mods\NavyRebalance.md` Abschnitt 8. Neu angelegt
-      2026-10-14, im Spiel ungeprueft.
-- [x] **Cooper (XES0102): Colin hat `STRUCTURE` aus den Zielprioritaeten der Wasserbombe
-      gestrichen, unser Merge nicht.** Entschieden 2026-10-14 (Paul): **bleibt wie LOUD** -
-      das Torpedoboot greift weiter Gebaeude an. Kein Eingriff noetig.
-- [ ] **T1-U-Boot-Torpedos uneinheitlich** (Abschnitt 5.2): Sylph/Sliver halbiert,
-      Tigershark -18 %, Sou-istle unveraendert. So lassen? (Entscheidung Paul)
-
-- [ ] **Laeuft BrewLANs Hook `hook\lua\sim\AdjacencyBuffs.lua` unter LOUD ueberhaupt?**
-      Er referenziert `AdjBuffFuncs` und `DefaultBuffAffect`; beide sind in
-      `gamedata.entpackt\lua\lua\sim\AdjacencyBuffs.lua` **`local`** (Z. 1, 3, 4). ~~Ein
-      Hook laeuft in derselben Umgebung, sieht aber die Locals des Originalchunks nicht.~~ **2026-12-21:**
-      Hooks sehen die Locals (Punkt "Widerspruch Hook-Locals" unter Nomads) - der Hook duerfte also laufen.
-      **Nur mit einem Testlauf bei aktivem `BrewLAN_Units` zu klaeren.** Erwartete
-      Logzeile: `Hooked /lua/sim/AdjacencyBuffs.lua with ...`, danach entweder Ruhe oder
-      ein `attempt to index nil`.
 
 ### PlayTest (`mods\PlayTest.md`)
 

@@ -384,7 +384,7 @@ Aenderung "feuert aus dem Transport" abgelehnt).
   beide sind in LOUDs `AdjacencyBuffs.lua` **`local`** (Z. 1, 3, 4). ~~Ein Hook laeuft in
   derselben *Umgebung*, sieht aber die *Locals* des Originalchunks nicht.~~ **Korrigiert
   2026-12-21:** Hooks sehen die Locals des Originals - LOUDs mitgelieferter Mod UI-Party (`LOUD\gamedata\LOUD_Misc\mods\UI-Party\hook\lua\ui\game\borders.lua` Z. 16-20) benutzt `LayoutHelpers`, das nur `LOUD\gamedata.entpackt\lua\lua\ui\game\borders.lua` Z. 2 als `local` anlegt. Der BrewLAN-Hook duerfte
-  also laufen; Testlauf mit aktivem `BrewLAN_Units` bleibt offen. -> `TODO.md`
+  also laufen; alle Bezuege (Funktionen, Tabellen) sind in LOUD vorhanden (TODO.md, NavyRebalance).
 - ~~Ob die Wertaenderungen aus Abschnitt 2 vom Kollegen stammen oder aus `UEF_trans_men`
   uebernommen sind.~~ **Geklaert 2026-10-14:** alle aus `UEF_trans_men`; t4add aendert
   nur Pfade. Die Tabelle in Abschnitt 2 ist fuer diese drei unvollstaendig - vollstaendige

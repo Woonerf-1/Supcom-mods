@@ -24,6 +24,9 @@
   XNB9002 zeigte auf ein nie vorhandenes Mesh -> XNB9001-Mesh; XNL0301 Transport-Animation `Afold_2` -> `Afold2`.
 - **Doku: Hooks sehen die Locals des Originals** - belegt durch LOUDs UI-Party-Hook `borders.lua`; Gegenfassung in
   `18_ABLEITUNG.md` 6.2 und TODO korrigiert.
+- **NavyRebalance (nur Doku):** Barnacle-Emitter gegen LOUD geprueft - die sechs `naval_mine_*`-Emitter gleichen
+  den BlackOps-Minen, die Blasen-Emitter nutzt LOUD selbst; Sichtpruefung im Spiel offen. BrewLAN-Hook
+  `AdjacencyBuffs.lua` laeuft laut Code unter LOUD. Doppelter NavyRebalance-Abschnitt in TODO.md zusammengefuehrt.
 - **TODO.md aufgeraeumt:** abgehakte Dringend-Punkte in die Mod-Abschnitte verschoben (neu: Bi-Men, "ohne Zuordnung").
 - **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
 
