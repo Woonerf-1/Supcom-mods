@@ -44,6 +44,9 @@
   (`Transportutilities.lua` kennt nur Klasse 1-3). Der `SSL0403`-Nil-Schutz greift praktisch nie,
   weil `simInit.lua` vorher abbricht. Bei `VEB2302` ist die Folge belegt, die Absicht nicht.
   `mods\T4UnitAdditions.md` 5.2, 9.2, 14.
+- **T4UnitAdditions: KI verlaedt T4 mit der Acclamator.** Neuer Hook `T4UnitAdditions\hook\lua\ai\transportutilities.lua`
+  (eigener Weg fuer reine T4-Gruppen vor LOUDs `SendPlatoonWithTransportsLOUD`). `MKT0409` hat jetzt `TRANSPORTFOCUS`
+  und ist als `T4AirExperimental2` (UEF) fuer die KI angemeldet. Ungetestet. `mods\T4UnitAdditions.md` 14.1.
 - **TODO.md aufgeraeumt:** abgehakte Dringend-Punkte in die Mod-Abschnitte verschoben (neu: Bi-Men, "ohne Zuordnung").
 - **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
 

@@ -183,6 +183,10 @@ muss diese Einheiten erst erforschen.
       Andockpunkt der Acclamator, mehrere grosse Einheiten draengen gleichzeitig hin.
       Nicht untersucht; nur angehen, wenn es im Spiel stoert.
 - [x] **KI und T4-Transport:** versucht LOUDs KI nun, T4 zu verladen? **Nein, aus dem Code 2026-12-24:** `GetTransports` kennt nur `TransportClass` 1-3, und die Acclamator ist nicht fuer die KI angemeldet. `mods\T4UnitAdditions.md` Abschnitt 14.
+- [ ] **Testlauf KI-T4-Transport** (gebaut 2026-12-24, `mods\T4UnitAdditions.md` 14.1): UEF-KI mit T4UnitAdditions.
+      Baut sie Acclamators (`mkt0409`)? Log nach `T4Transport` durchsuchen: `... T4 abgesetzt bei` bzw.
+      `keine <n> freien Acclamators` / `abgebrochen: ...`. Nehmen die Acclamators T4 auf und setzen sie am Ziel ab?
+      Gehen sie danach zurueck in den Pool? Werden Acclamators faelschlich fuer normale Transporte reserviert?
 - [ ] **`BasegameBugfixes` im Spiel pruefen** (Fix selbst bestaetigt, jetzt im neuen Mod):
       Mod-Manager zeigt "Basegame Bugfixes" mit Reparatur-Icon; Log
       `Hooked /lua/terranunits.lua with /mods/basegamebugfixes/...`; Fatboys bei vollem

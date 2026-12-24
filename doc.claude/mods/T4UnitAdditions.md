@@ -353,7 +353,7 @@ LOUD\usermods\T4UnitAdditions\
 | `units\MKT0409\MKT0409_unit.bp`, `AI` | **neu `BeaconName = 'UEB5102'`** (2026-10-14). Im Spiel entstand kein Faehrpunkt (Paul): `RULEUCC_Ferry` war gesetzt, aber die Bake fehlte. Alle UEF-Transporter in LOUD tragen diesen Wert, z. B. `LOUD\gamedata.entpackt\units\units\UEA0104\UEA0104_unit.bp` Z. 3; Bake vorhanden unter `units\UEB5102\`. Fehlte schon in UTM |
 | `units\UEL0402\UEL0402_unit.bp`, `Economy` | **neu `BuildRate = 60`, `MaxBuildDistance = 15`** (Paul, 2026-10-14). Colins Repair/Capture wirkte ohne Baurate nicht (Abschnitt 12). 60 = UEF-SCU `LOUD\gamedata.entpackt\units\units\UEL0301\UEL0301_unit.bp` Z. 115; Reichweite groesser als beim SCU (8), weil der Rampage gross ist. **Erste eigene Wertaenderung in diesem Mod** |
 | `hook\lua\ui\help\unitdescription.lua` | Texte fuer `ual0402`, `ual0402-cd`, `uel0402`, `ssl0403`, `veb2302`, `wel0401`, `wsl0404` wortgleich aus den Quellpaketen; `mkt0409` **neu von uns** (sachlich, aus dem Blueprint) |
-| `lua\CustomUnits\T4UnitAdditions.lua` | Eintraege wortgleich aus `4D_Custom Units.lua`, `Wyvern_Units.lua`, `LOUD Unit Additions.lua`. `SSL0403` hatte in keiner Quelle einen Eintrag. **`mkt0409` bewusst nicht** (Paul, 2026-10-14): die KI wuesste mit einem Traeger nichts anzufangen. UTM hatte ihn als `T4AirExperimental2` in `BO_AirUnits.lua` |
+| `lua\CustomUnits\T4UnitAdditions.lua` | Eintraege wortgleich aus `4D_Custom Units.lua`, `Wyvern_Units.lua`, `LOUD Unit Additions.lua`. `SSL0403` hatte in keiner Quelle einen Eintrag. ~~**`mkt0409` bewusst nicht** (Paul, 2026-10-14): die KI wuesste mit einem Traeger nichts anzufangen.~~ **Seit 2026-12-24 als `T4AirExperimental2` (UEF, 100) eingetragen** - als T4-Transporter, Abschnitt 14. UTM hatte ihn ebenfalls als `T4AirExperimental2` in `BO_AirUnits.lua` |
 
 ### 11.3 Merge `UEL0401` - Ablageort
 
@@ -468,3 +468,42 @@ der T4-Landeinheiten (Abschnitt 11.6), schreibt nur
 `... during GetTransports - <Einheit> has no TransportClass value` ins Log und zaehlt nicht.
 Die Acclamator (`MKT0409`) ist ausserdem nicht fuer die KI angemeldet (Abschnitt 11.2), die KI
 baut also auch keinen T4-Transporter. Nicht im Spiel gesehen; die Logzeile waere der Beleg.
+
+### 14.1 Umsetzung 2026-12-24 (Paul: "KI-Transport bauen") - UNGEPRUEFT im Spiel
+
+Nicht LOUDs Planung umgebaut, sondern ein eigener Weg davor.
+
+| Datei | Mechanismus | Was |
+|---|---|---|
+| `T4UnitAdditions\hook\lua\ai\transportutilities.lua` | Hook, ueberschreibt `SendPlatoonWithTransportsLOUD` und ruft das Original weiter | Besteht eine Gruppe **nur** aus Einheiten mit `TransportClass` 4, holt sie je Einheit eine freie Acclamator aus dem TransportPool (hoechstens 1000 entfernt): aufnehmen (90 s), fliegen (300 s), absetzen (60 s), zurueck in den Pool. Gemischte Gruppen und alles andere gehen unveraendert an LOUD |
+| `T4UnitAdditions\units\MKT0409\MKT0409_unit.bp` | Blueprint | Kategorie `TRANSPORTFOCUS` |
+| `T4UnitAdditions\lua\CustomUnits\T4UnitAdditions.lua` | KI-Anmeldung | `T4AirExperimental2 = { UEF = {'mkt0409', 100} }` |
+
+**Belege**
+- Wer den Transport anfordert: `LandForceAILOUD` und `AmphibForceAILOUD` (`LOUD\gamedata.entpackt\lua\lua\platoon.lua`
+  Z. 9359, 9504, 9901, 10024). Das sind die Plaene der KI-T4-Gruppen `T4ExperimentalGroup` und
+  `T4ExperimentalGroupAmphibious` (`LOUD\gamedata.entpackt\lua\lua\AI\PlatoonTemplates\Loud_AI_Formation_Platoons.lua`
+  Z. 526-570).
+- LOUD selbst bricht bei Land-Gruppen mit Experimentals ab (`LOUD\gamedata.entpackt\lua\lua\AI\Transportutilities.lua`
+  Z. 1281-1290). Der Hook greift davor.
+- Der Hook ersetzt die Funktion in ihrem Modul. `platoon.lua` Z. 37 holt sie per `import` erst
+  nach dem Hook, bekommt also die neue Fassung.
+- Weg in den Pool: `LOUD\gamedata.entpackt\lua\lua\defaultunits.lua` Z. 4125-4163. `AirUnit.OnCreate` einer KI forkt fuer
+  `TRANSPORTFOCUS` `AssignTransportToPool`.
+- Andockpunkt: Das Mesh `MKT0409_lod0.scm` hat genau einen Knochen `Attachpoint`.
+  Das Blueprint setzt `Class4AttachSize = 1`.
+- Die UEF hat im Platz `T4AirExperimental2` keinen eigenen Eintrag (`LOUD\gamedata.entpackt\lua\lua\BuildingTemplates.lua` Z. 105).
+
+**Risiken / offen** (TODO.md)
+- Baut die KI fuer die UEF ueberhaupt etwas im leeren Platz `T4AirExperimental2`, also die
+  Acclamator? Ungeprueft.
+- Die Acclamator liegt jetzt in LOUDs TransportPool. `GetTransports` kennt ihre Plaetze nicht
+  (`GetNumTransportSlots` Z. 540-640, kein Eintrag, also 0/0/0) und nimmt sie fuer normale
+  Gruppen nicht. Sie wird dabei aber kurz als `Assigning` markiert und danach zurueckgegeben.
+  Ungeprueft, ob sie das fuer den T4-Weg blockiert.
+- Kein sicherer Flugweg und keine Pruefung der Flugabwehr unterwegs, anders als bei LOUD
+  (Z. 1340ff). Die Acclamator fliegt geradeaus.
+- Mehrere T4 drängen gleichzeitig zum Verladen (TODO "T4 behindern sich beim Verladen"). Hier
+  hat jede T4 ihre eigene Acclamator, das Problem sollte also nicht auftreten. Ungeprueft.
+- Fuer Spieler zaehlt die Acclamator durch `TRANSPORTFOCUS` jetzt als Transporter
+  (`LOUD\gamedata.entpackt\lua\lua\formations.lua` Z. 370, Auswahltaste in `keymap\keyactions.lua`).
