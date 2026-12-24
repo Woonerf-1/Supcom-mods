@@ -20,6 +20,10 @@
   verfolgte Ziel stirbt (Ueberwachungs-Thread, dann `DisableVisibleEntity` aus `LOUD\gamedata.entpackt\lua\lua\RemoteViewing.lua` Z. 309).
 - **EnergyBomb (nbombproj4) u. a.** (`Nomads\lua\nomadsprojectiles.lua`): `DamageArea` mit `DamageRadius` nil -
   LOUD setzt ihn beim Schildtreffer auf nil (`Projectile.lua` Z. 709-710). Nil-sicher.
+- **Testlauf-3-Befunde:** XNB0304 Quantentor ohne `LightBones` (FAF Z. 12) -> Warnung `AddLights`; ergaenzt.
+  XNB9002 zeigte auf ein nie vorhandenes Mesh -> XNB9001-Mesh; XNL0301 Transport-Animation `Afold_2` -> `Afold2`.
+- **Doku: Hooks sehen die Locals des Originals** - belegt durch LOUDs UI-Party-Hook `borders.lua`; Gegenfassung in
+  `18_ABLEITUNG.md` 6.2 und TODO korrigiert.
 - **TODO.md aufgeraeumt:** abgehakte Dringend-Punkte in die Mod-Abschnitte verschoben (neu: Bi-Men, "ohne Zuordnung").
 - **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
 

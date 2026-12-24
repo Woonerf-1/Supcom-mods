@@ -8,6 +8,9 @@ NSCUFactoryUnit = AddLights(NSCUFactoryUnit)
 --- Tech 3 Quantum Gate
 ---@class XNB0304 : NSCUFactoryUnit
 XNB0304 = Class(NSCUFactoryUnit) {
+    -- aus FAF-Nomads units\XNB0304\XNB0304_script.lua Z. 12; fehlte -> Warnung 'AddLights: No light emitter bones' (Testlauf 3)
+    LightBones = { { 'Light1', 'Light3', 'Light5', 'Light2', 'Light4', 'Light6', }, },
+
 
 OnStopBeingBuilt = function(self, builder, layer)
     

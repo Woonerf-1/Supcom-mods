@@ -208,6 +208,7 @@ bzw. BrewLAN liefern sie). Namen im Archiv klein, feste Zeitstempel.
   (NAnnihilator1, NAPRound1/2, NAPRoundOC1, NArtilleryShell1/2, NGattlingRound1/2, NKineticRound1/2,
   NParticleBlastArtilleryShell1, NSplittingArtilleryShell1), `units\XNB9002` (Lod0), `units\XNC0003` (3 Texturen),
   `units\XNL0301` (Animation `Afold_2`). Ungeprueft, ob sie im Spiel stoeren (TODO).
+  **2026-12-21:** XNB9002 nutzt jetzt das Mesh von XNB9001, XNL0301 die vorhandene `XNL0301_Afold2.sca`.
 - ASCII, Klammer- und Blockbilanz aller neuen und geaenderten Lua-Dateien geprueft.
 - `nomads-4-loud` laut Git unveraendert (3327 Dateien) und dann archiviert.
 
@@ -376,4 +377,6 @@ Quelle: FAF-Nomads `units\XNL0001\XNL0001_script.lua` / `_unit.bp` (Klon `Repos\
 - **SSB3301 Eye of pifpuff** (Bi-Men-Mod): Faehigkeit nutzt LOUDs `/lua/RemoteViewing.lua` (nicht die Kopie
   `NOMADS-try_b4_ur_BI\lua\RemoteViewing.lua`, die liegt unter `/mods/...` und wird nicht importiert).
   Neu: `TargetWatch`-Thread beendet die Sicht beim Tod des Ziels.
+- **Log-Befunde Testlauf 3:** `AddLights: No light emitter bones` kam von XNB0304 (`LightBones` aus FAF ergaenzt);
+  "woohoo is trying to cheat" ist eine Engine-Meldung, kein Mod-Code (TODO).
 

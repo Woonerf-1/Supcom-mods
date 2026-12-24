@@ -324,7 +324,7 @@ function AddLights(SuperClass)
                     end
                 end
             else
-                WARN('AddLights: No light emitter bones specified. '..repr(self.UnitId))
+                WARN('AddLights: No light emitter bones specified. '..repr(self.BlueprintID))  -- LOUD: UnitId gibt es nicht
             end
         end,
 

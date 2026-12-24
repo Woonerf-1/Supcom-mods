@@ -340,8 +340,9 @@ Von Hand abgehakt; welcher Mod die Aenderung traegt, steht nicht in der Doku - b
 
 - [ ] **Laeuft BrewLANs Hook `hook\lua\sim\AdjacencyBuffs.lua` unter LOUD ueberhaupt?**
       Er referenziert `AdjBuffFuncs` und `DefaultBuffAffect`; beide sind in
-      `gamedata.entpackt\lua\lua\sim\AdjacencyBuffs.lua` **`local`** (Z. 1, 3, 4). Ein
-      Hook laeuft in derselben Umgebung, sieht aber die Locals des Originalchunks nicht.
+      `gamedata.entpackt\lua\lua\sim\AdjacencyBuffs.lua` **`local`** (Z. 1, 3, 4). ~~Ein
+      Hook laeuft in derselben Umgebung, sieht aber die Locals des Originalchunks nicht.~~ **2026-12-21:**
+      Hooks sehen die Locals (Punkt "Widerspruch Hook-Locals" unter Nomads) - der Hook duerfte also laufen.
       **Nur mit einem Testlauf bei aktivem `BrewLAN_Units` zu klaeren.** Erwartete
       Logzeile: `Hooked /lua/sim/AdjacencyBuffs.lua with ...`, danach entweder Ruhe oder
       ein `attempt to index nil`.
@@ -400,13 +401,21 @@ warning: Error running lua script: ...liance\loud\bin\..\gamedata\lua.scd\lua\si
       Fehler. LoudDataPath beim Mitspieler weiterhin veraltet.
 - [ ] **Ungeprueft:** Tasks aus `NomadsRoot.scd` werden geladen (Orbital-Schlag, Sonde, Nuke, Taktikrakete;
       `mods\Nomads.md` 6) - in Testlauf 3 nicht ausgeloest, Testlauf 4.
-- [ ] **Nicht untersucht** (Testlauf 3): `AddLights: No light emitter bones specified`, `woohoo is trying to cheat`.
+- [x] **Nicht untersucht** (Testlauf 3): `AddLights: No light emitter bones specified`, `woohoo is trying to cheat`.
+      **2026-12-21:** AddLights kam vom Quantentor XNB0304 - `LightBones` fehlte gegenueber FAF, ergaenzt (Knochen
+      Light1-6 im Mesh vorhanden). "trying to cheat" meldet die Engine ueber `Sync.Cheaters`
+      (`LOUD\gamedata.entpackt\lua\lua\UserSync.lua` Z. 189-213), wenn ein Spieler ohne aktivierte Cheats einen
+      Cheat-/Debug-Befehl absetzt; unsere Mods enthalten keinen solchen Aufruf (Suche nach `ConExecute`,
+      `ExecLuaInSim`, `CheatsEnabled` in `usermods` leer). Welcher Befehl es war, steht nicht im Log - woohoo fragen.
 - [ ] **Custom Factions:** fraktionsneutrale Hooks aus `uebergabe\CustomFactions\` in `CustomFactions.scd`
       uebernehmen (SupComNet-Seite). Ohne sie fehlen Nomads Vorlagen-Umrechnung, Vorab-Bau, KI-Vorlagen usw.
 - [ ] **KI mit fester Fraktionszahl** (FactionSquads/FactionName, `factionnames`, EnhancementTable, Builder
       mit FactionIndex 1-4) - eigenes KI-Teilprojekt, Liste `uebergabe\CustomFactions\README.md` Abschnitt 3.
 - [ ] **22 Ressourcenverweise ins Leere**, schon in nomads-4-loud (Projektil-/Meteor-Meshes und -Texturen,
       XNB9002, XNC0003, XNL0301) - Liste `mods\Nomads.md`.
+      **2026-12-21:** XNB9002 (Mesh -> XNB9001) und XNL0301 (`Afold_2` -> `Afold2`) behoben. Offen: XNC0003 hat keine
+      Texturen (auch FAF nicht); Projektil-/Meteor-Pfade zeigen auf Basisspiel-Ordner (`/projectiles/...`, `/env/...`) -
+      gegen `$FA\gamedata.entpackt` pruefen (hier nicht vorhanden).
 - [ ] **Vermischung Fraktions-Mods / Inhalts-Mods besprechen** (Paul): Nomads kennt jetzt die IDs
       beb1202/beb1302 aus ImprovedHydrocarbonPowerPlants (`mods\Nomads.md` 7). Generisch, Bruecken-Mods oder so lassen?
 - [ ] **XNO2302 Deadline Bau-Effekt** mit LOUD-Shader `NomadBuild` (nur niedrige/mittlere Qualitaet in
@@ -415,9 +424,11 @@ warning: Error running lua script: ...liance\loud\bin\..\gamedata\lua.scd\lua\si
       (`mods\Nomads.md` 6).
 - [ ] **`particle.fx` der Quelle** nicht uebernommen (globaler Shader, Teamfarben-Trick) - pruefen, ob Nomads-Effekte
       ohne ihn falsch aussehen (`mods\Nomads.md` 8).
-- [ ] **Widerspruch Hook-Locals:** der BrewLAN-Punkt unter NavyRebalance sagt, ein Hook sehe die Locals des
+- [x] **Widerspruch Hook-Locals:** der BrewLAN-Punkt unter NavyRebalance sagt, ein Hook sehe die Locals des
       Originals nicht; die Custom-Factions-Lobby (`factionBmps`) und die neuen CF-Hooks (taunt, sorianutilities,
       hotbuild, construction) setzen das Gegenteil voraus. Im Testlauf klaeren und eine Fassung streichen.
+      **Geklaert 2026-12-21 (aus dem Code, ohne Testlauf):** Hooks sehen die Locals des Originals - LOUDs mitgelieferter Mod UI-Party (`LOUD\gamedata\LOUD_Misc\mods\UI-Party\hook\lua\ui\game\borders.lua` Z. 16-20) benutzt `LayoutHelpers`, das nur `LOUD\gamedata.entpackt\lua\lua\ui\game\borders.lua` Z. 2 als `local` anlegt.
+      Die Fassung "sieht die Locals nicht" (NavyRebalance/BrewLAN, `18_ABLEITUNG.md` 6.2) ist gestrichen.
 
 ### EnhancedPauseBehavior (`mods\EnhancedPauseBehavior.md`)
 
