@@ -472,11 +472,12 @@ warning: Error running lua script: ...liance\loud\bin\..\gamedata\lua.scd\lua\si
 **Testlauf 2 (2026-08-07):** Sim startet. Registrierung, Hook-Weg und Template-Import
 belegt. Uebergabemechanismus gefunden.
 
-- [ ] **Enthaelt `ScenarioInfo.ArmySetup[<Armee>].AIPersonality` innerhalb von
+- [x] **Enthaelt `ScenarioInfo.ArmySetup[<Armee>].AIPersonality` innerhalb von
       `FirstBaseFunction` noch den Lobby-Key?** `GetBestBasePlan` laeuft vor dem
       Ueberschreiben in `SetupMainBase` Zeile 47 - aus der Aufrufreihenfolge abgeleitet,
       nicht getestet. **Davon haengt ab, ob eine eigene KI ueberhaupt gezielt greifen
       kann.**
+      **Aus dem Code bestaetigt 2026-12-21:** ja. Einziger Schreiber im Sim ist `LOUD\gamedata.entpackt\lua\lua\AI\aiarchetype-managerloader.lua` Z. 47, nach `GetBestBasePlan` (Z. 41), das die FirstBaseFunction aufruft (Z. 98). (Quelle: LOUD-GitHub-Stand, nicht `$SRC` - bei Abweichung im Spiel `$SRC` pruefen.)
 - [ ] **Naechster Testlauf:** Sonde heisst jetzt `AI: LOUD Sonde (Test)`. Erwartet:
       LOUDs Plan laeuft, `CUSTOMAI: FirstBaseFunction ...` erscheint im Log.
       Damit klaert sich, welcher Wert in `AIPersonality` steht.
@@ -488,9 +489,10 @@ belegt. Uebergabemechanismus gefunden.
 
 #### Aus dem Templatevergleich (2026-08-08)
 
-- [ ] **Ist `gamedata.entpackt\lua\lua\AI\aiaddbuildertable.lua` aktuell?** Falls der
+- [x] **Ist `gamedata.entpackt\lua\lua\AI\aiaddbuildertable.lua` aktuell?** Falls der
       Punkt oben sich im Spiel nicht bestaetigt, ist der entpackte Stand die erste
       Verdaechtige. Pruefverfahren: `01_ARCHITEKTUR.md` Abschnitt 2.
+      **2026-12-21:** entfaellt vorerst - der Punkt oben ist aus dem Code bestaetigt.
 - [ ] **`Builders[<name>].PriorityFunction` global umhuellen** - Muster fuer
       zeitgesteuerte KIs, aus dem Code abgeleitet (`sim\Builder.lua` Z. 209-224,
       `sim\BuilderManager.lua`), **im Spiel ungeprueft**. Offene Punkte: greift der
@@ -523,10 +525,11 @@ Auswertung in `mods\CustomAI.md`, Testlauf 5.
 - [ ] **Greift `AboveUnitCap75` noch?** `Land Factory Balance` hat im Original diese
       `PriorityFunction`. Unsere Umhuellung ruft sie weiter auf und deckelt nur das
       Ergebnis - im Log daran erkennbar, dass bei hoher Auslastung 10 statt 745 steht.
-- [ ] **Tooltips ergaenzen** - 22 Warnungen `No tooltip in table for key: aitype_customai_*`
+- [x] **Tooltips ergaenzen** - 22 Warnungen `No tooltip in table for key: aitype_customai_*`
       in Lauf 5. `enhancedlobby.lua` Z. 289 liest
       `usermods\CustomAI\lua\AI\CustomAITooltips\*.lua` mit einer `Tooltips`-Tabelle.
       Die Texte stehen schon als `Description` in `AIDefinitions.lua`.
+      **2026-12-21:** erledigt - `CustomAI\lua\AI\CustomAITooltips\CustomAI.lua` (Commit 42397b5) deckt die einzige registrierte KI `customai_aeon_air` ab. Die 22 Warnungen stammen aus Lauf 5 mit damals mehr Eintraegen.
 - [ ] **Bleiben fremde KIs unberuehrt?** In Lauf 5 lief keine Original-`AI: LOUD` mit.
 - [ ] **Massestau in Phase 1.** `MassToFactoryValues` steuert, ab wann neue Fabriken und
       Basen entstehen. Ohne Truppenproduktion wird die Schwelle **vermutlich** sehr frueh
@@ -557,13 +560,15 @@ Auswertung in `mods\CustomAI.md`, Testlauf 5.
       `Bedingung LessThanEconMassStorageRatio entfernt`,
       `BuilderGroup "CustomAI_customai_norush_EngineerBuilder" mit 2 Kopien an das
       Template gehaengt`. **Ungeprueft.**
-- [ ] **Meckert `GlobalBaseTemplate.lua` beim Registrieren?** Es prueft, dass jeder Name
+- [x] **Meckert `GlobalBaseTemplate.lua` beim Registrieren?** Es prueft, dass jeder Name
       in `template.Builders` in `BuilderGroups` existiert (Z. 33-37). Kaeme unsere Gruppe
       zu spaet, gaebe es dort eine Warnung. Die Reihenfolge in `Apply()` ist so gewaehlt,
       dass die Gruppe vor dem Anhaengen registriert wird - **ungeprueft**.
-- [ ] **Ist `BuildersType` der Kopien richtig?** Beide sind `EngineerBuilder`. Bei
+      **Aus dem Code 2026-12-21:** nein. `BuilderGroup{}` traegt sofort ein (`LOUD\gamedata.entpackt\lua\lua\system\GlobalBuilderGroup.lua` Z. 40), `NoRush.lua` Z. 1089 ruft es vor dem Anhaengen, `AIFactory.lua` registriert das Template erst danach (`BaseBuilderTemplate(template)`), die Pruefung steht in `system\GlobalBaseTemplate.lua` Z. 33-37.
+- [x] **Ist `BuildersType` der Kopien richtig?** Beide sind `EngineerBuilder`. Bei
       Kopien von FactoryBuildern muss `Gruppentyp = 'FactoryBuilder'` gesetzt werden,
       sonst landet die Aufgabe beim falschen Manager.
+      **Maschinell geprueft 2026-12-21:** alle 11 Kopien in `AIDefinitions.lua` haben denselben Gruppentyp wie die BuilderGroup ihres LOUD-Originals (9 x EngineerBuilder, `Engineer T1 - Initial` und `Sub Commander` FactoryBuilder).
 - [ ] **Energieluecke zwischen T2-Deckel und T3-Ingenieuren.** `T3 Power Template` hat
       `BuilderType = {'T3','SubCommander'}`. Sind 4 T2-Kraftwerke erreicht, bevor der
       erste T3-Ingenieur steht, kann die KI **gar kein** Kraftwerk mehr bauen.
@@ -663,9 +668,10 @@ Die Bausteine sind gefunden, alle in
 ueberall gehen, koennte `AIDefinitions.lua` datenrein bleiben; sonst muessen auch die
 Zielkategorien ins Register in `NoRush.lua`.
 
-- [ ] **Ob ein Platoon ueberhaupt 100 Einheiten fassen kann**, haengt am
+- [x] **Ob ein Platoon ueberhaupt 100 Einheiten fassen kann**, haengt am
       `PlatoonTemplate` (`GunshipAttack Large`) und am `MergeLimit`. Die
       Platoon-Vorlagen in `lua\AI\PlatoonTemplates\` sind **noch nicht gelesen**.
+      **Aus dem Code 2026-12-21:** nein. `GunshipAttack Large` (`LOUD\gamedata.entpackt\lua\lua\AI\PlatoonTemplates\Loud_AI_Formation_Platoons.lua` Z. 85) nimmt 28-45 Gunships plus 0-6 Experimental-Flak; `GunshipAttack Super` 42-60. `AttackForceAI_Gunship` (`platoon.lua` Z. 5696) fuehrt nicht zusammen, das `MergeLimit = 64` des Builders wirkt dort nicht. Fuer 100 braucht es eine eigene `PlatoonTemplate` (z. B. Squad 100-100) oder mehrere Platoons - neue Aufgabe fuer Teil 2.
 
 #### Aus dem ACU-Ausbau (2026-08-08)
 

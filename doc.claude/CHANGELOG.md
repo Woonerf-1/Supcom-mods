@@ -27,6 +27,9 @@
 - **NavyRebalance (nur Doku):** Barnacle-Emitter gegen LOUD geprueft - die sechs `naval_mine_*`-Emitter gleichen
   den BlackOps-Minen, die Blasen-Emitter nutzt LOUD selbst; Sichtpruefung im Spiel offen. BrewLAN-Hook
   `AdjacencyBuffs.lua` laeuft laut Code unter LOUD. Doppelter NavyRebalance-Abschnitt in TODO.md zusammengefuehrt.
+- **CustomAI (nur Doku):** sechs offene Fragen aus dem Code beantwortet - Lobby-Key in der FirstBaseFunction
+  vorhanden, Tooltips vorhanden, Registrierreihenfolge und Gruppentypen der 11 Kopien korrekt, Gunship-Platoon fasst
+  hoechstens 45 (100 braeuchte eine eigene PlatoonTemplate).
 - **TODO.md aufgeraeumt:** abgehakte Dringend-Punkte in die Mod-Abschnitte verschoben (neu: Bi-Men, "ohne Zuordnung").
 - **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
 
