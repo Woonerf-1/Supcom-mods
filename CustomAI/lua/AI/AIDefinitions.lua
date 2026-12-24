@@ -2096,6 +2096,26 @@ Definitions = {
                 BedingungArgAendern = {
                     PoolGreaterAtLocation = { [2] = 99 },
                 },
+
+                -- Ziele (Paul, TODO "Teil 2"): Flak, Schilde, Kraftwerke zuerst.
+                -- Original (Loud_AI_Formations_Air.lua Z. 1504): mobile Schilde,
+                -- mobile Land-Flak, ANTIAIR, SHIELD, ENGINEER, MOBILE -AIR, STRUCTURE.
+                -- Kategorieobjekte noetig -> 'Kategorie:' (NoRush.lua WertAufloesen).
+                -- Gleiche Laenge (7) wie im Original, weil eintragsweise ersetzt wird.
+                -- Gesucht wird pro Eintrag der naechste Treffer im Suchradius
+                -- (aiattackutilities.lua Z. 1057-1075), nicht die ganze Karte.
+                -- UNGEPRUEFT im Spiel.
+                BuilderDatenWerte = {
+                    PrioritizedCategories = {
+                        'Kategorie:ANTIAIR -AIR',
+                        'Kategorie:SHIELD',
+                        'Kategorie:ENERGYPRODUCTION STRUCTURE',
+                        'Kategorie:MASSEXTRACTION',
+                        'Kategorie:ENGINEER',
+                        'Kategorie:MOBILE -AIR',
+                        'Kategorie:STRUCTURE',
+                    },
+                },
             },
 
             {

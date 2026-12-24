@@ -767,6 +767,17 @@ local function WertAufloesen(wert, neu, feld, unterfeld, kopie)
         return categories.ENGINEER - categories.COMMAND
     end
 
+    -- 'Kategorie:<Ausdruck>' -> ParseEntityCategory('<Ausdruck>') (2026-12-21).
+    -- Fuer Zielisten, die Kategorieobjekte brauchen: die Gunship-Zielsuche
+    -- filtert mit EntityCategoryFilterDown(category, ...)
+    -- (lua\AI\aiattackutilities.lua Z. 1066), eine Zeichenkette ginge dort
+    -- nicht. Dieselbe Schreibweise ('ANTIAIR -AIR') wie in LOUDs Czar-Listen,
+    -- die FindExperimentalTarget mit ParseEntityCategory liest
+    -- (lua\AI\aibehaviors.lua Z. 9242ff).
+    if type(wert) == 'string' and string.sub(wert, 1, 10) == 'Kategorie:' then
+        return ParseEntityCategory(string.sub(wert, 11))
+    end
+
     if wert != 'NoRushRadius' then
         return wert
     end

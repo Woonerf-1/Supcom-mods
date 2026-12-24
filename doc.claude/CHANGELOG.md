@@ -37,6 +37,9 @@
 - **CustomAI Czar-Verband** (`CustomAI\lua\AI\AIDefinitions.lua`): Aeon-Airforce greift mit Czars erst ab 10 an
   (`Czar Group 10 - NoRush`, Ziel zuerst Kommandant); Einzel-/Kleingruppenangriffe `Czar Terror Attack/Assault`
   gesperrt, Czar-Verteidigung bleibt. Ungetestet.
+- **CustomAI Gunship-Ziele** (`NoRush.lua`, `AIDefinitions.lua`): `BuilderDatenWerte` versteht `'Kategorie:<Ausdruck>'`
+  (-> `ParseEntityCategory`). Der 100er-Gunship-Verband greift zuerst Flak, dann Schilde, Kraftwerke, Extraktoren an.
+  Ungetestet.
 - **TODO.md aufgeraeumt:** abgehakte Dringend-Punkte in die Mod-Abschnitte verschoben (neu: Bi-Men, "ohne Zuordnung").
 - **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
 

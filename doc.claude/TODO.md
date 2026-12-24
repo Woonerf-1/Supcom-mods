@@ -679,6 +679,16 @@ Die Bausteine sind gefunden, alle in
       bei den `Bedingungen` - etwa `PoolSchwelle('AIRGUNSHIP', 100)`.
 - [ ] `Gruppentyp = 'PlatoonFormBuilder'` bei den Kopien setzen, sonst landen sie beim
       falschen Manager.
+**Antwort 2026-12-21:** Gunships brauchen **Kategorieobjekte** - `AirForceAI_Gunship_LOUD`
+(`aibehaviors.lua` Z. 5224, gestartet von `AttackForceAI_Gunship`) reicht die Liste an
+`AIFindTargetInRangeInCategoryWithThreatFromPosition` weiter, dort `EntityCategoryFilterDown(category, ...)`
+(`aiattackutilities.lua` Z. 1066). Geloest ueber `'Kategorie:<Ausdruck>'` in `BuilderDatenWerte`, das
+`NoRush.lua` `WertAufloesen` mit `ParseEntityCategory` umwandelt. Gunship-Ziele der 100er-Kopie gesetzt:
+Flak (`ANTIAIR -AIR`), Schilde, Kraftwerke, Extraktoren, Ingenieure, Bodeneinheiten, Gebaeude.
+**Korrektur:** `AirForceAI_Gunship_LOUD` fuehrt doch zusammen (Z. 5362-5364, `MergeWithNearbyPlatoons` bis
+`MergeLimit`). Bei 64 und Verbaenden ab 100 greift das nicht - unschaedlich.
+- [ ] **Testlauf Gunship-Ziele:** greifen die 100 zuerst Flak an, dann Schilde/Kraftwerke?
+
 **Teilantwort 2026-12-21:** Fuer Czars (Plan `CzarAttack` -> `CzarBehaviorSorian` -> `FindExperimentalTarget`,
 `aibehaviors.lua` Z. 9242) muessen es Zeichenketten sein, dort steht `ParseEntityCategory(priority)`. Fuer
 Gunships (`AttackForceAI_Gunship`) weiter ungeprueft.
@@ -693,7 +703,7 @@ Zielkategorien ins Register in `NoRush.lua`.
 - [x] **Ob ein Platoon ueberhaupt 100 Einheiten fassen kann**, haengt am
       `PlatoonTemplate` (`GunshipAttack Large`) und am `MergeLimit`. Die
       Platoon-Vorlagen in `lua\AI\PlatoonTemplates\` sind **noch nicht gelesen**.
-      **Aus dem Code 2026-12-21:** nein. `GunshipAttack Large` (`LOUD\gamedata.entpackt\lua\lua\AI\PlatoonTemplates\Loud_AI_Formation_Platoons.lua` Z. 85) nimmt 28-45 Gunships plus 0-6 Experimental-Flak; `GunshipAttack Super` 42-60. `AttackForceAI_Gunship` (`platoon.lua` Z. 5696) fuehrt nicht zusammen, das `MergeLimit = 64` des Builders wirkt dort nicht. Fuer 100 braucht es eine eigene `PlatoonTemplate` (z. B. Squad 100-100) oder mehrere Platoons - neue Aufgabe fuer Teil 2.
+      **Aus dem Code 2026-12-21:** nein. `GunshipAttack Large` (`LOUD\gamedata.entpackt\lua\lua\AI\PlatoonTemplates\Loud_AI_Formation_Platoons.lua` Z. 85) nimmt 28-45 Gunships plus 0-6 Experimental-Flak; `GunshipAttack Super` 42-60. `AttackForceAI_Gunship` (`platoon.lua` Z. 5696) fuehrt nicht zusammen, das `MergeLimit = 64` des Builders wirkt dort nicht. *(Falsch, korrigiert unten bei "Antwort 2026-12-21": das gestartete `AirForceAI_Gunship_LOUD` fuehrt bis `MergeLimit` zusammen.)* Fuer 100 braucht es eine eigene `PlatoonTemplate` (z. B. Squad 100-100) oder mehrere Platoons - neue Aufgabe fuer Teil 2.
 
 #### Aus dem ACU-Ausbau (2026-08-08)
 

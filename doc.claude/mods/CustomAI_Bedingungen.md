@@ -248,3 +248,13 @@ auch fuer spaeter entstehende Basen gilt.
 
 **`SetBuilderPriority` ist fuer Ereignisse richtig** (\"ab jetzt keine T1-Kraftwerke
 mehr\"), weil kein Wrapper noetig ist und der Zustand explizit ist.
+
+---
+
+## Nachtrag 2026-12-21: Kategorien in `BuilderDatenWerte`
+
+`'Kategorie:<Ausdruck>'` wird in `NoRush.lua` `WertAufloesen` zu `ParseEntityCategory('<Ausdruck>')`. Noetig fuer
+`PrioritizedCategories` von Gunship-Verbaenden (Zielsuche mit `EntityCategoryFilterDown`,
+`lua\AI\aiattackutilities.lua` Z. 1066). Czar-Verbaende (`FindExperimentalTarget`, `lua\AI\aibehaviors.lua`
+Z. 9242ff) brauchen dagegen reine Zeichenketten ohne Praefix. Listen werden eintragsweise ersetzt - gleiche Laenge
+wie im Original angeben.
