@@ -651,6 +651,19 @@ Die Bausteine sind gefunden, alle in
 | Angriff ab 10 Czars | `Czar Group`, `PriorityFunction ... AIRT4 < 3 -> 10` | Z. 2058-2075 |
 | Ziel der Czar: Kommandant | `PrioritizedCategories` in `Czar Group` | Z. 2088 |
 
+**Gebaut 2026-12-21 (ungetestet):** 100 Gunships vor dem Angriff und keine kleinen Angriffsgruppen.
+`NoRush.lua` `BuilderKopieren` kennt jetzt `PlatoonMin` (Mindestzahl; Hoechstzahl = doppelt, weil LOUD sie mit
+`CheatValue` multipliziert, `sim\PlatoonFormManager.lua` Z. 99-108). Kopie `Hunt Gunships 100 - NoRush` in
+`AIDefinitions.lua` (100-200 Gunships, Original gesperrt, ohne `AirStrengthRatioLessThan`, Pool-Schwelle 99);
+`Hunt Gunships Local/Economic/Super` dauerhaft aus.
+
+- [ ] **Testlauf Gunship-Schwarm:** Logzeilen `PlatoonTemplate "GunshipAttack Large - customai_aeon_air - min 100"`
+      und `Hunt Gunships Large` gesperrt; greift die KI erst mit 100 an? Fliegen sie zusammen los?
+- [ ] **`Hunt Gunships Defensive` sperren?** (Paul) Nimmt bei Luftverhaeltnis < 2 auch einzelne Gunships zur
+      Verteidigung und leert damit den Pool. Bisher bewusst offen gelassen.
+- [ ] **Luftlage-Bedingung:** die Kopie greift nur bei `AirStrengthRatioGreaterThan { 3 }` an. Bei schwaecherer
+      Luftlage bleiben 100+ Gunships zu Hause - gewollt?
+
 **Was am Kopiermechanismus fehlt:**
 
 - [ ] `BuilderData` teilweise ueberschreiben (`PrioritizedCategories`, `MergeLimit`,

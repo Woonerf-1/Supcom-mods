@@ -30,6 +30,10 @@
 - **CustomAI (nur Doku):** sechs offene Fragen aus dem Code beantwortet - Lobby-Key in der FirstBaseFunction
   vorhanden, Tooltips vorhanden, Registrierreihenfolge und Gruppentypen der 11 Kopien korrekt, Gunship-Platoon fasst
   hoechstens 45 (100 braeuchte eine eigene PlatoonTemplate).
+- **CustomAI Gunship-Schwarm** (`CustomAI\lua\AI\AIs\NoRush.lua`, `CustomAI\lua\AI\AIDefinitions.lua`): neues Feld
+  `PlatoonMin` fuer Kopien (kopiert die PlatoonTemplate mit hoeherer Mindestzahl). Aeon-Airforce greift mit
+  Gunships erst ab 100 an (`Hunt Gunships 100 - NoRush`), kleine Angriffsgruppen (Local/Economic/Super) gesperrt.
+  Ungetestet.
 - **TODO.md aufgeraeumt:** abgehakte Dringend-Punkte in die Mod-Abschnitte verschoben (neu: Bi-Men, "ohne Zuordnung").
 - **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
 

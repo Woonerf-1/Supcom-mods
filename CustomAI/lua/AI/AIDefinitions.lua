@@ -224,6 +224,26 @@ local function Phasenplan(aLuft, aBoden, aTruppen)
         },
 
         -- ----------------------------------------------------------------
+        -- GUNSHIPS: KEINE ANGRIFFE IN KLEINEN GRUPPEN (2026-12-21)
+        --
+        -- Sonst holen diese Auftraege die Gunships aus dem Pool, bevor die
+        -- 100 fuer 'Hunt Gunships 100 - NoRush' zusammen sind
+        -- (Loud_AI_Formations_Air.lua: Local Z. 1358 ab 15, Economic Z. 1412 ab 1,
+        -- Super Z. 1517 ab 44). 'Hunt Gunships Large' sperrt die Kopie selbst.
+        -- BEWUSST OFFEN: 'Hunt Gunships Defensive' (Z. 1306) - Verteidigung bei
+        -- Luftverhaeltnis < 2, nimmt auch einzelne Gunships. Sperren? (TODO)
+        -- ----------------------------------------------------------------
+        {
+            Name      = "Kleine Gunship-Angriffe dauerhaft aus",
+            Bedingung = 'Nie',
+            Builder = {
+                'Hunt Gunships Local',
+                'Hunt Gunships Economic',
+                'Hunt Gunships Super',
+            },
+        },
+
+        -- ----------------------------------------------------------------
         -- LUFTWAFFE: SCHWERPUNKT AUF GUNSHIPS UND ASF
         --
         -- Alle Einheitenbauer in Loud_AI_Factory_Air_Builders.lua stehen im
@@ -2027,6 +2047,34 @@ Definitions = {
                 BedingungWerte = {
                     GreaterThanEconEnergyStorageCurrent = { 500 },
                     GreaterThanEnergyTrendOverTime      = { 5 },
+                },
+            },
+
+            {
+                -- Gunship-Schwarm: Angriff erst mit 100 Gunships (Paul, TODO "Teil 2",
+                -- 2026-12-21). Original 'Hunt Gunships Large'
+                -- (Loud_AI_Formations_Air.lua Z. 1465-1515), Vorlage
+                -- 'GunshipAttack Large' nimmt dort nur 28-45 (Loud_AI_Formation_Platoons.lua
+                -- Z. 85). PlatoonMin kopiert die Vorlage: mindestens 100, hoechstens 200
+                -- (Doppelte wegen CheatValue, siehe NoRush.lua BuilderKopieren).
+                -- Experimental-Flak (0-6) darf weiter mitfliegen.
+                --
+                -- Bedingungen:
+                --   PoolGreaterAtLocation 27 -> 99 (Argument 2).
+                --   AirStrengthRatioLessThan { 5 } entfaellt - 'Hunt Gunships Super'
+                --   (sonst ab Luftverhaeltnis 5 zustaendig) ist unten gesperrt.
+                --   AirStrengthRatioGreaterThan { 3 } bleibt: kein Angriff bei
+                --   unterlegener Luftlage.
+                -- Die PriorityFunction des Originals (< 28 Gunships -> 10) bleibt; ab 28
+                -- ist der Auftrag aktiv, bildet sich aber erst mit 100 im Pool.
+                -- UNGEPRUEFT im Spiel (TODO.md CustomAI, Teil 2).
+                Original      = 'Hunt Gunships Large',
+                Name          = 'Hunt Gunships 100 - NoRush',
+                PlatoonMin    = 100,
+                Gruppentyp    = 'PlatoonFormBuilder',
+                OhneBedingung = { 'AirStrengthRatioLessThan' },
+                BedingungArgAendern = {
+                    PoolGreaterAtLocation = { [2] = 99 },
                 },
             },
         },
