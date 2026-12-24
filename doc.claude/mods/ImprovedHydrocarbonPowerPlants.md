@@ -420,8 +420,8 @@ belegten Anlass, und der Extrakt soll byte-nah am Original bleiben.
 - **`before` / `after`:** nicht gesetzt.
 - **`LOUD Integrated Storage`** bringt fuer die vier `1302` ein Merge mit
   (`loud_misc\mods\LOUD Integrated Storage\hook\units\<ID>\`). Wird laut Entscheidung vom
-  2026-08-15 nicht gesondert behandelt. **Was genau es aendert, ist noch nicht geprueft** -
-  bei den Squareshields war es ein einzelnes Feld.
+  2026-08-15 nicht gesondert behandelt. **Was es aendert: Abschnitt 12 (geprueft 2026-12-24).**
+  Kurz: ein zusaetzlicher Aufstieg der T3 zur "& Storage"-Fassung.
 
 ## 10. Performance / Multiplayer
 
@@ -473,11 +473,32 @@ Log-Praefix dieses Mods: `IHPP:`
 - [ ] **Wird das Mod-Bild angezeigt?** `icon` zeigt auf ein `.dds` aus `textures.scd`
       statt auf eine Datei im Mod. Dass `SetTexture()` damit umgehen kann, ist aus
       `modmanager.lua` abgeleitet, aber **nicht im Spiel gesehen**.
-- [ ] **Baut die KI sie?** `BO_Buildings.lua` in `BlackOpsUnleashed` fuehrt eine
-      `UnitList` fuer LOUDs KI - die Hydrocarbons stehen **nicht** darin. Ob die KI sie
-      trotzdem ueber die normalen Kraftwerks-Builder aufsteigt, ist **ungeprueft**. Der
-      Mechanismus hinter `lua\CustomUnits\` ist ohnehin noch nicht gelesen (`TODO.md`).
-- [ ] **Was aendert `LOUD Integrated Storage` an den vier `1302`?** Ungeprueft.
+- [x] **Baut die KI sie?** `BO_Buildings.lua` in `BlackOpsUnleashed` fuehrt eine
+      `UnitList` fuer LOUDs KI - die Hydrocarbons stehen **nicht** darin.
+      **Aus dem Code 2026-12-24: ja, ueber Aufstiege, nicht ueber `CustomUnits`.**
+      Fertige KI-Gebaeude starten `LaunchUpgradeThread` (`LOUD\gamedata.entpackt\lua\lua\defaultunits.lua` Z. 706).
+      `HYDROCARBON` bekommt dort einen eigenen `SelfUpgradeThread` (Z. 769-797: T1 nach 90 s
+      alle 15 s, T2 nach 120 s). Der folgt `General.UpgradesTo` (`LOUD\gamedata.entpackt\lua\lua\AI\aibehaviors.lua`
+      Z. 8614) und loest `IssueUpgrade` aus (Z. 8924). Die Kette steht:
+      `LOUD\gamedata.entpackt\units\units\UEB1102\UEB1102_unit.bp` Z. 93 `UpgradesTo = 'beb1202'`, unsere T2 haben
+      `UpgradesTo` = T3. Nach jedem fertigen Aufstieg startet der Thread neu
+      (`OnUpgradeComplete`, Z. 1115-1128). `CustomUnits` regelt nur, was Ingenieure **neu
+      bauen** - fuer Aufstiege braucht es keinen Eintrag. Im Spiel nicht gesehen.
+- [x] **Was aendert `LOUD Integrated Storage` an den vier `1302`?**
+      **Aus dem Code 2026-12-24:** Die Merges (`LOUD\gamedata.entpackt\loud_misc\mods\LOUD Integrated Storage\hook\units\<ID>\<ID>_unit.bp`) geben jeder
+      T3-Hydro einen weiteren Aufstieg zur eigenen "& Storage"-Fassung (`UpgradesTo` /
+      `BuildableCategory` `b?b1304`), dazu `BuildRate = 20`, `StorageEnergy = 1000` sowie Pause
+      und Stopp. Den T2 geben sie nur `UpgradesFromBase`, das unsere schon haben.
+      `beb1304` ist eine eigene Einheit (`LOUD\gamedata.entpackt\loud_misc\mods\LOUD Integrated Storage\units\BEB1304\BEB1304_unit.bp`: 6100 Energie/s,
+      25000 Speicher, 10800 Masse), unsere Werte gelten dort nicht.
+      **Reihenfolge:** Ein Merge wird nur eingemischt, wenn der Blueprint schon da ist; sonst
+      ueberschreibt ein spaeterer Vollblueprint ihn (`LOUD\gamedata.entpackt\lua\lua\system\Blueprints.lua` Z. 93-106).
+      Die Mods laden ohne `before`/`after` nach uid sortiert (`LOUD\gamedata.entpackt\lua\lua\mods.lua` Z. 327-349, 373).
+      `AD88F006-...` liegt vor `ffffffff-...`, also kommt unser Vollblueprint zuerst, und
+      Integrated Storage mischt sich ein. Folge mit beiden Mods: Unsere T3 lassen sich weiter
+      zur Storage-Fassung ausbauen, und die KI tut das auch (siehe oben).
+      **LOUD-Fehler am Rand:** `LOUD\gamedata.entpackt\loud_misc\mods\LOUD Integrated Storage\hook\units\BRB1302\BRB1302_unit.bp` mischt im zweiten Block
+      `beb1202` statt `brb1202`. Fuer uns folgenlos, unsere `brb1202` setzt `UpgradesFromBase` selbst.
 
 ## 13. Referenzen
 

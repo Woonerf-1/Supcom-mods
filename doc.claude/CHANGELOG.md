@@ -47,6 +47,10 @@
 - **T4UnitAdditions: KI verlaedt T4 mit der Acclamator.** Neuer Hook `T4UnitAdditions\hook\lua\ai\transportutilities.lua`
   (eigener Weg fuer reine T4-Gruppen vor LOUDs `SendPlatoonWithTransportsLOUD`). `MKT0409` hat jetzt `TRANSPORTFOCUS`
   und ist als `T4AirExperimental2` (UEF) fuer die KI angemeldet. Ungetestet. `mods\T4UnitAdditions.md` 14.1.
+- **Nur Doku, aus dem LOUD-Code beantwortet:** Die KI baut Hydrocarbons und Raketenbasen ueber
+  `SelfUpgradeThread` aus (`defaultunits.lua` Z. 706-893). `LOUD Integrated Storage` gibt unseren T3-Hydros
+  einen weiteren Aufstieg zur "& Storage"-Fassung. `mods\ImprovedHydrocarbonPowerPlants.md` 12,
+  `mods\TacticalMissileUpgrades.md` 6.
 - **TODO.md aufgeraeumt:** abgehakte Dringend-Punkte in die Mod-Abschnitte verschoben (neu: Bi-Men, "ohne Zuordnung").
 - **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
 

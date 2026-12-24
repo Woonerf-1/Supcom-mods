@@ -254,13 +254,12 @@ muss diese Einheiten erst erforschen.
 - [ ] **Werden die Mod-Bilder angezeigt?** Beide Mods verweisen mit `icon` auf ein `.dds`
       aus `textures.scd` statt auf eine eigene Datei. Aus `modmanager.lua` Z. 1131/1365
       abgeleitet, **nicht im Spiel gesehen**.
-- [ ] **Baut die KI die Hydrocarbon-Aufstiege?** `BO_Buildings.lua` in
-      `BlackOpsUnleashed` fuehrt eine `UnitList` fuer LOUDs KI - die Hydrocarbons stehen
-      **nicht** darin. Ob die KI sie ueber die normalen Kraftwerks-Builder aufsteigt, ist
-      ungeprueft. Haengt am ungelesenen Mechanismus hinter `lua\CustomUnits\`.
-- [ ] **Was aendert `LOUD Integrated Storage` an `BEB1302` / `BAB1302` / `BRB1302` /
-      `BSB1302`?** Merge unter `loud_misc\mods\LOUD Integrated Storage\hook\units\`,
-      Inhalt noch nicht geprueft.
+- [x] **Baut die KI die Hydrocarbon-Aufstiege?** Aus dem Code 2026-12-24: ja, `SelfUpgradeThread` fuer
+      `HYDROCARBON` folgt `UpgradesTo` (`defaultunits.lua` Z. 769-797). `mods\ImprovedHydrocarbonPowerPlants.md` 12.
+- [x] **Was aendert `LOUD Integrated Storage` an `BEB1302` / `BAB1302` / `BRB1302` /
+      `BSB1302`?** Aus dem Code 2026-12-24: ein weiterer Aufstieg der T3 zur "& Storage"-Fassung (`b?b1304`),
+      dazu `BuildRate`, `StorageEnergy 1000`, Pause/Stopp. Laedt nach uns und mischt sich ein.
+      `mods\ImprovedHydrocarbonPowerPlants.md` 12.
 
 ### Ableitung aus `UEF_trans_men`, allgemein (`18_ABLEITUNG.md`)
 
@@ -361,8 +360,10 @@ Von Hand abgehakt; welcher Mod die Aenderung traegt, steht nicht in der Doku - b
 
 - [ ] **TESTLAUF** - Pruefliste in `mods\TacticalMissileUpgrades.md` Abschnitt 7. Neu
       angelegt 2026-10-14, im Spiel ungeprueft.
-- [ ] **Nutzt LOUDs KI Ausbauketten bei Verteidigungsgebaeuden?** Ungeprueft; bei
-      Massenextraktoren tut sie es. Mechanismus in `LOUD\gamedata.entpackt\lua\` suchen.
+- [x] **Nutzt LOUDs KI Ausbauketten bei Verteidigungsgebaeuden?** Aus dem Code 2026-12-24: ja. Der
+      Sammelzweig in `defaultunits.lua` Z. 887-893 startet fuer jedes KI-Gebaeude mit `UpgradesTo` einen
+      `SelfUpgradeThread` (nach 300 s, alle 36 s, nur bei Ueberschuss: Masse 1.01, Energie 1.03).
+      `mods\TacticalMissileUpgrades.md` 6.
 
 ### PlayTest (`mods\PlayTest.md`)
 
