@@ -157,8 +157,8 @@ muss diese Einheiten erst erforschen.
 - [x] **Cooper (XES0102): Colin hat `STRUCTURE` aus den Zielprioritaeten der Wasserbombe
       gestrichen, unser Merge nicht.** Entschieden 2026-10-14 (Paul): **bleibt wie LOUD** -
       das Torpedoboot greift weiter Gebaeude an. Kein Eingriff noetig.
-- [ ] **T1-U-Boot-Torpedos uneinheitlich** (Abschnitt 5.2): Sylph/Sliver halbiert,
-      Tigershark -18 %, Sou-istle unveraendert. So lassen? (Entscheidung Paul)
+- [x] **T1-U-Boot-Torpedos uneinheitlich** (Abschnitt 5.2): Sylph/Sliver halbiert,
+      Tigershark -18 %, Sou-istle unveraendert. So lassen? (Entscheidung Paul) **Entschieden 2026-12-21 (Paul): so lassen.**
 
 - [x] **Laeuft BrewLANs Hook `hook\lua\sim\AdjacencyBuffs.lua` unter LOUD ueberhaupt?**
       Er referenziert `AdjBuffFuncs` und `DefaultBuffAffect`; beide sind in
