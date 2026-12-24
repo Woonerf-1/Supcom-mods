@@ -34,6 +34,9 @@
   `PlatoonMin` fuer Kopien (kopiert die PlatoonTemplate mit hoeherer Mindestzahl). Aeon-Airforce greift mit
   Gunships erst ab 100 an (`Hunt Gunships 100 - NoRush`), kleine Angriffsgruppen (Local/Economic/Super) gesperrt.
   Ungetestet.
+- **CustomAI Czar-Verband** (`CustomAI\lua\AI\AIDefinitions.lua`): Aeon-Airforce greift mit Czars erst ab 10 an
+  (`Czar Group 10 - NoRush`, Ziel zuerst Kommandant); Einzel-/Kleingruppenangriffe `Czar Terror Attack/Assault`
+  gesperrt, Czar-Verteidigung bleibt. Ungetestet.
 - **TODO.md aufgeraeumt:** abgehakte Dringend-Punkte in die Mod-Abschnitte verschoben (neu: Bi-Men, "ohne Zuordnung").
 - **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
 

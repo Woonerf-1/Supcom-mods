@@ -661,6 +661,11 @@ Die Bausteine sind gefunden, alle in
       und `Hunt Gunships Large` gesperrt; greift die KI erst mit 100 an? Fliegen sie zusammen los?
 - [x] **`Hunt Gunships Defensive` sperren?** (Paul) Nimmt bei Luftverhaeltnis < 2 auch einzelne Gunships zur
       Verteidigung und leert damit den Pool. Bisher bewusst offen gelassen. **Entschieden 2026-12-21 (Paul): bleibt offen** - Basisverteidigung geht vor.
+- [ ] **Testlauf Czar-Verband** (gebaut 2026-12-21): Kopie `Czar Group 10 - NoRush` (10-20 Czars, Ziel zuerst
+      `COMMAND`, ohne `AirStrengthRatioLessThan`), `Czar Terror Attack/Assault` dauerhaft aus, Verteidigung offen.
+      Pruefen: Logzeile `PlatoonTemplate "T4ExperimentalAirCzar - customai_aeon_air - min 10"`; startet der Verband
+      erst mit 10? Fliegt er zum Kommandanten? (Ziel wird nur an bekannten Feindpositionen `aiBrain.IL.HiPri` gesucht,
+      `aibehaviors.lua` Z. 9242 - ohne Aufklaerung findet er ihn ggf. nicht.)
 - [ ] **Luftlage-Bedingung:** die Kopie greift nur bei `AirStrengthRatioGreaterThan { 3 }` an. Bei schwaecherer
       Luftlage bleiben 100+ Gunships zu Hause - gewollt?
 
@@ -674,6 +679,10 @@ Die Bausteine sind gefunden, alle in
       bei den `Bedingungen` - etwa `PoolSchwelle('AIRGUNSHIP', 100)`.
 - [ ] `Gruppentyp = 'PlatoonFormBuilder'` bei den Kopien setzen, sonst landen sie beim
       falschen Manager.
+**Teilantwort 2026-12-21:** Fuer Czars (Plan `CzarAttack` -> `CzarBehaviorSorian` -> `FindExperimentalTarget`,
+`aibehaviors.lua` Z. 9242) muessen es Zeichenketten sein, dort steht `ParseEntityCategory(priority)`. Fuer
+Gunships (`AttackForceAI_Gunship`) weiter ungeprueft.
+
 **Offene Sachfrage:** `PrioritizedCategories` wird bei `Hunt Gunships Large` mit
 `categories.X`-Objekten befuellt, bei `Czar Group` dagegen mit **Zeichenketten**
 (`'ANTIAIR STRUCTURE'`). Ob beide Formen ueberall funktionieren, ist **ungeprueft** -

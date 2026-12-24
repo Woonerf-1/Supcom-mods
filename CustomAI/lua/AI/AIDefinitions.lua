@@ -245,6 +245,25 @@ local function Phasenplan(aLuft, aBoden, aTruppen)
         },
 
         -- ----------------------------------------------------------------
+        -- CZARS: KEINE EINZEL- ODER KLEINGRUPPENANGRIFFE (2026-12-21)
+        --
+        -- Sonst holen diese Auftraege Czars aus dem Pool, bevor 10 fuer
+        -- 'Czar Group 10 - NoRush' zusammen sind (Loud_AI_Formations_Air.lua:
+        -- Terror Attack Z. 2194, 1 Czar; Terror Assault Z. 2232, 4-8 Czars).
+        -- 'Czar Group' sperrt die Kopie selbst. Die beiden Verteidigungs-
+        -- auftraege ('Czar Defensive Behavior - Land/Naval', Z. 2270/2316) bleiben
+        -- offen - wie bei den Gunships geht Basisverteidigung vor.
+        -- ----------------------------------------------------------------
+        {
+            Name      = "Czar-Einzelangriffe dauerhaft aus",
+            Bedingung = 'Nie',
+            Builder = {
+                'Czar Terror Attack',
+                'Czar Terror Assault',
+            },
+        },
+
+        -- ----------------------------------------------------------------
         -- LUFTWAFFE: SCHWERPUNKT AUF GUNSHIPS UND ASF
         --
         -- Alle Einheitenbauer in Loud_AI_Factory_Air_Builders.lua stehen im
@@ -2076,6 +2095,45 @@ Definitions = {
                 OhneBedingung = { 'AirStrengthRatioLessThan' },
                 BedingungArgAendern = {
                     PoolGreaterAtLocation = { [2] = 99 },
+                },
+            },
+
+            {
+                -- Czar-Verband: Angriff erst mit 10 Czars, Ziel zuerst der Kommandant
+                -- (Paul, TODO "Teil 2", 2026-12-21). Original 'Czar Group'
+                -- (Loud_AI_Formations_Air.lua Z. 2155-2192), Vorlage 'T4ExperimentalAirCzar'
+                -- nimmt dort 3-5 (Loud_AI_Formation_Platoons.lua Z. 158-165, FactionSquads Aeon).
+                -- PlatoonMin = 10 -> 10-20 Czars (Doppelte wegen CheatValue).
+                --
+                -- Bedingungen: AirStrengthRatioLessThan { 3 } entfaellt (sonst greift der
+                -- Verband bei Luftueberlegenheit nie an - 'Czar Terror Assault' ist unten
+                -- gesperrt); AirStrengthRatioGreaterThan { 1.8 } bleibt.
+                -- PriorityFunction des Originals (< 3 Czars -> 10) bleibt; gebildet wird
+                -- erst mit 10 im Pool.
+                --
+                -- Zielliste: 'COMMAND' vorn, sonst die Reihenfolge des Originals.
+                -- Zeichenketten sind hier richtig: FindExperimentalTarget
+                -- (aibehaviors.lua Z. 9242) wandelt jeden Eintrag mit ParseEntityCategory.
+                -- Gesucht wird nur an bekannten Feindpositionen (aiBrain.IL.HiPri).
+                -- Gleiche Laenge (8) wie im Original - BuilderDatenWerte ersetzt
+                -- eintragsweise.
+                -- UNGEPRUEFT im Spiel (TODO.md CustomAI, Teil 2).
+                Original      = 'Czar Group',
+                Name          = 'Czar Group 10 - NoRush',
+                PlatoonMin    = 10,
+                Gruppentyp    = 'PlatoonFormBuilder',
+                OhneBedingung = { 'AirStrengthRatioLessThan' },
+                BuilderDatenWerte = {
+                    PrioritizedCategories = {
+                        'COMMAND',
+                        'SHIELD STRUCTURE',
+                        'ANTIAIR STRUCTURE',
+                        'ENGINEER',
+                        'EXPERIMENTAL',
+                        'ENERGYPRODUCTION',
+                        'FACTORY',
+                        'STRUCTURE',
+                    },
                 },
             },
         },
