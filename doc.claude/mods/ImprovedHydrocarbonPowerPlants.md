@@ -497,6 +497,7 @@ Log-Praefix dieses Mods: `IHPP:`
       `AD88F006-...` liegt vor `ffffffff-...`, also kommt unser Vollblueprint zuerst, und
       Integrated Storage mischt sich ein. Folge mit beiden Mods: Unsere T3 lassen sich weiter
       zur Storage-Fassung ausbauen, und die KI tut das auch (siehe oben).
+      **Entscheidung Paul 2026-12-24: so lassen** - der Storage-Ausbau bleibt.
       **LOUD-Fehler am Rand:** `LOUD\gamedata.entpackt\loud_misc\mods\LOUD Integrated Storage\hook\units\BRB1302\BRB1302_unit.bp` mischt im zweiten Block
       `beb1202` statt `brb1202`. Fuer uns folgenlos, unsere `brb1202` setzt `UpgradesFromBase` selbst.
 

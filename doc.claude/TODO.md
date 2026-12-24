@@ -258,7 +258,7 @@ muss diese Einheiten erst erforschen.
       `HYDROCARBON` folgt `UpgradesTo` (`defaultunits.lua` Z. 769-797). `mods\ImprovedHydrocarbonPowerPlants.md` 12.
 - [x] **Was aendert `LOUD Integrated Storage` an `BEB1302` / `BAB1302` / `BRB1302` /
       `BSB1302`?** Aus dem Code 2026-12-24: ein weiterer Aufstieg der T3 zur "& Storage"-Fassung (`b?b1304`),
-      dazu `BuildRate`, `StorageEnergy 1000`, Pause/Stopp. Laedt nach uns und mischt sich ein.
+      dazu `BuildRate`, `StorageEnergy 1000`, Pause/Stopp. Laedt nach uns und mischt sich ein. **Paul 2026-12-24: so lassen.**
       `mods\ImprovedHydrocarbonPowerPlants.md` 12.
 
 ### Ableitung aus `UEF_trans_men`, allgemein (`18_ABLEITUNG.md`)
