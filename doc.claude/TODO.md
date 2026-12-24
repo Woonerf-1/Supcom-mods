@@ -659,8 +659,8 @@ Die Bausteine sind gefunden, alle in
 
 - [ ] **Testlauf Gunship-Schwarm:** Logzeilen `PlatoonTemplate "GunshipAttack Large - customai_aeon_air - min 100"`
       und `Hunt Gunships Large` gesperrt; greift die KI erst mit 100 an? Fliegen sie zusammen los?
-- [ ] **`Hunt Gunships Defensive` sperren?** (Paul) Nimmt bei Luftverhaeltnis < 2 auch einzelne Gunships zur
-      Verteidigung und leert damit den Pool. Bisher bewusst offen gelassen.
+- [x] **`Hunt Gunships Defensive` sperren?** (Paul) Nimmt bei Luftverhaeltnis < 2 auch einzelne Gunships zur
+      Verteidigung und leert damit den Pool. Bisher bewusst offen gelassen. **Entschieden 2026-12-21 (Paul): bleibt offen** - Basisverteidigung geht vor.
 - [ ] **Luftlage-Bedingung:** die Kopie greift nur bei `AirStrengthRatioGreaterThan { 3 }` an. Bei schwaecherer
       Luftlage bleiben 100+ Gunships zu Hause - gewollt?
 

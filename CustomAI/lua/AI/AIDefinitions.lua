@@ -231,7 +231,8 @@ local function Phasenplan(aLuft, aBoden, aTruppen)
         -- (Loud_AI_Formations_Air.lua: Local Z. 1358 ab 15, Economic Z. 1412 ab 1,
         -- Super Z. 1517 ab 44). 'Hunt Gunships Large' sperrt die Kopie selbst.
         -- BEWUSST OFFEN: 'Hunt Gunships Defensive' (Z. 1306) - Verteidigung bei
-        -- Luftverhaeltnis < 2, nimmt auch einzelne Gunships. Sperren? (TODO)
+        -- Luftverhaeltnis < 2, nimmt auch einzelne Gunships. Bleibt offen
+        -- (Entscheidung Paul 2026-12-21: Basisverteidigung geht vor).
         -- ----------------------------------------------------------------
         {
             Name      = "Kleine Gunship-Angriffe dauerhaft aus",
