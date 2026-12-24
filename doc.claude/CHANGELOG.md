@@ -40,6 +40,10 @@
 - **CustomAI Gunship-Ziele** (`NoRush.lua`, `AIDefinitions.lua`): `BuilderDatenWerte` versteht `'Kategorie:<Ausdruck>'`
   (-> `ParseEntityCategory`). Der 100er-Gunship-Verband greift zuerst Flak, dann Schilde, Kraftwerke, Extraktoren an.
   Ungetestet.
+- **T4UnitAdditions, nur Doku:** drei offene Fragen aus dem LOUD-Code beantwortet. Die KI verlaedt keine T4
+  (`Transportutilities.lua` kennt nur Klasse 1-3). Der `SSL0403`-Nil-Schutz greift praktisch nie,
+  weil `simInit.lua` vorher abbricht. Bei `VEB2302` ist die Folge belegt, die Absicht nicht.
+  `mods\T4UnitAdditions.md` 5.2, 9.2, 14.
 - **TODO.md aufgeraeumt:** abgehakte Dringend-Punkte in die Mod-Abschnitte verschoben (neu: Bi-Men, "ohne Zuordnung").
 - **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
 

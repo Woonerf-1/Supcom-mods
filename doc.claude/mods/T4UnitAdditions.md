@@ -169,6 +169,15 @@ hat, ist nicht dokumentiert (kein CHANGELOG-Eintrag). **Ungeprueft**, ob
 LOUD-eigene Sperrgruppen, die in `LOUD\gamedata.entpackt\lua\lua\ui\lobby\restrictedUnitsData.lua`
 fehlen. Harmlos, bleibt.
 
+**Aus dem Code 2026-12-24:** ja, in einem Fall. Die Gruppen kommen nicht fest aus der Datei:
+`LOUD\gamedata.entpackt\lua\lua\ui\lobby\restrictedUnitsData.lua` Z. 1 ruft `GetRestrictedUnits()` auf
+(`LOUD\gamedata.entpackt\lua\lua\EnhancedLobby.lua` Z. 89-120). Das sammelt die Gruppen aus `/lua/CustomUnitRestrictions`
+und aus `<Mod>\lua\CustomUnitRestrictions` jedes **aktiven** Mods. Die Lobby holt gespeicherte
+Sperren aus dem Profil zurueck (`LOUD\gamedata.entpackt\lua\lua\ui\lobby\lobby.lua` Z. 5170-5172). Stammt eine Sperre aus
+einem Mod, der inzwischen aus ist, fehlt ihre Gruppe. Dann scheitert aber schon LOUD selbst:
+`LOUD\gamedata.entpackt\lua\lua\simInit.lua` Z. 236 liest `restrictedUnits[restriction].categories` ohne Nil-Pruefung.
+Der Schutz in `SSL0403` kommt also nie zum Tragen. Harmlos, bleibt.
+
 ## 6. Was tatsaechlich gebraucht wird
 
 Abhaengigkeiten von den Einheiten aus verfolgt (Imports, `ProjectileId`, Effekt-Templates,
@@ -275,6 +284,11 @@ Byte-identisch mit `LOUD Unit Additions`, steht nicht auf der Sollliste. `Square
 schliesst `LOUD Unit Additions` per `conflicts` aus - ohne Kopie gaebe es den Flayer II dann
 nicht. **Einschaetzung:** die Kopie rettet die Einheit fuer Spiele mit `SquareShields`. Nicht
 belegt, dass Colin das so gemeint hat.
+
+**Stand 2026-12-24:** Die Folge ist belegt, die Absicht nicht. `SquareShields\mod_info.lua` Z. 42-44
+und `T4UnitAdditions\mod_info.lua` Z. 35-40 schliessen beide `LOUD Unit Additions` aus. Ist einer
+der beiden aktiv, gibt es den Flayer II nur aus `T4UnitAdditions`. Ob Colin das so wollte, laesst
+sich aus dem Code nicht klaeren. Die Kopie bleibt.
 
 ### 9.3 `conflicts`
 
@@ -441,6 +455,16 @@ gleichlautende Felder in den Vollkopien bleiben unschaedlich stehen.
 
 - [ ] Testlauf, Abschnitt 12
 - [ ] `UEL0402`: wirken Repair/Capture ohne `BuildRate`? (4.2) - im Testlauf mitpruefen
-- [ ] `SSL0403`: kann `restrictedData[group]` in LOUD `nil` sein? (5.2)
+- [x] `SSL0403`: kann `restrictedData[group]` in LOUD `nil` sein? (5.2) - ja, bei einer Sperre aus
+      einem abgeschalteten Mod; dann bricht aber schon `simInit.lua` Z. 236 ab
 - [ ] `SSA0001` hat keinen Namen und keine Beschreibung - auch in BrewLAN nicht. Unkritisch,
       die Drohne wird nicht gebaut, sondern von der Iyadesu erzeugt.
+
+## 14. KI und T4-Transport (aus dem Code, 2026-12-24)
+
+LOUDs KI verlaedt keine T4. `GetTransports` (`LOUD\gamedata.entpackt\lua\lua\AI\Transportutilities.lua` Z. 342-367) zaehlt
+die benoetigten Plaetze nur fuer `TransportClass` 1, 2 und 3. Jede andere Klasse, also auch die 4
+der T4-Landeinheiten (Abschnitt 11.6), schreibt nur
+`... during GetTransports - <Einheit> has no TransportClass value` ins Log und zaehlt nicht.
+Die Acclamator (`MKT0409`) ist ausserdem nicht fuer die KI angemeldet (Abschnitt 11.2), die KI
+baut also auch keinen T4-Transporter. Nicht im Spiel gesehen; die Logzeile waere der Beleg.

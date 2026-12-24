@@ -182,17 +182,21 @@ muss diese Einheiten erst erforschen.
 - [ ] **T4 behindern sich beim Verladen** (Paul, 2026-10-14). Vermutung: ein einziger
       Andockpunkt der Acclamator, mehrere grosse Einheiten draengen gleichzeitig hin.
       Nicht untersucht; nur angehen, wenn es im Spiel stoert.
-- [ ] **KI und T4-Transport:** versucht LOUDs KI nun, T4 zu verladen? Ungeprueft.
+- [x] **KI und T4-Transport:** versucht LOUDs KI nun, T4 zu verladen? **Nein, aus dem Code 2026-12-24:** `GetTransports` kennt nur `TransportClass` 1-3, und die Acclamator ist nicht fuer die KI angemeldet. `mods\T4UnitAdditions.md` Abschnitt 14.
 - [ ] **`BasegameBugfixes` im Spiel pruefen** (Fix selbst bestaetigt, jetzt im neuen Mod):
       Mod-Manager zeigt "Basegame Bugfixes" mit Reparatur-Icon; Log
       `Hooked /lua/terranunits.lua with /mods/basegamebugfixes/...`; Fatboys bei vollem
       Lager sichtbar. `mods\BasegameBugfixes.md` Abschnitt 6.
 - [ ] **`UEL0402`: Einnehmen und Patrouillenhilfe** (`RULEUCC_Capture`, `PATROLHELPER`)
       mit der neuen Baurate noch nicht geprueft.
-- [ ] **`SSL0403`: kann `restrictedData[group]` in LOUD `nil` sein?** Der Nil-Schutz in
-      `CheckBuildRestrictionsAllow` (Z. 132-141) setzt das voraus. **Ungeprueft.**
-- [ ] **`VEB2302` in t4add, weil `SquareShields` LOUD Unit Additions ausschliesst?**
-      Einschaetzung, nicht belegt.
+- [x] **`SSL0403`: kann `restrictedData[group]` in LOUD `nil` sein?** Der Nil-Schutz in
+      `CheckBuildRestrictionsAllow` (Z. 132-141) setzt das voraus. **Aus dem Code 2026-12-24:** ja, bei
+      einer im Profil gespeicherten Sperre aus einem abgeschalteten Mod. Dann bricht aber schon
+      `simInit.lua` Z. 236 ab; der Schutz ist harmlos und bleibt. `mods\T4UnitAdditions.md` 5.2.
+- [x] **`VEB2302` in t4add, weil `SquareShields` LOUD Unit Additions ausschliesst?**
+      Einschaetzung, nicht belegt. **Stand 2026-12-24:** Die Folge ist belegt (beide Mods schliessen
+      LOUD Unit Additions aus, ohne Kopie fehlte der Flayer II). Die Absicht ist aus dem Code nicht
+      zu klaeren. Die Kopie bleibt. `mods\T4UnitAdditions.md` 9.2.
 
 ### AirForceRebalance (`mods\AirForceRebalance.md`)
 
