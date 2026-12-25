@@ -353,6 +353,11 @@ Von Hand abgehakt; welcher Mod die Aenderung traegt, steht nicht in der Doku - b
       bei Colins Uyanah (`mods\AirForceRebalance.md` 6.3). Folge: tatsaechliche Luft-DPS ca. 92
       statt 185 (LOUD-Formel). Im Spiel pruefen (feuert nur ein Strahl?), dann Entscheidung
       Paul: zweite Kanone mit Klasse versehen oder Waffe entfernen.
+      **Aus dem Code 2026-12-25 bestaetigt:** `GetWeaponClass` (`LOUD\gamedata.entpackt\lua\lua\sim\Unit.lua` Z. 4257-4259) gibt fuer
+      `Laser` die Basisklasse `LOUD\gamedata.entpackt\lua\lua\sim\weapon.lua` zurueck. Dort ist `Fire` leer (Z. 365-367), `OnFire`
+      wendet nur Buffs an (Z. 369-378), und es gibt keinen Strahl- oder Geschossaufbau und keine
+      Feuerzustaende. Die linke Kanone (`Wep_Left`) zielt hoechstens, schiesst aber nie. Offen ist
+      nur noch die Entscheidung von Paul.
 - [ ] **Orlok-Tarnkappe:** nur am Boden einschaltbar (`SRA4212_script.lua`, `OnScriptBitClear`
       nur bei `self.Landed`), bleibt nach dem Abheben an bis zum ersten Schuss; KI-Orloks
       starten getarnt. Kostet 80 Energie/s. Ist so gewollt? (Paul)
