@@ -51,6 +51,8 @@
   `SelfUpgradeThread` aus (`defaultunits.lua` Z. 706-893). `LOUD Integrated Storage` gibt unseren T3-Hydros
   einen weiteren Aufstieg zur "& Storage"-Fassung. `mods\ImprovedHydrocarbonPowerPlants.md` 12,
   `mods\TacticalMissileUpgrades.md` 6.
+- **AirForceRebalance Orlok (SRA4212):** Die zweite Partikelkanone (`Laser`) hat jetzt eine Waffenklasse und feuert.
+  Vorher bekam sie LOUDs Basisklasse und schoss nie. Ungetestet. `mods\AirForceRebalance.md` 6.3a.
 - **TODO.md aufgeraeumt:** abgehakte Dringend-Punkte in die Mod-Abschnitte verschoben (neu: Bi-Men, "ohne Zuordnung").
 - **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
 

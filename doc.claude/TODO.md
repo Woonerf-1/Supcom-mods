@@ -345,7 +345,7 @@ Von Hand abgehakt; welcher Mod die Aenderung traegt, steht nicht in der Doku - b
 
 ### AirForceRebalance - Orlok (SRA4212), Befund 2026-10-21
 
-- [ ] **Zweite Kanone der Orlok feuert vermutlich nie.** Blueprint hat zwei Waffen
+- [x] **Zweite Kanone der Orlok feuert vermutlich nie.** Blueprint hat zwei Waffen
       (`MainLaser`, `Laser`), das Script nur eine Klasse (`MainLaser`). Fuer `Laser` liefert
       LOUD die nackte Basisklasse (`lua.scd`, `lua/sim/Unit.lua` Z. 4249, `GetWeaponClass`);
       `lua/sim/Weapon.lua` hat weder Salvenzustaende noch `CreateProjectileAtMuzzle` - die
@@ -358,6 +358,8 @@ Von Hand abgehakt; welcher Mod die Aenderung traegt, steht nicht in der Doku - b
       wendet nur Buffs an (Z. 369-378), und es gibt keinen Strahl- oder Geschossaufbau und keine
       Feuerzustaende. Die linke Kanone (`Wep_Left`) zielt hoechstens, schiesst aber nie. Offen ist
       nur noch die Entscheidung von Paul.
+      **Paul 2026-12-25: feuern lassen.** `SRA4212_script.lua` hat jetzt eine Klasse `Laser` wie `MainLaser`.
+- [ ] **Testlauf Orlok:** feuern beide Strahlen (links und rechts)? Faellt die Tarnung beim Schuss?
 - [ ] **Orlok-Tarnkappe:** nur am Boden einschaltbar (`SRA4212_script.lua`, `OnScriptBitClear`
       nur bei `self.Landed`), bleibt nach dem Abheben an bis zum ersten Schuss; KI-Orloks
       starten getarnt. Kostet 80 Energie/s. Ist so gewollt? (Paul)
