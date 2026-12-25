@@ -123,15 +123,21 @@ function CreateBuildCubeThread(unitBeingBuilt, builder, OnBeingBuiltEffectsBag)
     local oy = bp.Display.BuildEffect.OffsetY or 0
     local oz = bp.Display.BuildEffect.OffsetZ or 0
     local scale = bp.Display.BuildEffect.Scale or 1
-    if bp.CategoriesHash.SIZE4 then
+    -- LOUD-Fix: Blueprints haben in LOUD kein CategoriesHash (FAF-Feld) -> aus bp.Categories bilden
+    local cats = bp.CategoriesHash
+    if not cats then
+        cats = {}
+        for _, c in bp.Categories or {} do cats[c] = true end
+    end
+    if cats.SIZE4 then
         scale = scale * 0.25
-    elseif bp.CategoriesHash.SIZE8 then
+    elseif cats.SIZE8 then
         scale = scale * 0.4
-    elseif bp.CategoriesHash.SIZE12 then
+    elseif cats.SIZE12 then
         scale = scale * 0.8
-    elseif bp.CategoriesHash.SIZE16 then
+    elseif cats.SIZE16 then
         scale = scale * 1
-    elseif bp.CategoriesHash.SIZE20 then
+    elseif cats.SIZE20 then
         scale = scale * 1.3
     end
 

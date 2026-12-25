@@ -44,17 +44,67 @@ local FactoryUnitOnStopBuild            = FactoryUnit.OnStopBuild
 ---@param SuperClass any
 ---@return any
 function AddNomadsBeingBuiltEffects( SuperClass )
+    -- Bau-Wuerfel/orange Flackern der Nomads-Gebaeude (FAF-Nomads), 2026-12-21 wieder aktiv.
+    -- War schon in nomads-4-loud auskommentiert, weil die Effekte nach dem Bau nicht ausgingen.
+    -- Ursache in LOUD (LOUD\gamedata.entpackt\lua\lua\sim\Unit.lua Z. 3192-3210, system\trashbag.lua):
+    -- StopBeingBuiltEffects laeuft als eigener Thread, OnBeingBuiltEffectsBag wird davor ggf. auf nil gesetzt,
+    -- und die TrashBag haelt ihre Eintraege nur schwach (__mode 'v').
+    -- Daher: Emitter fest am Gebaeude halten (NomadsBuildCubeEmitters) und selbst zerstoeren.
+    -- UNGEPRUEFT im Spiel (TODO.md Testlauf 2026-12-21).
+    local StrongBag = {
+        Add = function(bag, obj)
+            if obj then table.insert(bag.List, obj) end
+        end,
+    }
+    StrongBag.__index = StrongBag
+
+    local function DestroyBuildCube(self)
+        local bag = self.NomadsBuildCubeEmitters
+        self.NomadsBuildCubeEmitters = nil
+        if self.NomadsBuildCubeThread then
+            KillThread(self.NomadsBuildCubeThread)
+            self.NomadsBuildCubeThread = nil
+        end
+        if bag then
+            for _, obj in bag.List do
+                if obj and obj.Destroy then
+                    obj:Destroy()
+                end
+            end
+        end
+    end
+
     return Class(SuperClass) {
         StartBeingBuiltEffects = function(self, builder, layer)
-            -- starts the build effect thread, which creates the build cube and the flashing. The flashing is avoided if the unit is upgrading.
-            --local bp = self:GetBlueprint()
-            --local IsUpgrade = (bp.General.UpgradesFrom == builder.UnitId)
-            --OnBeingBuiltEffectsBag:Add( self:ForkThread( CreateBuildCubeThread, builder, self.OnBeingBuiltEffectsBag))
-            --if not IsUpgrade then
-            --    self:SetMesh(bp.Display.BuildMeshBlueprint, true)
-            --else
-            --    self:HideBone(0, true)
-            --end
+            -- Basis setzt BuildMeshBlueprint (Unit.lua Z. 3302); Fraktion NOMADS hat dort keinen Sonderzweig
+            SuperClass.StartBeingBuiltEffects(self, builder, layer)
+            local bp = self:GetBlueprint()
+            local IsUpgrade = builder and (bp.General.UpgradesFrom == builder.BlueprintID)
+            if not IsUpgrade then
+                DestroyBuildCube(self)
+                self.NomadsBuildCubeEmitters = setmetatable({List = {}}, StrongBag)
+                self.NomadsBuildCubeThread = self:ForkThread(CreateBuildCubeThread, builder, self.NomadsBuildCubeEmitters)
+            end
+        end,
+
+        StopBeingBuiltEffects = function(self, builder, layer)
+            DestroyBuildCube(self)
+            SuperClass.StopBeingBuiltEffects(self, builder, layer)
+        end,
+
+        OnFailedToBeBuilt = function(self)
+            DestroyBuildCube(self)
+            SuperClass.OnFailedToBeBuilt(self)
+        end,
+
+        OnKilled = function(self, instigator, type, overkillRatio)
+            DestroyBuildCube(self)
+            SuperClass.OnKilled(self, instigator, type, overkillRatio)
+        end,
+
+        OnDestroy = function(self)
+            DestroyBuildCube(self)
+            SuperClass.OnDestroy(self)
         end,
     }
 end

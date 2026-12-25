@@ -767,6 +767,17 @@ local function WertAufloesen(wert, neu, feld, unterfeld, kopie)
         return categories.ENGINEER - categories.COMMAND
     end
 
+    -- 'Kategorie:<Ausdruck>' -> ParseEntityCategory('<Ausdruck>') (2026-12-21).
+    -- Fuer Zielisten, die Kategorieobjekte brauchen: die Gunship-Zielsuche
+    -- filtert mit EntityCategoryFilterDown(category, ...)
+    -- (lua\AI\aiattackutilities.lua Z. 1066), eine Zeichenkette ginge dort
+    -- nicht. Dieselbe Schreibweise ('ANTIAIR -AIR') wie in LOUDs Czar-Listen,
+    -- die FindExperimentalTarget mit ParseEntityCategory liest
+    -- (lua\AI\aibehaviors.lua Z. 9242ff).
+    if type(wert) == 'string' and string.sub(wert, 1, 10) == 'Kategorie:' then
+        return ParseEntityCategory(string.sub(wert, 11))
+    end
+
     if wert != 'NoRushRadius' then
         return wert
     end
@@ -841,7 +852,15 @@ local function BuilderKopieren(kopie, key)
     -- PlatoonTemplate{} registriert in PlatoonTemplates[name]
     -- (lua\system\GlobalPlatoonTemplate.lua).
     -- ------------------------------------------------------------------
-    if kopie.PlatoonMax and original.PlatoonTemplate then
+    --
+    -- PlatoonMin (2026-12-21, "100 Gunships vor dem Angriff"): hebt die
+    -- Mindestzahl (Feld 2) jeder Squadzeile mit Mindestzahl > 0 auf PlatoonMin;
+    -- liegt die Hoechstzahl darunter, wird sie mitgehoben. Zeilen mit
+    -- Mindestzahl 0 (optionale Beimischung, z. B. Experimental-Flak in
+    -- 'GunshipAttack Large', Loud_AI_Formation_Platoons.lua Z. 85-89) bleiben.
+    -- Der Auftrag bildet sich erst, wenn so viele Einheiten im Pool liegen.
+    -- ------------------------------------------------------------------
+    if (kopie.PlatoonMax or kopie.PlatoonMin) and original.PlatoonTemplate then
 
         local vorlage = PlatoonTemplates[ original.PlatoonTemplate ]
 
@@ -853,35 +872,56 @@ local function BuilderKopieren(kopie, key)
 
             local vname = original.PlatoonTemplate.." - "..key
 
+            if kopie.PlatoonMin then
+                vname = vname.." - min "..kopie.PlatoonMin
+            end
+
+            if kopie.PlatoonMin and kopie.PlatoonMax and kopie.PlatoonMax < kopie.PlatoonMin then
+                WARN("CUSTOMAI NoRush: "..neu.." - PlatoonMax "..kopie.PlatoonMax
+                     .." < PlatoonMin "..kopie.PlatoonMin.." - PlatoonMax ignoriert")
+            end
+
             if not PlatoonTemplates[vname] then
 
                 local v = table.deepcopy(vorlage)
 
                 v.Name = vname
 
-                -- Feld 3 jeder Squadzeile ist die Hoechstzahl.
-                local function Kappen(liste)
+                -- Feld 2 jeder Squadzeile ist die Mindest-, Feld 3 die Hoechstzahl.
+                local function Anpassen(liste)
                     for i, squad in liste do
-                        if squad[3] and squad[3] > kopie.PlatoonMax then
+                        if kopie.PlatoonMin and squad[2] and squad[2] > 0 then
+                            squad[2] = kopie.PlatoonMin
+                            -- Hoechstzahl auf das Doppelte: LOUD multipliziert sie beim
+                            -- Aufloesen mit aiBrain.CheatValue (sim\PlatoonFormManager.lua
+                            -- Z. 99-108). Bei CheatValue < 1 laege sie sonst unter der
+                            -- Mindestzahl, und der Auftrag koennte sich nie bilden.
+                            if squad[3] and squad[3] < 2 * kopie.PlatoonMin then
+                                squad[3] = 2 * kopie.PlatoonMin
+                            end
+                        end
+                        if kopie.PlatoonMax and squad[3] and squad[3] > kopie.PlatoonMax
+                           and not (kopie.PlatoonMin and kopie.PlatoonMax < kopie.PlatoonMin) then
                             squad[3] = kopie.PlatoonMax
                         end
                     end
                 end
 
                 if v.GlobalSquads then
-                    Kappen(v.GlobalSquads)
+                    Anpassen(v.GlobalSquads)
                 end
 
                 if v.FactionSquads then
                     for f, liste in v.FactionSquads do
-                        Kappen(liste)
+                        Anpassen(liste)
                     end
                 end
 
                 PlatoonTemplate(v)
 
                 LOG("CUSTOMAI NoRush: PlatoonTemplate \""..vname
-                    .."\" - hoechstens "..kopie.PlatoonMax.." je Auftrag")
+                    .."\" - mindestens "..tostring(kopie.PlatoonMin or '-')
+                    ..", hoechstens "..tostring(kopie.PlatoonMax or '-').." je Auftrag")
             end
 
             spec.PlatoonTemplate = vname

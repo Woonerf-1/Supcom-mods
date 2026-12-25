@@ -208,6 +208,7 @@ bzw. BrewLAN liefern sie). Namen im Archiv klein, feste Zeitstempel.
   (NAnnihilator1, NAPRound1/2, NAPRoundOC1, NArtilleryShell1/2, NGattlingRound1/2, NKineticRound1/2,
   NParticleBlastArtilleryShell1, NSplittingArtilleryShell1), `units\XNB9002` (Lod0), `units\XNC0003` (3 Texturen),
   `units\XNL0301` (Animation `Afold_2`). Ungeprueft, ob sie im Spiel stoeren (TODO).
+  **2026-12-21:** XNB9002 nutzt jetzt das Mesh von XNB9001, XNL0301 die vorhandene `XNL0301_Afold2.sca`.
 - ASCII, Klammer- und Blockbilanz aller neuen und geaenderten Lua-Dateien geprueft.
 - `nomads-4-loud` laut Git unveraendert (3327 Dateien) und dann archiviert.
 
@@ -337,6 +338,45 @@ Details `CHANGELOG.md` (2026-12-13, Nomads). Stand:
 
 Details `CHANGELOG.md` (2026-12-20). Kurz: Ingenieur-Transporter-Upgrades (gemeinsame Logik in `NAirTransportUnit`),
 ACU-Intel-Upgrades, Taktikraketen-`Trash`, Nomads-ASF XNA0303 auf LOUD-ASF-Werte, UI-Hook `construction.lua`.
-Der Nomads-ACU erzeugt fuer Intel Probe ADV LOUDs UEF-Satelliten XEA0002 (Bi-Men-Kopie entfernt).
+Bi-Men-Kopie von XEA0002 entfernt. Die ACU-Intel-Upgrades nutzen seit 2026-12-21 wieder die Nomads-Sonde (Abschnitt 14).
 Bi-Men-SAB4401 nutzt die Schild-Dateien des Nomads-Mods (`/mods/nomads/effects/Entities/Shield05/...`) - braucht
 Nomads aktiv.
+
+## 14. ACU Intel-Sonde wie FAF-Nomads (2026-12-21)
+
+Vorgabe Paul (TODO Dringend 3): zurueck zum Original-Nomads-Code, ohne LOUDs Satelliten XEA0002.
+Quelle: FAF-Nomads `units\XNL0001\XNL0001_script.lua` / `_unit.bp` (Klon `Repos\FAF`-Nomads).
+
+- **Blueprint** `Nomads\units\XNL0001\XNL0001_unit.bp`: Upgrades heissen wieder `IntelProbe`/`IntelProbeRemove`/
+  `IntelProbeAdv`/`IntelProbeAdvRemove` (vorher `Intel`/`IntelRemove`), kein Dauer-Energieverbrauch mehr.
+  Slot bleibt `Command` (FAF: `RCH`, dort liegt bei uns die Kanone, Abschnitt 12) - teilt sich den Slot mit
+  `MovementSpeedIncrease`. Kosten Adv weiter E 24000 / M 2800 / Zeit 1000 (FAF M 800 / 800).
+  `SpecialAbilities` um `NomadsIntelProbe`/`NomadsIntelProbeAdvanced` ergaenzt (wie FAF).
+- **Skript** `Nomads\units\XNL0001\XNL0001_script.lua`: `SetIntelProbe`, `RequestProbe`, `ProbeCooldownThread` aus
+  FAF; Omni-Buffs `NomadsACUIntelProbe`/`-Adv` (BuffType `PROBEINTEL`, REPLACE); Leucht-Emitter an `IntelProbe1`
+  (`Display.EnhancementBoneEmitter`); Sync-Flags `HasIntelProbeAbility`/`HasIntelProbeAdvancedAbility` fuer
+  `Nomads\hook\lua\abilitydefinition.lua`. Entfernt: `EXSatSpawn`, Intel-Schalter (bit 3), `RemoveIntelPackage`.
+- **LOUD-Abweichungen von FAF:** `SetSpecialAbilityAvailability` gab es in FAF-Nomads nicht -> neu ueber
+  `brain:SetUnitSpecialAbility(..., {AvailableNowUnit = n})` (`Nomads\hook\lua\aibrain.lua`). `RequestProbe` gibt die
+  Sonde zurueck (die Task-Skripte `Nomads\root\lua\sim\tasks\NomadsIntelProbe*.lua` werten sonst "Fail").
+  `SetIntelProbe` holt die Fregatte bei Bedarf (`GetOrbitalUnit`). Buff-Feld `OmniRadius`:
+  `LOUD\gamedata.entpackt\lua\lua\sim\Buff.lua` Z. 552.
+- **Ablauf:** Faehigkeiten-Leiste -> Task -> `RequestProbe` -> `XNO0001:LaunchProbe` -> Projektil `NIntelProbe1` ->
+  Einheit `XNY0001` (Radar/Sonar 70, Adv dazu Omni/Sicht 35) fuer `Lifetime` s; Abklingzeit `CoolDownTime` (60 s).
+- **Ungetestet** (TODO): Knopf erscheint, Sonde fliegt, Abklingzeit, Entfernen.
+
+## 15. Bauanimation, Upgrade-Icons, Bi-Men SSB3301 (2026-12-21)
+
+- **Bau-Wuerfel** (`Nomads\lua\nomadsunits.lua` `AddNomadsBeingBuiltEffects`, fuer Fabriken, Speicher, Kraftwerke,
+  Extraktoren, Luftlandeplatz): FAF-Effekt wieder aktiv. Emitter in `NomadsBuildCubeEmitters` (fest gehalten), Abbau in
+  `StopBeingBuiltEffects`/`OnFailedToBeBuilt`/`OnKilled`/`OnDestroy`. Grund fuer das fruehere "geht nicht aus" ist
+  **nicht belegt** - die Absicherung deckt beide denkbaren LOUD-Ursachen ab (schwache TrashBag, Bag vor dem
+  Stop-Thread auf nil, `Unit.lua` Z. 3192-3210). Test steht aus (TODO).
+- **Upgrade-Icons**: `UpdateEnhancementIcons` im Hook `Nomads\hook\lua\ui\game\unitview.lua` ersetzt; gilt fuer alle
+  Einheiten mit `Enhancements` (auch anderer Fraktionen), da der Hook global wirkt.
+- **SSB3301 Eye of pifpuff** (Bi-Men-Mod): Faehigkeit nutzt LOUDs `/lua/RemoteViewing.lua` (nicht die Kopie
+  `NOMADS-try_b4_ur_BI\lua\RemoteViewing.lua`, die liegt unter `/mods/...` und wird nicht importiert).
+  Neu: `TargetWatch`-Thread beendet die Sicht beim Tod des Ziels.
+- **Log-Befunde Testlauf 3:** `AddLights: No light emitter bones` kam von XNB0304 (`LightBones` aus FAF ergaenzt);
+  "woohoo is trying to cheat" ist eine Engine-Meldung, kein Mod-Code (TODO).
+

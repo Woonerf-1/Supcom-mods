@@ -240,6 +240,15 @@ Emitter `/effects/emitters/stealth_effect.bp`).
 - Colin hatte `AnimationDeath` gestrichen, vermutlich weil der BlackOps-Pfad bei ihm nicht
   aufloeste. Die Datei liegt vor - mit eigenem Pfad wiederhergestellt.
 
+### 6.3a Orlok: zweite Kanone feuert (2026-12-25, Paul)
+
+`AirForceRebalance\units\SRA4212\SRA4212_script.lua`: Das Blueprint hat zwei Partikelkanonen
+(`MainLaser` an `Wep_Right`, `Laser` an `Wep_Left`). Das Script kannte nur `MainLaser`. Fuer
+`Laser` lieferte LOUD die Basisklasse (`LOUD\gamedata.entpackt\lua\lua\sim\Unit.lua` Z. 4257-4259); die schiesst nicht
+(`LOUD\gamedata.entpackt\lua\lua\sim\weapon.lua`: `Fire` leer Z. 365-367, `OnFire` nur Buffs Z. 369-378). Jetzt hat `Laser`
+dieselbe Klasse wie `MainLaser`, `CDFParticleCannonWeapon` mit Enttarnen beim Schuss.
+Folge: Die Luft-DPS steigt von etwa 92 auf die 185, die das Blueprint vorsieht. Im Spiel ungeprueft.
+
 ### 6.4 Baurate fuer Ausbauten
 
 Bayblade, Longbow und Vindicator haben Ausbauten, aber **keine `BuildRate`** - beim

@@ -184,13 +184,15 @@ Energiewert pruefen.**
 |---|---|---|
 | `EngineerBuilder` | **nur** `PlatoonTemplates[...].Plan` | `EngineerManager.lua` Z. 267 |
 | `FactoryBuilder` | die Squadliste ueber `GetFactoryTemplate` | `FactoryBuilderManager.lua` Z. 275, 660-760 |
+| `PlatoonFormBuilder` | die Squadliste (Mindest- und Hoechstzahl je Zeile; Hoechstzahl x `aiBrain.CheatValue`) | `PlatoonFormManager.lua` Z. 80-110, `CanFormPlatoon` Z. 164 |
 
 Beim Ingenieurmanager ist die Einheit bereits vorhanden und wird per
 `AssignUnitsToPlatoon` zugewiesen; die Vorlage liefert nur den AI-Plan
 (`EngineerBuildAI`). Die Squadliste (`{ cat, 1, 1, 'Support', 'none' }`) wird nie
 ausgewertet.
 
-**Folge:** `PlatoonMax` wirkt ausschliesslich bei `Gruppentyp = 'FactoryBuilder'`.
+**Folge:** `PlatoonMax` und `PlatoonMin` wirken nur bei `Gruppentyp = 'FactoryBuilder'` oder
+`'PlatoonFormBuilder'` (Nachtrag 2026-12-21; `PlatoonMin` neu, Beispiel `Hunt Gunships 100 - NoRush`).
 Bei einer Kopie eines EngineerBuilders waere es wirkungslos - und die Kopie der
 Vorlage ueberfluessiger Ballast.
 
@@ -246,3 +248,13 @@ auch fuer spaeter entstehende Basen gilt.
 
 **`SetBuilderPriority` ist fuer Ereignisse richtig** (\"ab jetzt keine T1-Kraftwerke
 mehr\"), weil kein Wrapper noetig ist und der Zustand explizit ist.
+
+---
+
+## Nachtrag 2026-12-21: Kategorien in `BuilderDatenWerte`
+
+`'Kategorie:<Ausdruck>'` wird in `NoRush.lua` `WertAufloesen` zu `ParseEntityCategory('<Ausdruck>')`. Noetig fuer
+`PrioritizedCategories` von Gunship-Verbaenden (Zielsuche mit `EntityCategoryFilterDown`,
+`lua\AI\aiattackutilities.lua` Z. 1066). Czar-Verbaende (`FindExperimentalTarget`, `lua\AI\aibehaviors.lua`
+Z. 9242ff) brauchen dagegen reine Zeichenketten ohne Praefix. Listen werden eintragsweise ersetzt - gleiche Laenge
+wie im Original angeben.

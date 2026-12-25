@@ -1,3 +1,61 @@
+## 2026-12-21 - Nomads: ACU Intel-Sonde wie FAF, Nova-Raketen, Bauanimation, Upgrade-Icons, Eye of pifpuff
+
+- **ACU Intel Probe / Intel Probe ADV** (`Nomads\units\XNL0001\`): zurueck auf den FAF-Nomads-Code - Sonde ueber die
+  Faehigkeiten-Leiste, abgeworfen von der Fregatte, Augen-Leuchteffekt, Omni-Buff. LOUD-Satellit XEA0002, Intel-Schalter
+  und Dauer-Energieverbrauch entfallen. Upgrade-Namen wieder `IntelProbe`/`IntelProbeRemove`. Details `mods\Nomads.md` 14.
+- **XNL0303 Nova Raketen** (`Nomads\units\XNL0303\XNL0303_unit.bp`): erster Fix war laut Paul nicht die Ursache.
+  Mit `MuzzleVelocity` 15 und 15 Grad Neigung reichte der Bogen nur ca. 23 (Wurfweite v^2*sin(2a)/g) - die Waffe fand
+  ihr Ziel auf 45 nie erreichbar. Jetzt `MuzzleVelocity` 25, `TurretPitchRange` 25,
+  `ProjectileLifetimeUsesMultiplier` 1.5. Nicht belegt, dass das die Ursache ist (TODO).
+- **Bauanimation Nomads-Gebaeude** (`Nomads\lua\nomadsunits.lua`, `AddNomadsBeingBuiltEffects`): Bau-Wuerfel/Flackern
+  wieder an (war seit nomads-4-loud aus, weil es nicht ausging). LOUD startet `StopBeingBuiltEffects` als Thread und
+  haelt die TrashBag nur schwach (`Unit.lua` Z. 3192-3210, `system\trashbag.lua`) - die Emitter liegen jetzt in einer
+  eigenen Liste am Gebaeude und werden bei Fertigstellung, Abbruch, Tod und Zerstoerung selbst entfernt. Upgrades
+  bekommen keinen Wuerfel (`builder.BlueprintID` statt FAF `UnitId`). `nomadseffectutilities.lua`: `CategoriesHash`
+  gibt es in LOUD nicht -> aus `bp.Categories`.
+- **Upgrade-Icons bei Auswahl** (`Nomads\hook\lua\ui\game\unitview.lua`): LOUD zeigt sie nur fuer
+  COMMAND/SUBCOMMANDER (`unitview.lua` Z. 626); jetzt fuer jede Einheit mit Upgrades (Nova XNL0303, Yoinker XNA0104,
+  XNA0107 ... auch Einheiten anderer Fraktionen mit `Enhancements`).
+- **Eye of pifpuff SSB3301** (`NOMADS-try_b4_ur_BI\units\SSB3301\SSB3301_script.lua`): Sicht endet, sobald das
+  verfolgte Ziel stirbt (Ueberwachungs-Thread, dann `DisableVisibleEntity` aus `LOUD\gamedata.entpackt\lua\lua\RemoteViewing.lua` Z. 309).
+- **EnergyBomb (nbombproj4) u. a.** (`Nomads\lua\nomadsprojectiles.lua`): `DamageArea` mit `DamageRadius` nil -
+  LOUD setzt ihn beim Schildtreffer auf nil (`Projectile.lua` Z. 709-710). Nil-sicher.
+- **Testlauf-3-Befunde:** XNB0304 Quantentor ohne `LightBones` (FAF Z. 12) -> Warnung `AddLights`; ergaenzt.
+  XNB9002 zeigte auf ein nie vorhandenes Mesh -> XNB9001-Mesh; XNL0301 Transport-Animation `Afold_2` -> `Afold2`.
+- **Doku: Hooks sehen die Locals des Originals** - belegt durch LOUDs UI-Party-Hook `borders.lua`; Gegenfassung in
+  `18_ABLEITUNG.md` 6.2 und TODO korrigiert.
+- **NavyRebalance (nur Doku):** Barnacle-Emitter gegen LOUD geprueft - die sechs `naval_mine_*`-Emitter gleichen
+  den BlackOps-Minen, die Blasen-Emitter nutzt LOUD selbst; Sichtpruefung im Spiel offen. BrewLAN-Hook
+  `AdjacencyBuffs.lua` laeuft laut Code unter LOUD. Doppelter NavyRebalance-Abschnitt in TODO.md zusammengefuehrt.
+- **CustomAI (nur Doku):** sechs offene Fragen aus dem Code beantwortet - Lobby-Key in der FirstBaseFunction
+  vorhanden, Tooltips vorhanden, Registrierreihenfolge und Gruppentypen der 11 Kopien korrekt, Gunship-Platoon fasst
+  hoechstens 45 (100 braeuchte eine eigene PlatoonTemplate).
+- **CustomAI Gunship-Schwarm** (`CustomAI\lua\AI\AIs\NoRush.lua`, `CustomAI\lua\AI\AIDefinitions.lua`): neues Feld
+  `PlatoonMin` fuer Kopien (kopiert die PlatoonTemplate mit hoeherer Mindestzahl). Aeon-Airforce greift mit
+  Gunships erst ab 100 an (`Hunt Gunships 100 - NoRush`), kleine Angriffsgruppen (Local/Economic/Super) gesperrt.
+  Ungetestet.
+- **CustomAI Czar-Verband** (`CustomAI\lua\AI\AIDefinitions.lua`): Aeon-Airforce greift mit Czars erst ab 10 an
+  (`Czar Group 10 - NoRush`, Ziel zuerst Kommandant); Einzel-/Kleingruppenangriffe `Czar Terror Attack/Assault`
+  gesperrt, Czar-Verteidigung bleibt. Ungetestet.
+- **CustomAI Gunship-Ziele** (`NoRush.lua`, `AIDefinitions.lua`): `BuilderDatenWerte` versteht `'Kategorie:<Ausdruck>'`
+  (-> `ParseEntityCategory`). Der 100er-Gunship-Verband greift zuerst Flak, dann Schilde, Kraftwerke, Extraktoren an.
+  Ungetestet.
+- **T4UnitAdditions, nur Doku:** drei offene Fragen aus dem LOUD-Code beantwortet. Die KI verlaedt keine T4
+  (`Transportutilities.lua` kennt nur Klasse 1-3). Der `SSL0403`-Nil-Schutz greift praktisch nie,
+  weil `simInit.lua` vorher abbricht. Bei `VEB2302` ist die Folge belegt, die Absicht nicht.
+  `mods\T4UnitAdditions.md` 5.2, 9.2, 14.
+- **T4UnitAdditions: KI verlaedt T4 mit der Acclamator.** Neuer Hook `T4UnitAdditions\hook\lua\ai\transportutilities.lua`
+  (eigener Weg fuer reine T4-Gruppen vor LOUDs `SendPlatoonWithTransportsLOUD`). `MKT0409` hat jetzt `TRANSPORTFOCUS`
+  und ist als `T4AirExperimental2` (UEF) fuer die KI angemeldet. Ungetestet. `mods\T4UnitAdditions.md` 14.1.
+- **Nur Doku, aus dem LOUD-Code beantwortet:** Die KI baut Hydrocarbons und Raketenbasen ueber
+  `SelfUpgradeThread` aus (`defaultunits.lua` Z. 706-893). `LOUD Integrated Storage` gibt unseren T3-Hydros
+  einen weiteren Aufstieg zur "& Storage"-Fassung. `mods\ImprovedHydrocarbonPowerPlants.md` 12,
+  `mods\TacticalMissileUpgrades.md` 6.
+- **AirForceRebalance Orlok (SRA4212):** Die zweite Partikelkanone (`Laser`) hat jetzt eine Waffenklasse und feuert.
+  Vorher bekam sie LOUDs Basisklasse und schoss nie. Ungetestet. `mods\AirForceRebalance.md` 6.3a.
+- **TODO.md aufgeraeumt:** abgehakte Dringend-Punkte in die Mod-Abschnitte verschoben (neu: Bi-Men, "ohne Zuordnung").
+- **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
+
 ## 2026-12-20 - Dringend-Liste (Paul): Bi-Men-Schild, Transporter-Upgrades, ACU-Intel, ASF, Orlok, UI
 
 - **SAB4401 Schild** (`NOMADS-try_b4_ur_BI\units\SAB4401\`): Meshes/Emitter zeigten auf `/effects/Entities/Shield05/...`

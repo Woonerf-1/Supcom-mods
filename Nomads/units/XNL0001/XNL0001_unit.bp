@@ -382,16 +382,17 @@ UnitBlueprint{
             },
             Slot = "RCH",
         },
-        Intel = {
+        -- Intel-Sonde wie FAF-Nomads (Faehigkeit "NomadsIntelProbe" ueber die Fregatte), ohne LOUD-Satellit XEA0002.
+        -- Slot bleibt "Command" (RCH traegt seit der LOUD-Slot-Umstellung die Waffen-Kette).
+        IntelProbe = {
             BuildCostEnergy = 5000,
             BuildCostMass = 350,
             BuildTime = 500,
             Icon = "ip",
-            Name = "Intel Enhancement",
+            Name = "<LOC NomadsACUEnh_IntelProbe_Help>Intel Probe",
             ProbeExtraOmniRadius = 34,
             ShowBones = { "IntelProbe1" },
             Slot = "Command",
-            ConsumptionPerSecondEnergy = 150,
             UpgradeEffectBones = {
                 "ShoulderR",
                 "ElbowPBR",
@@ -400,7 +401,7 @@ UnitBlueprint{
             },
             UpgradeUnitAmbientBones = { "Abb1" },
         },
-        IntelRemove = {
+        IntelProbeRemove = {
             BuildCostEnergy = 1,
             BuildCostMass = 1,
             BuildTime = 0.1,
@@ -409,11 +410,11 @@ UnitBlueprint{
                 "IntelProbe2",
             },
             Icon = "ip",
-            Name = "Remove Intel Enhancement",
-            Prerequisite = "Intel",
+            Name = "<LOC NomadsACUEnh_IntelProbe_Remove>Remove Intel Probe",
+            Prerequisite = "IntelProbe",
             RemoveEnhancements = {
-                "Intel",
-                "IntelRemove",
+                "IntelProbe",
+                "IntelProbeRemove",
             },
             Slot = "Command",
         },
@@ -421,10 +422,9 @@ UnitBlueprint{
             BuildCostEnergy = 24000,
             BuildCostMass = 2800,
             BuildTime = 1000,
-            ConsumptionPerSecondEnergy = 4000,
             Icon = "ip2",
             Name = "<LOC NomadsACUEnh_IntelProbeAdv_Help>Advanced Intel Probe",
-            Prerequisite = "Intel",
+            Prerequisite = "IntelProbe",
             ProbeAdvExtraOmniRadius = 74,
             ShowBones = { "IntelProbe2" },
             Slot = "Command",
@@ -447,7 +447,7 @@ UnitBlueprint{
             Name = "<LOC NomadsACUEnh_IntelProbe_Remove>Remove Advanced Intel Probe",
             Prerequisite = "IntelProbeAdv",
             RemoveEnhancements = {
-                "Intel",
+                "IntelProbe",
                 "IntelProbeAdv",
                 "IntelProbeAdvRemove",
             },
@@ -842,6 +842,16 @@ UnitBlueprint{
             Enabled = false,
             MaxRadius = 200,
             WantNumTargets = 1,
+        },
+        NomadsIntelProbe = {
+            AvailableNowUnit = 1,
+            Enabled = false,
+            MaxRadius = -1,
+        },
+        NomadsIntelProbeAdvanced = {
+            AvailableNowUnit = 1,
+            Enabled = false,
+            MaxRadius = -1,
         },
     },
     StrategicIconName = "icon_commander_generic",

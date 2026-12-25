@@ -113,7 +113,13 @@ Z. 364), ausser dem Teilgeschoss der Purifier - dafuer der Auszug in `lua\`.
 - Beschreibungen wortgleich aus BlackOps (`bab2308`, `bab4307`) und BattlePack (`web4301`).
 - KI: Purger und Protector als `T3MissileDefense`, wortgleich aus BlackOps bzw. BattlePack.
   Die Purifier steht auch bei BlackOps nicht in der KI-Liste (dort auskommentiert) - nicht
-  aufgenommen. Ob die KI Ausbauketten bei Gebaeuden nutzt, ist ungeprueft (TODO).
+  aufgenommen.
+- **KI und Ausbauketten (aus dem Code 2026-12-24):** ja. `LaunchUpgradeThread`
+  (`LOUD\gamedata.entpackt\lua\lua\defaultunits.lua` Z. 706) hat nach Fabriken, Kraftwerken, Extraktoren usw. einen
+  Sammelzweig (Z. 887-893): Jedes KI-Gebaeude mit `General.UpgradesTo` bekommt einen
+  `SelfUpgradeThread` - erste Pruefung nach 300 s, dann alle 36 s, und nur bei Ueberschuss
+  (Masse 1.01, Energie 1.03; `LOUD\gamedata.entpackt\lua\lua\AI\aibehaviors.lua` Z. 8607ff). Unsere Raketenbasen steigen
+  also auf, aber spaet und nur bei voller Wirtschaft. Im Spiel nicht gesehen.
 
 ## 7. Tests
 
@@ -137,7 +143,7 @@ Z. 364), ausser dem Teilgeschoss der Purifier - dafuer der Auszug in `lua\`.
 ## 8. Offene Punkte
 
 - [ ] Testlauf, Abschnitt 7
-- [ ] Nutzt LOUDs KI Ausbauketten bei Verteidigungsgebaeuden? (ungeprueft)
+- [x] Nutzt LOUDs KI Ausbauketten bei Verteidigungsgebaeuden? Ja, Abschnitt 6 (aus dem Code 2026-12-24)
 
 ## 9. Quellen
 
