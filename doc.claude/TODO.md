@@ -859,8 +859,11 @@ Einsatz geklärt werden müssen. Ergebnis jeweils in der genannten Datei nachtra
 - [ ] **Ist die Nicht-Transitivitaet von `before`/`after` praktisch relevant?**
       `ModComp` ist ein Paarvergleich, keine topologische Sortierung. Bei drei Mods in
       einer Kette ist die Reihenfolge nicht garantiert - ungetestet.
-- [ ] **`/schook` vs. mod-eigenes `hook\`.** Praktischer Unterschied und Reihenfolge
-      der Ausführung. → `02_MODSYSTEM.md` §3.3.
+- [x] **`/schook` vs. mod-eigenes `hook\`.** Praktischer Unterschied und Reihenfolge
+      der Ausführung. → `02_MODSYSTEM.md` §3.3. **2027-01-01: praktisch bedeutungslos.** Im LOUD-Git-Stand liegt
+      unter `/schook` nichts (Dateisuche ueber den ganzen Baum). `lua\SimSync.lua` Z. 104-105 sagt, die
+      schook-Fassung sei aufgeloest worden. Die Reihenfolge von `/schook` und Mod-Hooks legt die Engine fest; im
+      Lua-Code steht dazu nichts (`lua\mods.lua` Z. 160-165 beschreibt nur Mod-Hooks). Regel bleibt: `hook\`.
 - [x] **`CustomUnits\LOUD_Buildings.lua`** - Mechanismus nie gelesen. **Gelesen 2026-12-24:**
       `loudutilities.lua` Z. 2795-2830 sammelt pro KI-Armee die `UnitList`-Eintraege ihrer Fraktion nach
       `ScenarioInfo.CustomUnits[<Platz>][<Fraktion>]`. Beim Bauen waehlt `GetTemplateReplacement`

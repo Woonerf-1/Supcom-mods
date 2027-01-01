@@ -196,6 +196,11 @@ Regeln:
 Wird von größeren Mods genutzt, die eigene Mountpunkte anlegen. **Für unsere Mods:
 `hook\` verwenden**, das ist die mod-lokale, saubere Variante.
 
+**Nachtrag 2027-01-01:** Im LOUD-Git-Stand liegt unter `/schook` keine Datei. Laut Kommentar in
+`LOUD\gamedata.entpackt\lua\lua\SimSync.lua` Z. 104-105 wurde die letzte schook-Fassung aufgeloest.
+In welcher Reihenfolge die Engine `/schook` und Mod-Hooks ausfuehrt, steht nicht im Lua-Code. Fuer uns
+ohne Belang.
+
 ---
 
 ## 4. Blueprints aus Mods

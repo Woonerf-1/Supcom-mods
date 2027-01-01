@@ -59,6 +59,7 @@
   `15_LOG.md`, `TODO.md` Modsystem.
 - **Nur Doku:** Log-Befund R-04 (Lobby `BadMap`) ist ein LOUD-Fehler bei Beobachtern ohne Karte, harmlos. Der TODO-Punkt
   zur Thanatos-Todesanimation war veraltet, der Pfad war schon korrigiert.
+- **Nur Doku:** `/schook` ist im LOUD-Git-Stand leer und fuer uns ohne Belang (`02_MODSYSTEM.md` 3.3).
 - **TODO.md aufgeraeumt:** abgehakte Dringend-Punkte in die Mod-Abschnitte verschoben (neu: Bi-Men, "ohne Zuordnung").
 - **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
 
