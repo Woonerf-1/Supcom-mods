@@ -26,7 +26,7 @@ UnitBlueprint{
                 {
                     LODCutoff = 215,
                     ShaderName = "Aeon",
-                    MeshName = "/Units/XNB9002/XNB9002_Lod0.scm",
+                    MeshName = "/mods/nomads/Units/XNB9001/XNB9001_Lod0.scm",  -- XNB9002_Lod0 gab es nie (auch FAF); Zwilling XNB9001 ohne Turm (Skript versteckt Turret)
                     AlbedoName = "/mods/nomads/units/XNA0105/XNA0105_Albedo.dds",
                     NormalsName = "/mods/nomads/units/XNA0105/XNA0105_NormalsTS.dds",
                     SpecularName = "/mods/nomads/Units/XNA0105/XNA0105_SpecTeam.dds",

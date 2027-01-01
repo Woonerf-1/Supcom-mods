@@ -188,7 +188,7 @@ UnitBlueprint{
         SpawnRandomRotation = true,
         TransportAnimation = {
             {
-                Animation = "/units/XNL0301/XNL0301_Afold_2.sca",
+                Animation = "/mods/nomads/units/XNL0301/XNL0301_Afold2.sca",  -- Quelle: Afold_2 (gibt es nicht), Datei heisst Afold2
                 Weight = 100,
             },
         },

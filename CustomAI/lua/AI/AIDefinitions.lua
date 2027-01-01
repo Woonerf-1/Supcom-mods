@@ -224,6 +224,46 @@ local function Phasenplan(aLuft, aBoden, aTruppen)
         },
 
         -- ----------------------------------------------------------------
+        -- GUNSHIPS: KEINE ANGRIFFE IN KLEINEN GRUPPEN (2026-12-21)
+        --
+        -- Sonst holen diese Auftraege die Gunships aus dem Pool, bevor die
+        -- 100 fuer 'Hunt Gunships 100 - NoRush' zusammen sind
+        -- (Loud_AI_Formations_Air.lua: Local Z. 1358 ab 15, Economic Z. 1412 ab 1,
+        -- Super Z. 1517 ab 44). 'Hunt Gunships Large' sperrt die Kopie selbst.
+        -- BEWUSST OFFEN: 'Hunt Gunships Defensive' (Z. 1306) - Verteidigung bei
+        -- Luftverhaeltnis < 2, nimmt auch einzelne Gunships. Bleibt offen
+        -- (Entscheidung Paul 2026-12-21: Basisverteidigung geht vor).
+        -- ----------------------------------------------------------------
+        {
+            Name      = "Kleine Gunship-Angriffe dauerhaft aus",
+            Bedingung = 'Nie',
+            Builder = {
+                'Hunt Gunships Local',
+                'Hunt Gunships Economic',
+                'Hunt Gunships Super',
+            },
+        },
+
+        -- ----------------------------------------------------------------
+        -- CZARS: KEINE EINZEL- ODER KLEINGRUPPENANGRIFFE (2026-12-21)
+        --
+        -- Sonst holen diese Auftraege Czars aus dem Pool, bevor 10 fuer
+        -- 'Czar Group 10 - NoRush' zusammen sind (Loud_AI_Formations_Air.lua:
+        -- Terror Attack Z. 2194, 1 Czar; Terror Assault Z. 2232, 4-8 Czars).
+        -- 'Czar Group' sperrt die Kopie selbst. Die beiden Verteidigungs-
+        -- auftraege ('Czar Defensive Behavior - Land/Naval', Z. 2270/2316) bleiben
+        -- offen - wie bei den Gunships geht Basisverteidigung vor.
+        -- ----------------------------------------------------------------
+        {
+            Name      = "Czar-Einzelangriffe dauerhaft aus",
+            Bedingung = 'Nie',
+            Builder = {
+                'Czar Terror Attack',
+                'Czar Terror Assault',
+            },
+        },
+
+        -- ----------------------------------------------------------------
         -- LUFTWAFFE: SCHWERPUNKT AUF GUNSHIPS UND ASF
         --
         -- Alle Einheitenbauer in Loud_AI_Factory_Air_Builders.lua stehen im
@@ -2027,6 +2067,93 @@ Definitions = {
                 BedingungWerte = {
                     GreaterThanEconEnergyStorageCurrent = { 500 },
                     GreaterThanEnergyTrendOverTime      = { 5 },
+                },
+            },
+
+            {
+                -- Gunship-Schwarm: Angriff erst mit 100 Gunships (Paul, TODO "Teil 2",
+                -- 2026-12-21). Original 'Hunt Gunships Large'
+                -- (Loud_AI_Formations_Air.lua Z. 1465-1515), Vorlage
+                -- 'GunshipAttack Large' nimmt dort nur 28-45 (Loud_AI_Formation_Platoons.lua
+                -- Z. 85). PlatoonMin kopiert die Vorlage: mindestens 100, hoechstens 200
+                -- (Doppelte wegen CheatValue, siehe NoRush.lua BuilderKopieren).
+                -- Experimental-Flak (0-6) darf weiter mitfliegen.
+                --
+                -- Bedingungen:
+                --   PoolGreaterAtLocation 27 -> 99 (Argument 2).
+                --   AirStrengthRatioLessThan { 5 } entfaellt - 'Hunt Gunships Super'
+                --   (sonst ab Luftverhaeltnis 5 zustaendig) ist unten gesperrt.
+                --   AirStrengthRatioGreaterThan { 3 } bleibt: kein Angriff bei
+                --   unterlegener Luftlage.
+                -- Die PriorityFunction des Originals (< 28 Gunships -> 10) bleibt; ab 28
+                -- ist der Auftrag aktiv, bildet sich aber erst mit 100 im Pool.
+                -- UNGEPRUEFT im Spiel (TODO.md CustomAI, Teil 2).
+                Original      = 'Hunt Gunships Large',
+                Name          = 'Hunt Gunships 100 - NoRush',
+                PlatoonMin    = 100,
+                Gruppentyp    = 'PlatoonFormBuilder',
+                OhneBedingung = { 'AirStrengthRatioLessThan' },
+                BedingungArgAendern = {
+                    PoolGreaterAtLocation = { [2] = 99 },
+                },
+
+                -- Ziele (Paul, TODO "Teil 2"): Flak, Schilde, Kraftwerke zuerst.
+                -- Original (Loud_AI_Formations_Air.lua Z. 1504): mobile Schilde,
+                -- mobile Land-Flak, ANTIAIR, SHIELD, ENGINEER, MOBILE -AIR, STRUCTURE.
+                -- Kategorieobjekte noetig -> 'Kategorie:' (NoRush.lua WertAufloesen).
+                -- Gleiche Laenge (7) wie im Original, weil eintragsweise ersetzt wird.
+                -- Gesucht wird pro Eintrag der naechste Treffer im Suchradius
+                -- (aiattackutilities.lua Z. 1057-1075), nicht die ganze Karte.
+                -- UNGEPRUEFT im Spiel.
+                BuilderDatenWerte = {
+                    PrioritizedCategories = {
+                        'Kategorie:ANTIAIR -AIR',
+                        'Kategorie:SHIELD',
+                        'Kategorie:ENERGYPRODUCTION STRUCTURE',
+                        'Kategorie:MASSEXTRACTION',
+                        'Kategorie:ENGINEER',
+                        'Kategorie:MOBILE -AIR',
+                        'Kategorie:STRUCTURE',
+                    },
+                },
+            },
+
+            {
+                -- Czar-Verband: Angriff erst mit 10 Czars, Ziel zuerst der Kommandant
+                -- (Paul, TODO "Teil 2", 2026-12-21). Original 'Czar Group'
+                -- (Loud_AI_Formations_Air.lua Z. 2155-2192), Vorlage 'T4ExperimentalAirCzar'
+                -- nimmt dort 3-5 (Loud_AI_Formation_Platoons.lua Z. 158-165, FactionSquads Aeon).
+                -- PlatoonMin = 10 -> 10-20 Czars (Doppelte wegen CheatValue).
+                --
+                -- Bedingungen: AirStrengthRatioLessThan { 3 } entfaellt (sonst greift der
+                -- Verband bei Luftueberlegenheit nie an - 'Czar Terror Assault' ist unten
+                -- gesperrt); AirStrengthRatioGreaterThan { 1.8 } bleibt.
+                -- PriorityFunction des Originals (< 3 Czars -> 10) bleibt; gebildet wird
+                -- erst mit 10 im Pool.
+                --
+                -- Zielliste: 'COMMAND' vorn, sonst die Reihenfolge des Originals.
+                -- Zeichenketten sind hier richtig: FindExperimentalTarget
+                -- (aibehaviors.lua Z. 9242) wandelt jeden Eintrag mit ParseEntityCategory.
+                -- Gesucht wird nur an bekannten Feindpositionen (aiBrain.IL.HiPri).
+                -- Gleiche Laenge (8) wie im Original - BuilderDatenWerte ersetzt
+                -- eintragsweise.
+                -- UNGEPRUEFT im Spiel (TODO.md CustomAI, Teil 2).
+                Original      = 'Czar Group',
+                Name          = 'Czar Group 10 - NoRush',
+                PlatoonMin    = 10,
+                Gruppentyp    = 'PlatoonFormBuilder',
+                OhneBedingung = { 'AirStrengthRatioLessThan' },
+                BuilderDatenWerte = {
+                    PrioritizedCategories = {
+                        'COMMAND',
+                        'SHIELD STRUCTURE',
+                        'ANTIAIR STRUCTURE',
+                        'ENGINEER',
+                        'EXPERIMENTAL',
+                        'ENERGYPRODUCTION',
+                        'FACTORY',
+                        'STRUCTURE',
+                    },
                 },
             },
         },

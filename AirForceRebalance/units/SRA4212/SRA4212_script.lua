@@ -33,6 +33,17 @@ SRA4212 = Class(CAirUnit) {
                 Maser.CreateProjectileAtMuzzle(self, muzzle)
             end,
         },
+
+        -- Zweite Kanone (Wep_Left, Blueprint-Label 'Laser'). Ohne eigene Klasse
+        -- bekam sie von LOUD die nackte Basisklasse (lua\sim\Unit.lua Z. 4257-4259,
+        -- GetWeaponClass) und feuerte nie. Gleiche Klasse wie MainLaser, auch die
+        -- Tarnung faellt beim Schuss (Paul, 2026-12-25).
+        Laser = Class(Maser) {
+            CreateProjectileAtMuzzle = function(self, muzzle)
+                SetCloakState(self.unit, false)
+                Maser.CreateProjectileAtMuzzle(self, muzzle)
+            end,
+        },
     },
 
     IntelEffects = {

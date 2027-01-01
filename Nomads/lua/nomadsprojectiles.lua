@@ -1759,7 +1759,7 @@ TacticalMissile = Class(SingleCompositeEmitterProjectile) {
         SingleCompositeEmitterProjectile.OnImpact(self, targetType, targetEntity)
 
         if targetType == 'Terrain' then
-            DamageArea(self, self:GetPosition(), self.DamageData.DamageRadius * 1.2, 1, 'Force', true)
+            DamageArea(self, self:GetPosition(), (self.DamageData.DamageRadius or 1) * 1.2, 1, 'Force', true)  -- LOUD-Fix: nil-Radius
         end
 
         NomadsExplosions.CreateFlashCustom( self, -2, self.Army, 2.5, 5*2, 'glow_05_red', 'ramp_jammer_01' )
@@ -2171,8 +2171,13 @@ EnergyBomb = Class(SinglePolyTrailProjectile) {
         MultiPolyTrailProjectile.OnImpact(self, targetType, targetEntity)
 
         local pos = self:GetPosition()
-        DamageArea(self, pos, self.DamageData.DamageRadius, 1, 'Force', true)
-        DamageArea(self, pos, self.DamageData.DamageRadius, 1, 'Force', true)
+        -- LOUD-Fix: DamageRadius fehlt bei Waffen ohne Flaechenschaden und wird beim Schildtreffer auf nil gesetzt
+        -- (LOUD\gamedata.entpackt\lua\lua\sim\Projectile.lua Z. 709-710, 962-963) -> DamageArea mit nil brach ab
+        local radius = self.DamageData.DamageRadius or 0
+        if radius > 0 then
+            DamageArea(self, pos, radius, 1, 'Force', true)
+            DamageArea(self, pos, radius, 1, 'Force', true)
+        end
 
         if self.DoImpactFlash then
             CreateLightParticle(self, -1, self.Army, 15/3, 9, 'glow_02', 'ramp_red_01')
@@ -2536,8 +2541,13 @@ OrbitalEnergyProj = Class(SinglePolyTrailProjectile) {
 
     OnImpact = function(self, targetType, targetEntity)
         local pos = self:GetPosition()
-        DamageArea(self, pos, self.DamageData.DamageRadius, 1, 'Force', true)
-        DamageArea(self, pos, self.DamageData.DamageRadius, 1, 'Force', true)
+        -- LOUD-Fix: DamageRadius fehlt bei Waffen ohne Flaechenschaden und wird beim Schildtreffer auf nil gesetzt
+        -- (LOUD\gamedata.entpackt\lua\lua\sim\Projectile.lua Z. 709-710, 962-963) -> DamageArea mit nil brach ab
+        local radius = self.DamageData.DamageRadius or 0
+        if radius > 0 then
+            DamageArea(self, pos, radius, 1, 'Force', true)
+            DamageArea(self, pos, radius, 1, 'Force', true)
+        end
 
         if self.DoImpactFlash then
             CreateLightParticle(self, -1, self.Army, 25, 9, 'glow_02', 'ramp_red_01')

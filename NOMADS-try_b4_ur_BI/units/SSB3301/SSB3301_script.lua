@@ -58,6 +58,42 @@ SSB3301 = Class( NStructureUnit ) {
 
     end,
 
+    -- Sicht endet, wenn die verfolgte Einheit stirbt (TODO Dringend 5, 2026-12-21).
+    -- Vorher blieb der VizMarker nach dem Tod des Ziels liegen und sah bis zum Ablauf weiter.
+    -- Basis: LOUD\gamedata.entpackt\lua\lua\RemoteViewing.lua (CreateVisibleEntity Z. 180, DisableVisibleEntity Z. 309).
+    CreateVisibleEntity = function(self)
+        NStructureUnit.CreateVisibleEntity(self)
+        if self.TargetWatchThread then
+            KillThread(self.TargetWatchThread)
+            self.TargetWatchThread = nil
+        end
+        local target = self.RemoteViewingData.TargetUnit
+        if target and self.RemoteViewingData.Satellite then
+            self.TargetWatchThread = self:ForkThread(self.TargetWatch, target)
+        end
+    end,
+
+    TargetWatch = function(self, target)
+        while not self.Dead do
+            local sat = self.RemoteViewingData.Satellite
+            if not sat or sat:BeenDestroyed() or self.RemoteViewingData.TargetUnit ~= target then
+                return      -- Sicht schon weg oder neues Ziel gewaehlt
+            end
+            if target.Dead or target:BeenDestroyed() then
+                break
+            end
+            WaitTicks(2)
+        end
+        if self.Dead then return end
+        self.RemoteViewingData.TargetUnit = nil
+        local sat = self.RemoteViewingData.Satellite
+        if sat and not sat:BeenDestroyed() then
+            sat:DetachFrom()
+        end
+        self:DisableVisibleEntity()
+        self.TargetWatchThread = nil
+    end,
+
     RechargeEmitter = function(self)
     
         for _,key in self.EmitterEffects do

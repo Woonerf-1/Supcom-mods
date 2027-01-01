@@ -95,7 +95,7 @@ Flak-Schiffe). Colin hat ihn nur bei Iavish, Yathsou und Atlantis entfernt - ein
 
 Muster: Kosten angeglichen (365 Masse, 1800 Bauzeit; Sylph ohne Kostenaenderung),
 Torpedoschaden gesenkt, aber **uneinheitlich** (halbiert bei Sylph/Sliver, -18 % beim
-Tigershark, unveraendert bei Sou-istle). Uebernommen wie von Colin.
+Tigershark, unveraendert bei Sou-istle). Uebernommen wie von Colin; bleibt so (Paul, 2026-12-21).
 
 ### 5.3 Raketen-U-Boote und U-Jagd
 
@@ -187,7 +187,7 @@ Muster: die strategischen U-Boote sind per Sonar aufspuerbar.
 ## 9. Offene Punkte
 
 - [ ] Testlauf, Abschnitt 8
-- [ ] T1-U-Boot-Torpedos uneinheitlich (5.2) - so lassen?
+- [x] T1-U-Boot-Torpedos uneinheitlich (5.2) - so lassen? **Entschieden 2026-12-21 (Paul): bleibt so.**
 - [x] Cooper: Colin hat `STRUCTURE` aus `Weapon[2].TargetPriorities` gestrichen, unser Merge
       nicht (Merge kann Listeneintraege nicht loeschen). Gefunden 2026-10-14 ueber das
       Team-PDF. **Entschieden (Paul): bleibt wie LOUD**, das Torpedoboot greift weiter

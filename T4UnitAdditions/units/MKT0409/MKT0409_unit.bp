@@ -72,6 +72,12 @@ UnitBlueprint {
         'ANTIAIR',
         'EXPERIMENTAL',
         'TRANSPORTATION',
+        -- 2026-12-24: KI-Transport fuer T4. Bringt die Acclamator in LOUDs
+        -- TransportPool (lua\defaultunits.lua Z. 4125-4163) und haelt sie aus
+        -- Gunship- und Luft-Experimental-Gruppen heraus (Vorlagen ziehen
+        -- TRANSPORTFOCUS ab, z. B. Loud_AI_Formation_Platoons.lua Z. 188).
+        -- Spielerseitig: zaehlt jetzt als Transporter (Formation, Auswahltaste).
+        'TRANSPORTFOCUS',
         'NEEDMOBILEBUILD',
 		'GROUNDATTACK',
         'VISIBLETORECON',

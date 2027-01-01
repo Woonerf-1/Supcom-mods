@@ -15,8 +15,6 @@ Vermerk "Aufgeraeumt 2026-10-14" dabei.
 # Dringend
 
 ## 1. UI / Layout
-- [ ] nomaden bauanimationen aktivieren (wurden deaktiwiert da sie nicht ausgingen, diesen feher auch beheben)
-- [ ] display upgrades wie bei scu's bei der auswahl auch für andere units wie den xnl0303 oder den yoinker air transport
 - [ ] UI-Layout korrigieren: Die Unit-UI sitzt zu tief, dadurch überlappen sich Elemente. **2026-12-20:** Fehler in `construction.lua` behoben (Nomads-Hook `Nomads\hook\lua\ui\game\construction.lua`); prüfen, ob das Layout damit wieder stimmt.
 ```text
 warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...nce\loud\bin\..\gamedata\lua.scd\lua\maui\bitmap.lua(51): Game object has been destroyed
@@ -47,8 +45,8 @@ warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...nce\lo
 ## 2. Unit firing
 
 - [ ] (2026-12-20, XNL0303 Nova, ungetestet) Long-Range-Waffe nova reparieren: Sie soll auch dann feuern, wenn das Short-Range-Ziel bzw. die Short-Range-Waffe nicht in Reichweite ist.
-- [ ] Prüfen, warum die Long-Range-Waffe (nova) aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat. **(war nicht der grund)** Raketen (Reichweite 45) waren `SlavedToBody` mit 20° Schwenkbereich; der Rumpf dreht nur zum Ziel der Hauptkanone (28). (war nicht der grund)
-- [ ] fix this error (2026-12-20: `self.Trash` in LOUD-Projektilen erst nach ForkThread vorhanden - `nomadsprojectiles.lua` legt ihn an)
+- [ ] Prüfen, warum die Long-Range-Waffe (nova) aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat. **(war nicht der grund)** Raketen (Reichweite 45) waren `SlavedToBody` mit 20° Schwenkbereich; der Rumpf dreht nur zum Ziel der Hauptkanone (28). (war nicht der grund) **2026-12-21, 2. Versuch:** Wurfweite zu kurz (v 15, Neigung 15° -> ca. 23 statt 45) - `MuzzleVelocity` 25, `TurretPitchRange` 25. Ungetestet.
+- [ ] fix this error (2026-12-20: `self.Trash` in LOUD-Projektilen erst nach ForkThread vorhanden - `nomadsprojectiles.lua` legt ihn an) **2026-12-21:** der Fehler unten ist ein anderer - `DamageArea` mit `DamageRadius` nil (EnergyBomb/nbombproj4; LOUD setzt den Radius beim Schildtreffer auf nil). Jetzt nil-sicher, ungetestet.
 ```
 warning: Error running OnImpact script in Entity /mods/nomads/projectiles/nbombproj4/nbombproj4_proj.bp at 000020001E27E800: attempt to use as number a nil value
          stack traceback:
@@ -64,65 +62,13 @@ warning: Error running OnImpact script in Entity /mods/nomads/projectiles/nbombp
 ```
 ## 3. Nomads – Units und Upgrades
 
-### XEA0002
-
-- [x] `XEA0002` entfernen, falls die Nomads-Basisstruktur wiederhergestellt wird. (2026-12-20: Bi-Men-Kopie überschrieb LOUDs UEF-Satelliten; entfernt, Nomads-ACU nutzt LOUDs XEA0002)
-- [ ] Commander-Upgrades prüfen: `Intel Probe` und `Intel Probe ADV`.
-- [ ] Prüfen, ob sich die Upgrade-Probleme beheben lassen und auf original NOMADS code zurucksetzten lässt (ohne louds nea0002 satalite sondern mit den nomads intel probs und den augen effekten: "\LOUD\usermods\Nomads\textures\ui\common\game\orders\intelprobe_btn_over.dds" unter anderem)
-
-### SEA0401
-
-Das Unit-Script wird nicht korrekt geladen. Das Spiel fällt deshalb auf die Basisklasse `Unit` zurück.
-
-- [x] Script-Fehler in `sea0401_script.lua` beheben.
-- [x] Anschließend prüfen, ob die Unit wieder korrekt funktioniert.
-
-Fehlermeldung:
-
-```text
-Problems loading module '/mods/nomads-try_b4_ur_bi/units/sea0401/sea0401_script.lua'.
-Falling back to 'Unit' in '/lua/sim/unit.lua'.
-```
-
-### Engineering Transporter
-
-- [x] (2026-12-20, ungetestet) Upgrades der Engineering Transporter reparieren; aktuell funktionieren sie nicht wie vorgesehen. Unit soll mehr health haben nachdem sie geupgradet wird sowas
-```
-warning: Error running lua script: ...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua(4650): attempt to call method `OnCmdrUpgradeStart' (a nil value)
-         stack traceback:
-         	...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua(4650): in function <...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua:4648>
-```
-## 4. Beamer
-
-- [x] Beamer darf nur unsichtbar werden, wenn es mindestens 3 Sekunden stillsteht. (2026-12-20, XNL0402, ungetestet)
-- [x] Cooldown: 3 Sekunden. (Alle übrigen bisherigen Regeln bleiben unverändert.)
+Alles abgehakt - verschoben nach `### Nomads` unter **Mods** (2026-12-21). Beamer (4) ebenso.
 
 ## 5. Bi-Men
 
-- [x] Shield-Funktion reparieren. (2026-12-20, siehe SAB 4401; ungetestet)
 - [ ] Prüfen und beheben, warum die Bi-Men-Units während des Transits beschädigt wurden. **Rückfrage:** welche Einheit, welcher Transporter?
 
-### SAB 4401 – Shield-Problem
-
-Das Schild `SAB4401` verhält sich nicht wie vorgesehen: Es generiert keine Schilde für umliegende Units.
-
-- [x] Ursache prüfen. Vermutung: Es wird noch auf `Nomads-4-loud` zugegriffen. **Bestätigt (2026-12-20):** Schild-Meshes und -Emitter `/effects/Entities/Shield05/...` gab es nur über das archivierte nomads-4-loud; fehlende Emitter ließen `Unit.OnShieldEnabled` abbrechen.
-- [x] Shield-Implementierung bzw. Kompatibilität mit der aktuellen LOUD-Version korrigieren. Pfade auf `/mods/nomads/effects/Entities/...`, Skript nil-sicher. Ungetestet.
-
-Relevanter Fehler:
-
-```text
-...\gamedata\lua.scd\lua\sim\unit.lua(5154): in function `OnShieldEnabled'
-...\gamedata\lua.scd\lua\shield.lua(545): in function <...\gamedata\lua.scd\lua\shield.lua:513>
-```
-- [ ] stop xns3301 from viewing when targetet unit dies (eye of piffpuff)
-
-
-
-## 6. Pause-Button / Upgrade-Verhalten
-
-- [x] Sicherstellen, dass alle Units, die eine Pause-Funktion benötigen, einen Pause-Button haben. (storages speziell)
-- [x] Das gilt ausdrücklich auch für Mass Storages, die Upgrades durchführen können.
+Erledigtes (Schild SAB4401, SEA0401, SSB3301) unter `### NOMADS-try_b4_ur_BI` bei **Mods**; Pause (6), Air (8) und Upgrade-Bereinigung (9) ebenso einsortiert (2026-12-21).
 
 ## 7. Redistribute Bi-Men Mod
 (nicht so relevant aktuell)
@@ -133,20 +79,8 @@ Relevanter Fehler:
 - [ ] `SSB 3301` → Dynamic Gameplay
 - [ ] `WAB 0201` → Basegame Revamp
 
-## 8. Airforce Rebalance
-
-- [x] Penetration Fighters entfernen. (2026-12-20: SAA/SRA/SSA/SEA0313 nach `_Altlasten`, KI-Eintrag und Texte raus)
-- [x] Änderungen am ASF entfernen. (2026-12-20: UAA/URA/XSA/UEA0303 nach `_Altlasten` - LOUD-Originalwerte)
-- [x] Nomads-ASF ebenfalls auf dasselbe Level wie die übrigen ASF setzen. (2026-12-20: XNA0303 auf LOUD-ASF-Werte; ungetestet)
-
-## 9. Upgrade-Bereinigung
-
-- [x] T2 → T3 Energy Storage: Upgrade ergänzen bzw. prüfen.
-- [x] T3 Shield Upgrade entfernen.
-- [x] Kein T3 → T3 Stealth-Upgrade und keine entsprechenden Build-Upgrade-Sachen.
-
 ## 10. Allgemeiner Test
-- [ ] Wenn [x] von menschen abgeharkt bitte in korrekte ##mods kategorie verschieben (penetration fighter entfernt bspw in die ### AirForceRebalance (`mods\AirForceRebalance.md`) sektion)
+- **Regel:** Wenn [x] von menschen abgeharkt bitte in korrekte ##mods kategorie verschieben (penetration fighter entfernt bspw in die ### AirForceRebalance (`mods\AirForceRebalance.md`) sektion). Zuletzt erledigt 2026-12-21.
 - [ ] Nach den Änderungen die betroffenen Nomads- und Bi-Men-Units im Spiel testen.
 - [ ] Insbesondere Shield-Erzeugung, Unit-Scripts, Upgrades, Pause-Verhalten und Waffenreichweiten prüfen.
 
@@ -194,12 +128,14 @@ muss diese Einheiten erst erforschen.
 
 ### NavyRebalance (`mods\NavyRebalance.md`)
 
-- [ ] **Barnacle-Emitter pruefen (2026-12-13):** in `LOUD\gamedata.entpackt` bzw. `$FA\gamedata.entpackt\effects`
-      nachsehen, welche der alten Emitter (`destruction_underwater_explosion_flash_01/02`, `water_splash_plume_01/02`,
-      `water_splash_ripples_ring_01/02`, `underwater_bubbles_01`, `underwater_vent_bubbles_02`) fehlen, und ob
-      `underwater_idle_bubbles_01_emit.bp` existiert. Dann Mine im Spiel zuenden, Effekt und Groesse (Skalierung 2.0)
-      ansehen, `LOUD.log` auf Emitter-Warnungen pruefen. `underwater_vent_bubbles_02` nutzt auch
-      `T4UnitAdditions\units\UEL0402\UEL0402_Script.lua`. Ungeprueft.
+- [ ] **Barnacle-Emitter pruefen (2026-12-13):** **Code-Teil erledigt 2026-12-21:** die alten Emitter-Namen werden
+      nicht mehr benutzt. `NavyRebalance\units\UES0206\UES0206_Script.lua` Z. 5-12 nimmt sechs `naval_mine_*`-Emitter aus
+      `NavyRebalance\effects\emitters\` - Inhalt gleich den LOUD-eigenen BlackOps-Minen
+      (`LOUD\gamedata\BlackOps\mods\BlackOpsUnleashed\effects\Emitters\`, Verwendung
+      `...\lua\BlackOpsEffectTemplates.lua` Z. 240), gleiche Basisspiel-Texturen `/textures/particles/...`.
+      `underwater_idle_bubbles_01_emit.bp` (Z. 96) nutzt auch LOUD selbst (`lua\EffectTemplates.lua` Z. 265,
+      `lua\TerrainTypes.lua` Z. 168), `underwater_vent_bubbles_02` LOUDs `WyvernBattlePack\...\WEL0304_Script.lua` Z. 91.
+      **Offen nur noch im Spiel:** Mine zuenden, Effekt und Skalierung 2.0 ansehen, Log auf Emitter-Warnungen.
 - [x] **Barnacle-Absturz pruefen (2026-12-13):** **Erledigt 2026-12-13 (Paul): Minen explodieren** (Stand 736750c). Mine legen, Gegner drueberfahren lassen. Erwartet: eine Explosion,
       Mine weg, im Log keine `ues0206::CreateProjectile`-Flut, kein `Can't find texture .../ues0206_albedo.dds`.
       Seit 2. Fix: Waffe nach `MineStructureUnit`-Muster. Ungeprueft: ob die Mine auf Sub-Ebene Ueberwasser-Schiffe
@@ -213,6 +149,32 @@ muss diese Einheiten erst erforschen.
 - [x] **Cooper "(FF)"**: geklaert 2026-12-13 (Paul) - gemeint war die AoE-Waffe (Wasserbombe) mit 350, Torpedo bleibt 540.
 - [ ] **4DC-Original meldet** (optional): gleicher Fehler in `4D-CompatabilityPack\mods\4DC\units\UES0206\UES0206_unit.bp`.
 
+
+(Zweiter, aelterer NavyRebalance-Abschnitt hier angehaengt, 2026-12-21)
+
+- [ ] **TESTLAUF** - Pruefliste in `mods\NavyRebalance.md` Abschnitt 8. Neu angelegt
+      2026-10-14, im Spiel ungeprueft.
+- [x] **Cooper (XES0102): Colin hat `STRUCTURE` aus den Zielprioritaeten der Wasserbombe
+      gestrichen, unser Merge nicht.** Entschieden 2026-10-14 (Paul): **bleibt wie LOUD** -
+      das Torpedoboot greift weiter Gebaeude an. Kein Eingriff noetig.
+- [x] **T1-U-Boot-Torpedos uneinheitlich** (Abschnitt 5.2): Sylph/Sliver halbiert,
+      Tigershark -18 %, Sou-istle unveraendert. So lassen? (Entscheidung Paul) **Entschieden 2026-12-21 (Paul): so lassen.**
+
+- [x] **Laeuft BrewLANs Hook `hook\lua\sim\AdjacencyBuffs.lua` unter LOUD ueberhaupt?**
+      Er referenziert `AdjBuffFuncs` und `DefaultBuffAffect`; beide sind in
+      `gamedata.entpackt\lua\lua\sim\AdjacencyBuffs.lua` **`local`** (Z. 1, 3, 4). ~~Ein
+      Hook laeuft in derselben Umgebung, sieht aber die Locals des Originalchunks nicht.~~ **2026-12-21:**
+      Hooks sehen die Locals (Punkt "Widerspruch Hook-Locals" unter Nomads) - der Hook duerfte also laufen.
+      **Nur mit einem Testlauf bei aktivem `BrewLAN_Units` zu klaeren.** Erwartete
+      Logzeile: `Hooked /lua/sim/AdjacencyBuffs.lua with ...`, danach entweder Ruhe oder
+      ein `attempt to index nil`.
+      **Aus dem Code beantwortet 2026-12-21:** ja. Der Hook
+      (`LOUD\gamedata\BrewLAN_LOUD\mods\BrewLAN_Units\BrewResearch\hook\lua\sim\AdjacencyBuffs.lua`) braucht
+      `AdjBuffFuncs`, `DefaultBuffAffect`, `DefaultBuffRemove` (Locals Z. 1, 3, 4 des Originals, fuer Hooks sichtbar),
+      die fuenf `AdjBuffFuncs.*BuffCheck` (alle in `lua\sim\AdjacencyBuffFunctions.lua`) und die globale Tabelle
+      `T1PowerGeneratorAdjacencyBuffs` (vorhanden). Wirkt nur mit aktivem BrewResearch. Logzeile beim naechsten Test
+      mit BrewLAN nebenbei ansehen.
+
 ### T4UnitAdditions (`mods\T4UnitAdditions.md`)
 
 - [ ] **TESTLAUF `T4UnitAdditions`** - Pruefliste in `mods\T4UnitAdditions.md` Abschnitt 12. Erstmals mit
@@ -220,19 +182,33 @@ muss diese Einheiten erst erforschen.
 - [ ] **T4 behindern sich beim Verladen** (Paul, 2026-10-14). Vermutung: ein einziger
       Andockpunkt der Acclamator, mehrere grosse Einheiten draengen gleichzeitig hin.
       Nicht untersucht; nur angehen, wenn es im Spiel stoert.
-- [ ] **KI und T4-Transport:** versucht LOUDs KI nun, T4 zu verladen? Ungeprueft.
+- [x] **KI und T4-Transport:** versucht LOUDs KI nun, T4 zu verladen? **Nein, aus dem Code 2026-12-24:** `GetTransports` kennt nur `TransportClass` 1-3, und die Acclamator ist nicht fuer die KI angemeldet. `mods\T4UnitAdditions.md` Abschnitt 14.
+- [ ] **Testlauf KI-T4-Transport** (gebaut 2026-12-24, `mods\T4UnitAdditions.md` 14.1): UEF-KI mit T4UnitAdditions.
+      Baut sie Acclamators (`mkt0409`)? Log nach `T4Transport` durchsuchen: `... T4 abgesetzt bei` bzw.
+      `keine <n> freien Acclamators` / `abgebrochen: ...`. Nehmen die Acclamators T4 auf und setzen sie am Ziel ab?
+      Gehen sie danach zurueck in den Pool? Werden Acclamators faelschlich fuer normale Transporte reserviert?
 - [ ] **`BasegameBugfixes` im Spiel pruefen** (Fix selbst bestaetigt, jetzt im neuen Mod):
       Mod-Manager zeigt "Basegame Bugfixes" mit Reparatur-Icon; Log
       `Hooked /lua/terranunits.lua with /mods/basegamebugfixes/...`; Fatboys bei vollem
       Lager sichtbar. `mods\BasegameBugfixes.md` Abschnitt 6.
 - [ ] **`UEL0402`: Einnehmen und Patrouillenhilfe** (`RULEUCC_Capture`, `PATROLHELPER`)
       mit der neuen Baurate noch nicht geprueft.
-- [ ] **`SSL0403`: kann `restrictedData[group]` in LOUD `nil` sein?** Der Nil-Schutz in
-      `CheckBuildRestrictionsAllow` (Z. 132-141) setzt das voraus. **Ungeprueft.**
-- [ ] **`VEB2302` in t4add, weil `SquareShields` LOUD Unit Additions ausschliesst?**
-      Einschaetzung, nicht belegt.
+- [x] **`SSL0403`: kann `restrictedData[group]` in LOUD `nil` sein?** Der Nil-Schutz in
+      `CheckBuildRestrictionsAllow` (Z. 132-141) setzt das voraus. **Aus dem Code 2026-12-24:** ja, bei
+      einer im Profil gespeicherten Sperre aus einem abgeschalteten Mod. Dann bricht aber schon
+      `simInit.lua` Z. 236 ab; der Schutz ist harmlos und bleibt. `mods\T4UnitAdditions.md` 5.2.
+- [x] **`VEB2302` in t4add, weil `SquareShields` LOUD Unit Additions ausschliesst?**
+      Einschaetzung, nicht belegt. **Stand 2026-12-24:** Die Folge ist belegt (beide Mods schliessen
+      LOUD Unit Additions aus, ohne Kopie fehlte der Flayer II). Die Absicht ist aus dem Code nicht
+      zu klaeren. Die Kopie bleibt. `mods\T4UnitAdditions.md` 9.2.
 
 ### AirForceRebalance (`mods\AirForceRebalance.md`)
+
+#### Aus der Dringend-Liste (aus Dringend-Liste verschoben 2026-12-21)
+
+- [x] Penetration Fighters entfernen. (2026-12-20: SAA/SRA/SSA/SEA0313 nach `_Altlasten`, KI-Eintrag und Texte raus)
+- [x] Änderungen am ASF entfernen. (2026-12-20: UAA/URA/XSA/UEA0303 nach `_Altlasten` - LOUD-Originalwerte)
+- [x] Nomads-ASF ebenfalls auf dasselbe Level wie die übrigen ASF setzen. (2026-12-20: XNA0303 auf LOUD-ASF-Werte; ungetestet)
 
 - [ ] **TESTLAUF** - Pruefliste in `mods\AirForceRebalance.md` Abschnitt 11. Neu angelegt
       2026-10-14, nichts im Spiel gesehen. Wichtigste Punkte: Merge wirkt (Kosten im
@@ -278,13 +254,12 @@ muss diese Einheiten erst erforschen.
 - [ ] **Werden die Mod-Bilder angezeigt?** Beide Mods verweisen mit `icon` auf ein `.dds`
       aus `textures.scd` statt auf eine eigene Datei. Aus `modmanager.lua` Z. 1131/1365
       abgeleitet, **nicht im Spiel gesehen**.
-- [ ] **Baut die KI die Hydrocarbon-Aufstiege?** `BO_Buildings.lua` in
-      `BlackOpsUnleashed` fuehrt eine `UnitList` fuer LOUDs KI - die Hydrocarbons stehen
-      **nicht** darin. Ob die KI sie ueber die normalen Kraftwerks-Builder aufsteigt, ist
-      ungeprueft. Haengt am ungelesenen Mechanismus hinter `lua\CustomUnits\`.
-- [ ] **Was aendert `LOUD Integrated Storage` an `BEB1302` / `BAB1302` / `BRB1302` /
-      `BSB1302`?** Merge unter `loud_misc\mods\LOUD Integrated Storage\hook\units\`,
-      Inhalt noch nicht geprueft.
+- [x] **Baut die KI die Hydrocarbon-Aufstiege?** Aus dem Code 2026-12-24: ja, `SelfUpgradeThread` fuer
+      `HYDROCARBON` folgt `UpgradesTo` (`defaultunits.lua` Z. 769-797). `mods\ImprovedHydrocarbonPowerPlants.md` 12.
+- [x] **Was aendert `LOUD Integrated Storage` an `BEB1302` / `BAB1302` / `BRB1302` /
+      `BSB1302`?** Aus dem Code 2026-12-24: ein weiterer Aufstieg der T3 zur "& Storage"-Fassung (`b?b1304`),
+      dazu `BuildRate`, `StorageEnergy 1000`, Pause/Stopp. Laedt nach uns und mischt sich ein. **Paul 2026-12-24: so lassen.**
+      `mods\ImprovedHydrocarbonPowerPlants.md` 12.
 
 ### Ableitung aus `UEF_trans_men`, allgemein (`18_ABLEITUNG.md`)
 
@@ -313,6 +288,56 @@ muss diese Einheiten erst erforschen.
       Erledigt ohne Mod: Sky Boxer (UEL0205, Colins Aenderung verworfen), Torrent
       (XAS0306, unveraendert gegenueber LOUD).
 
+### NOMADS-try_b4_ur_BI / Bi-Men (keine eigene Mod-Doku; Notizen in `mods\Nomads.md` 13, 15)
+
+#### Aus der Dringend-Liste (aus Dringend-Liste verschoben 2026-12-21)
+
+- [x] Shield-Funktion reparieren. (2026-12-20, siehe SAB 4401; ungetestet)
+- [x] stop xns3301 from viewing when targetet unit dies (eye of piffpuff) **2026-12-21, ungetestet:** SSB3301 beendet die Sicht, sobald das Ziel stirbt (`NOMADS-try_b4_ur_BI\units\SSB3301\SSB3301_script.lua`).
+
+#### SAB 4401 – Shield-Problem
+
+Das Schild `SAB4401` verhält sich nicht wie vorgesehen: Es generiert keine Schilde für umliegende Units.
+
+- [x] Ursache prüfen. Vermutung: Es wird noch auf `Nomads-4-loud` zugegriffen. **Bestätigt (2026-12-20):** Schild-Meshes und -Emitter `/effects/Entities/Shield05/...` gab es nur über das archivierte nomads-4-loud; fehlende Emitter ließen `Unit.OnShieldEnabled` abbrechen.
+- [x] Shield-Implementierung bzw. Kompatibilität mit der aktuellen LOUD-Version korrigieren. Pfade auf `/mods/nomads/effects/Entities/...`, Skript nil-sicher. Ungetestet.
+
+Relevanter Fehler:
+
+```text
+...\gamedata\lua.scd\lua\sim\unit.lua(5154): in function `OnShieldEnabled'
+...\gamedata\lua.scd\lua\shield.lua(545): in function <...\gamedata\lua.scd\lua\shield.lua:513>
+```
+
+#### SEA0401
+
+Das Unit-Script wird nicht korrekt geladen. Das Spiel fällt deshalb auf die Basisklasse `Unit` zurück.
+
+- [x] Script-Fehler in `sea0401_script.lua` beheben.
+- [x] Anschließend prüfen, ob die Unit wieder korrekt funktioniert.
+
+Fehlermeldung:
+
+```text
+Problems loading module '/mods/nomads-try_b4_ur_bi/units/sea0401/sea0401_script.lua'.
+Falling back to 'Unit' in '/lua/sim/unit.lua'.
+```
+
+### Ohne klare Mod-Zuordnung (aus Dringend-Liste verschoben 2026-12-21)
+
+Von Hand abgehakt; welcher Mod die Aenderung traegt, steht nicht in der Doku - bitte zuordnen.
+
+#### 6. Pause-Button / Upgrade-Verhalten
+
+- [x] Sicherstellen, dass alle Units, die eine Pause-Funktion benötigen, einen Pause-Button haben. (storages speziell)
+- [x] Das gilt ausdrücklich auch für Mass Storages, die Upgrades durchführen können.
+
+#### 9. Upgrade-Bereinigung
+
+- [x] T2 → T3 Energy Storage: Upgrade ergänzen bzw. prüfen.
+- [x] T3 Shield Upgrade entfernen.
+- [x] Kein T3 → T3 Stealth-Upgrade und keine entsprechenden Build-Upgrade-Sachen.
+
 ### AdjacencyRebalance (`mods\AdjacencyRebalance.md`)
 
 - [ ] **TESTLAUF** - Pruefliste in `mods\AdjacencyRebalance.md` Abschnitt 6. Neu angelegt
@@ -320,7 +345,7 @@ muss diese Einheiten erst erforschen.
 
 ### AirForceRebalance - Orlok (SRA4212), Befund 2026-10-21
 
-- [ ] **Zweite Kanone der Orlok feuert vermutlich nie.** Blueprint hat zwei Waffen
+- [x] **Zweite Kanone der Orlok feuert vermutlich nie.** Blueprint hat zwei Waffen
       (`MainLaser`, `Laser`), das Script nur eine Klasse (`MainLaser`). Fuer `Laser` liefert
       LOUD die nackte Basisklasse (`lua.scd`, `lua/sim/Unit.lua` Z. 4249, `GetWeaponClass`);
       `lua/sim/Weapon.lua` hat weder Salvenzustaende noch `CreateProjectileAtMuzzle` - die
@@ -328,6 +353,13 @@ muss diese Einheiten erst erforschen.
       bei Colins Uyanah (`mods\AirForceRebalance.md` 6.3). Folge: tatsaechliche Luft-DPS ca. 92
       statt 185 (LOUD-Formel). Im Spiel pruefen (feuert nur ein Strahl?), dann Entscheidung
       Paul: zweite Kanone mit Klasse versehen oder Waffe entfernen.
+      **Aus dem Code 2026-12-25 bestaetigt:** `GetWeaponClass` (`LOUD\gamedata.entpackt\lua\lua\sim\Unit.lua` Z. 4257-4259) gibt fuer
+      `Laser` die Basisklasse `LOUD\gamedata.entpackt\lua\lua\sim\weapon.lua` zurueck. Dort ist `Fire` leer (Z. 365-367), `OnFire`
+      wendet nur Buffs an (Z. 369-378), und es gibt keinen Strahl- oder Geschossaufbau und keine
+      Feuerzustaende. Die linke Kanone (`Wep_Left`) zielt hoechstens, schiesst aber nie. Offen ist
+      nur noch die Entscheidung von Paul.
+      **Paul 2026-12-25: feuern lassen.** `SRA4212_script.lua` hat jetzt eine Klasse `Laser` wie `MainLaser`.
+- [ ] **Testlauf Orlok:** feuern beide Strahlen (links und rechts)? Faellt die Tarnung beim Schuss?
 - [ ] **Orlok-Tarnkappe:** nur am Boden einschaltbar (`SRA4212_script.lua`, `OnScriptBitClear`
       nur bei `self.Landed`), bleibt nach dem Abheben an bis zum ersten Schuss; KI-Orloks
       starten getarnt. Kostet 80 Energie/s. Ist so gewollt? (Paul)
@@ -335,32 +367,41 @@ muss diese Einheiten erst erforschen.
 
 - [ ] **TESTLAUF** - Pruefliste in `mods\TacticalMissileUpgrades.md` Abschnitt 7. Neu
       angelegt 2026-10-14, im Spiel ungeprueft.
-- [ ] **Nutzt LOUDs KI Ausbauketten bei Verteidigungsgebaeuden?** Ungeprueft; bei
-      Massenextraktoren tut sie es. Mechanismus in `LOUD\gamedata.entpackt\lua\` suchen.
-
-### NavyRebalance (`mods\NavyRebalance.md`)
-
-- [ ] **TESTLAUF** - Pruefliste in `mods\NavyRebalance.md` Abschnitt 8. Neu angelegt
-      2026-10-14, im Spiel ungeprueft.
-- [x] **Cooper (XES0102): Colin hat `STRUCTURE` aus den Zielprioritaeten der Wasserbombe
-      gestrichen, unser Merge nicht.** Entschieden 2026-10-14 (Paul): **bleibt wie LOUD** -
-      das Torpedoboot greift weiter Gebaeude an. Kein Eingriff noetig.
-- [ ] **T1-U-Boot-Torpedos uneinheitlich** (Abschnitt 5.2): Sylph/Sliver halbiert,
-      Tigershark -18 %, Sou-istle unveraendert. So lassen? (Entscheidung Paul)
-
-- [ ] **Laeuft BrewLANs Hook `hook\lua\sim\AdjacencyBuffs.lua` unter LOUD ueberhaupt?**
-      Er referenziert `AdjBuffFuncs` und `DefaultBuffAffect`; beide sind in
-      `gamedata.entpackt\lua\lua\sim\AdjacencyBuffs.lua` **`local`** (Z. 1, 3, 4). Ein
-      Hook laeuft in derselben Umgebung, sieht aber die Locals des Originalchunks nicht.
-      **Nur mit einem Testlauf bei aktivem `BrewLAN_Units` zu klaeren.** Erwartete
-      Logzeile: `Hooked /lua/sim/AdjacencyBuffs.lua with ...`, danach entweder Ruhe oder
-      ein `attempt to index nil`.
+- [x] **Nutzt LOUDs KI Ausbauketten bei Verteidigungsgebaeuden?** Aus dem Code 2026-12-24: ja. Der
+      Sammelzweig in `defaultunits.lua` Z. 887-893 startet fuer jedes KI-Gebaeude mit `UpgradesTo` einen
+      `SelfUpgradeThread` (nach 300 s, alle 36 s, nur bei Ueberschuss: Masse 1.01, Energie 1.03).
+      `mods\TacticalMissileUpgrades.md` 6.
 
 ### PlayTest (`mods\PlayTest.md`)
 
 _Nichts offen._
 
 ### Nomads (`mods\Nomads.md`)
+
+#### Aus der Dringend-Liste (aus Dringend-Liste verschoben 2026-12-21)
+
+- [x] nomaden bauanimationen aktivieren (wurden deaktiwiert da sie nicht ausgingen, diesen feher auch beheben) **2026-12-21, ungetestet:** Bau-Wuerfel wieder an, Emitter werden selbst gehalten und zerstoert (`mods\Nomads.md` 15).
+- [x] display upgrades wie bei scu's bei der auswahl auch für andere units wie den xnl0303 oder den yoinker air transport **2026-12-21, ungetestet:** Upgrade-Icons ueber der Einheitenansicht fuer jede Einheit mit Upgrades (`mods\Nomads.md` 15). Yoinker = XNA0104.
+
+#### XEA0002
+
+- [x] `XEA0002` entfernen, falls die Nomads-Basisstruktur wiederhergestellt wird. (2026-12-20: Bi-Men-Kopie überschrieb LOUDs UEF-Satelliten; entfernt, Nomads-ACU nutzt LOUDs XEA0002)
+- [x] Commander-Upgrades prüfen: `Intel Probe` und `Intel Probe ADV`. (2026-12-21, ungetestet, siehe nächster Punkt)
+- [x] (2026-12-21, ungetestet; `mods\Nomads.md` 14 – FAF-Code mit Sonde über die Fregatte, kein XEA0002) Prüfen, ob sich die Upgrade-Probleme beheben lassen und auf original NOMADS code zurucksetzten lässt (ohne louds nea0002 satalite sondern mit den nomads intel probs und den augen effekten: "\LOUD\usermods\Nomads\textures\ui\common\game\orders\intelprobe_btn_over.dds" unter anderem)
+
+#### Engineering Transporter
+
+- [x] (2026-12-20, ungetestet) Upgrades der Engineering Transporter reparieren; aktuell funktionieren sie nicht wie vorgesehen. Unit soll mehr health haben nachdem sie geupgradet wird sowas
+```
+warning: Error running lua script: ...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua(4650): attempt to call method `OnCmdrUpgradeStart' (a nil value)
+         stack traceback:
+         	...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua(4650): in function <...liance\loud\bin\..\gamedata\lua.scd\lua\sim\unit.lua:4648>
+```
+
+#### 4. Beamer
+
+- [x] Beamer darf nur unsichtbar werden, wenn es mindestens 3 Sekunden stillsteht. (2026-12-20, XNL0402, ungetestet)
+- [x] Cooldown: 3 Sekunden. (Alle übrigen bisherigen Regeln bleiben unverändert.)
 
 - [ ] **TESTLAUF** (Paul, am Ende aller Phasen) - Pruefliste in `mods\Nomads.md`.
 - [x] **Testlauf 3** (ausgewertet 2026-11-13, `mods\Nomads.md` 11; Testlauf 2 lief mit veraltetem Nomads-Stand, `mods\Nomads.md` Abschnitt 11): vorher beim
@@ -373,9 +414,11 @@ _Nichts offen._
       mehrere Ziele nacheinander, Fregatte folgt dem ACU (Ursache des Nicht-Folgens **unbelegt**), 1 Ladung pro Schlag;
       XNB4305 baubar; Sounds XNL0107 / ACU-Landung.
 - [ ] **Testlauf Dringend-Liste 2026-12-20** (`CHANGELOG.md`): SAB4401 projiziert Schilde; Ingenieur-Transporter
-      XNA0104/XNA0107 Upgrades (mehr Leben, Bau-Freigaben, Entfernen); ACU Intel/Intel Probe ADV (Energie, Satellit,
+      XNA0104/XNA0107 Upgrades (mehr Leben, Bau-Freigaben, Entfernen); ACU Intel/Intel Probe ADV (ersetzt 2026-12-21,
       Entfernen); Taktikraketen unter Wasser ohne Fehler; Nomads-ASF; Nova XNL0303 Raketen ohne Kanonenziel;
       Beamer XNL0402 Tarnung (3 s Stillstand, 3 s Abklingzeit); Nomads-Ingenieur auswaehlen ohne `construction.lua`-Fehler.
+- [ ] **Testlauf 2026-12-21:** Nomads-Gebaeude: Bau-Wuerfel erscheint und verschwindet nach Fertigstellung/Abbruch; Upgrade-Icons ueber der Einheitenansicht bei XNL0303/XNA0104; Eye of pifpuff SSB3301 Sicht endet mit dem Ziel; Nomads-Bomber ohne `DamageArea`-Fehler. ACU Intel Probe / Adv - Knopf in der Faehigkeiten-Leiste, Fregatte wirft Sonde, Sicht am
+      Ziel, Abklingzeit, Entfernen (`mods\Nomads.md` 14); Nova XNL0303 Raketen auf 45 Reichweite.
 - [ ] **Testlauf ACU-Slots** (`mods\Nomads.md` 12): Nomads-ACU kann Bau-Kette (links) und Kanone (rechts)
       gleichzeitig haben; Tempo im Command-Slot, Power Armor auf dem Ruecken.
 - [ ] **Testlauf 4** (Korrekturen aus Testlauf 3, `mods\Nomads.md` 11): Nomads-Bodenplatten und Leuchteffekte
@@ -383,13 +426,21 @@ _Nichts offen._
       Fehler. LoudDataPath beim Mitspieler weiterhin veraltet.
 - [ ] **Ungeprueft:** Tasks aus `NomadsRoot.scd` werden geladen (Orbital-Schlag, Sonde, Nuke, Taktikrakete;
       `mods\Nomads.md` 6) - in Testlauf 3 nicht ausgeloest, Testlauf 4.
-- [ ] **Nicht untersucht** (Testlauf 3): `AddLights: No light emitter bones specified`, `woohoo is trying to cheat`.
+- [x] **Nicht untersucht** (Testlauf 3): `AddLights: No light emitter bones specified`, `woohoo is trying to cheat`.
+      **2026-12-21:** AddLights kam vom Quantentor XNB0304 - `LightBones` fehlte gegenueber FAF, ergaenzt (Knochen
+      Light1-6 im Mesh vorhanden). "trying to cheat" meldet die Engine ueber `Sync.Cheaters`
+      (`LOUD\gamedata.entpackt\lua\lua\UserSync.lua` Z. 189-213), wenn ein Spieler ohne aktivierte Cheats einen
+      Cheat-/Debug-Befehl absetzt; unsere Mods enthalten keinen solchen Aufruf (Suche nach `ConExecute`,
+      `ExecLuaInSim`, `CheatsEnabled` in `usermods` leer). Welcher Befehl es war, steht nicht im Log - woohoo fragen.
 - [ ] **Custom Factions:** fraktionsneutrale Hooks aus `uebergabe\CustomFactions\` in `CustomFactions.scd`
       uebernehmen (SupComNet-Seite). Ohne sie fehlen Nomads Vorlagen-Umrechnung, Vorab-Bau, KI-Vorlagen usw.
 - [ ] **KI mit fester Fraktionszahl** (FactionSquads/FactionName, `factionnames`, EnhancementTable, Builder
       mit FactionIndex 1-4) - eigenes KI-Teilprojekt, Liste `uebergabe\CustomFactions\README.md` Abschnitt 3.
 - [ ] **22 Ressourcenverweise ins Leere**, schon in nomads-4-loud (Projektil-/Meteor-Meshes und -Texturen,
       XNB9002, XNC0003, XNL0301) - Liste `mods\Nomads.md`.
+      **2026-12-21:** XNB9002 (Mesh -> XNB9001) und XNL0301 (`Afold_2` -> `Afold2`) behoben. Offen: XNC0003 hat keine
+      Texturen (auch FAF nicht); Projektil-/Meteor-Pfade zeigen auf Basisspiel-Ordner (`/projectiles/...`, `/env/...`) -
+      gegen `$FA\gamedata.entpackt` pruefen (hier nicht vorhanden).
 - [ ] **Vermischung Fraktions-Mods / Inhalts-Mods besprechen** (Paul): Nomads kennt jetzt die IDs
       beb1202/beb1302 aus ImprovedHydrocarbonPowerPlants (`mods\Nomads.md` 7). Generisch, Bruecken-Mods oder so lassen?
 - [ ] **XNO2302 Deadline Bau-Effekt** mit LOUD-Shader `NomadBuild` (nur niedrige/mittlere Qualitaet in
@@ -398,9 +449,11 @@ _Nichts offen._
       (`mods\Nomads.md` 6).
 - [ ] **`particle.fx` der Quelle** nicht uebernommen (globaler Shader, Teamfarben-Trick) - pruefen, ob Nomads-Effekte
       ohne ihn falsch aussehen (`mods\Nomads.md` 8).
-- [ ] **Widerspruch Hook-Locals:** der BrewLAN-Punkt unter NavyRebalance sagt, ein Hook sehe die Locals des
+- [x] **Widerspruch Hook-Locals:** der BrewLAN-Punkt unter NavyRebalance sagt, ein Hook sehe die Locals des
       Originals nicht; die Custom-Factions-Lobby (`factionBmps`) und die neuen CF-Hooks (taunt, sorianutilities,
       hotbuild, construction) setzen das Gegenteil voraus. Im Testlauf klaeren und eine Fassung streichen.
+      **Geklaert 2026-12-21 (aus dem Code, ohne Testlauf):** Hooks sehen die Locals des Originals - LOUDs mitgelieferter Mod UI-Party (`LOUD\gamedata\LOUD_Misc\mods\UI-Party\hook\lua\ui\game\borders.lua` Z. 16-20) benutzt `LayoutHelpers`, das nur `LOUD\gamedata.entpackt\lua\lua\ui\game\borders.lua` Z. 2 als `local` anlegt.
+      Die Fassung "sieht die Locals nicht" (NavyRebalance/BrewLAN, `18_ABLEITUNG.md` 6.2) ist gestrichen.
 
 ### EnhancedPauseBehavior (`mods\EnhancedPauseBehavior.md`)
 
@@ -435,11 +488,12 @@ _Nichts offen._
 **Testlauf 2 (2026-08-07):** Sim startet. Registrierung, Hook-Weg und Template-Import
 belegt. Uebergabemechanismus gefunden.
 
-- [ ] **Enthaelt `ScenarioInfo.ArmySetup[<Armee>].AIPersonality` innerhalb von
+- [x] **Enthaelt `ScenarioInfo.ArmySetup[<Armee>].AIPersonality` innerhalb von
       `FirstBaseFunction` noch den Lobby-Key?** `GetBestBasePlan` laeuft vor dem
       Ueberschreiben in `SetupMainBase` Zeile 47 - aus der Aufrufreihenfolge abgeleitet,
       nicht getestet. **Davon haengt ab, ob eine eigene KI ueberhaupt gezielt greifen
       kann.**
+      **Aus dem Code bestaetigt 2026-12-21:** ja. Einziger Schreiber im Sim ist `LOUD\gamedata.entpackt\lua\lua\AI\aiarchetype-managerloader.lua` Z. 47, nach `GetBestBasePlan` (Z. 41), das die FirstBaseFunction aufruft (Z. 98). (Quelle: LOUD-GitHub-Stand, nicht `$SRC` - bei Abweichung im Spiel `$SRC` pruefen.)
 - [ ] **Naechster Testlauf:** Sonde heisst jetzt `AI: LOUD Sonde (Test)`. Erwartet:
       LOUDs Plan laeuft, `CUSTOMAI: FirstBaseFunction ...` erscheint im Log.
       Damit klaert sich, welcher Wert in `AIPersonality` steht.
@@ -451,9 +505,10 @@ belegt. Uebergabemechanismus gefunden.
 
 #### Aus dem Templatevergleich (2026-08-08)
 
-- [ ] **Ist `gamedata.entpackt\lua\lua\AI\aiaddbuildertable.lua` aktuell?** Falls der
+- [x] **Ist `gamedata.entpackt\lua\lua\AI\aiaddbuildertable.lua` aktuell?** Falls der
       Punkt oben sich im Spiel nicht bestaetigt, ist der entpackte Stand die erste
       Verdaechtige. Pruefverfahren: `01_ARCHITEKTUR.md` Abschnitt 2.
+      **2026-12-21:** entfaellt vorerst - der Punkt oben ist aus dem Code bestaetigt.
 - [ ] **`Builders[<name>].PriorityFunction` global umhuellen** - Muster fuer
       zeitgesteuerte KIs, aus dem Code abgeleitet (`sim\Builder.lua` Z. 209-224,
       `sim\BuilderManager.lua`), **im Spiel ungeprueft**. Offene Punkte: greift der
@@ -486,10 +541,11 @@ Auswertung in `mods\CustomAI.md`, Testlauf 5.
 - [ ] **Greift `AboveUnitCap75` noch?** `Land Factory Balance` hat im Original diese
       `PriorityFunction`. Unsere Umhuellung ruft sie weiter auf und deckelt nur das
       Ergebnis - im Log daran erkennbar, dass bei hoher Auslastung 10 statt 745 steht.
-- [ ] **Tooltips ergaenzen** - 22 Warnungen `No tooltip in table for key: aitype_customai_*`
+- [x] **Tooltips ergaenzen** - 22 Warnungen `No tooltip in table for key: aitype_customai_*`
       in Lauf 5. `enhancedlobby.lua` Z. 289 liest
       `usermods\CustomAI\lua\AI\CustomAITooltips\*.lua` mit einer `Tooltips`-Tabelle.
       Die Texte stehen schon als `Description` in `AIDefinitions.lua`.
+      **2026-12-21:** erledigt - `CustomAI\lua\AI\CustomAITooltips\CustomAI.lua` (Commit 42397b5) deckt die einzige registrierte KI `customai_aeon_air` ab. Die 22 Warnungen stammen aus Lauf 5 mit damals mehr Eintraegen.
 - [ ] **Bleiben fremde KIs unberuehrt?** In Lauf 5 lief keine Original-`AI: LOUD` mit.
 - [ ] **Massestau in Phase 1.** `MassToFactoryValues` steuert, ab wann neue Fabriken und
       Basen entstehen. Ohne Truppenproduktion wird die Schwelle **vermutlich** sehr frueh
@@ -520,13 +576,15 @@ Auswertung in `mods\CustomAI.md`, Testlauf 5.
       `Bedingung LessThanEconMassStorageRatio entfernt`,
       `BuilderGroup "CustomAI_customai_norush_EngineerBuilder" mit 2 Kopien an das
       Template gehaengt`. **Ungeprueft.**
-- [ ] **Meckert `GlobalBaseTemplate.lua` beim Registrieren?** Es prueft, dass jeder Name
+- [x] **Meckert `GlobalBaseTemplate.lua` beim Registrieren?** Es prueft, dass jeder Name
       in `template.Builders` in `BuilderGroups` existiert (Z. 33-37). Kaeme unsere Gruppe
       zu spaet, gaebe es dort eine Warnung. Die Reihenfolge in `Apply()` ist so gewaehlt,
       dass die Gruppe vor dem Anhaengen registriert wird - **ungeprueft**.
-- [ ] **Ist `BuildersType` der Kopien richtig?** Beide sind `EngineerBuilder`. Bei
+      **Aus dem Code 2026-12-21:** nein. `BuilderGroup{}` traegt sofort ein (`LOUD\gamedata.entpackt\lua\lua\system\GlobalBuilderGroup.lua` Z. 40), `NoRush.lua` Z. 1089 ruft es vor dem Anhaengen, `AIFactory.lua` registriert das Template erst danach (`BaseBuilderTemplate(template)`), die Pruefung steht in `system\GlobalBaseTemplate.lua` Z. 33-37.
+- [x] **Ist `BuildersType` der Kopien richtig?** Beide sind `EngineerBuilder`. Bei
       Kopien von FactoryBuildern muss `Gruppentyp = 'FactoryBuilder'` gesetzt werden,
       sonst landet die Aufgabe beim falschen Manager.
+      **Maschinell geprueft 2026-12-21:** alle 11 Kopien in `AIDefinitions.lua` haben denselben Gruppentyp wie die BuilderGroup ihres LOUD-Originals (9 x EngineerBuilder, `Engineer T1 - Initial` und `Sub Commander` FactoryBuilder).
 - [ ] **Energieluecke zwischen T2-Deckel und T3-Ingenieuren.** `T3 Power Template` hat
       `BuilderType = {'T3','SubCommander'}`. Sind 4 T2-Kraftwerke erreicht, bevor der
       erste T3-Ingenieur steht, kann die KI **gar kein** Kraftwerk mehr bauen.
@@ -609,6 +667,24 @@ Die Bausteine sind gefunden, alle in
 | Angriff ab 10 Czars | `Czar Group`, `PriorityFunction ... AIRT4 < 3 -> 10` | Z. 2058-2075 |
 | Ziel der Czar: Kommandant | `PrioritizedCategories` in `Czar Group` | Z. 2088 |
 
+**Gebaut 2026-12-21 (ungetestet):** 100 Gunships vor dem Angriff und keine kleinen Angriffsgruppen.
+`NoRush.lua` `BuilderKopieren` kennt jetzt `PlatoonMin` (Mindestzahl; Hoechstzahl = doppelt, weil LOUD sie mit
+`CheatValue` multipliziert, `sim\PlatoonFormManager.lua` Z. 99-108). Kopie `Hunt Gunships 100 - NoRush` in
+`AIDefinitions.lua` (100-200 Gunships, Original gesperrt, ohne `AirStrengthRatioLessThan`, Pool-Schwelle 99);
+`Hunt Gunships Local/Economic/Super` dauerhaft aus.
+
+- [ ] **Testlauf Gunship-Schwarm:** Logzeilen `PlatoonTemplate "GunshipAttack Large - customai_aeon_air - min 100"`
+      und `Hunt Gunships Large` gesperrt; greift die KI erst mit 100 an? Fliegen sie zusammen los?
+- [x] **`Hunt Gunships Defensive` sperren?** (Paul) Nimmt bei Luftverhaeltnis < 2 auch einzelne Gunships zur
+      Verteidigung und leert damit den Pool. Bisher bewusst offen gelassen. **Entschieden 2026-12-21 (Paul): bleibt offen** - Basisverteidigung geht vor.
+- [ ] **Testlauf Czar-Verband** (gebaut 2026-12-21): Kopie `Czar Group 10 - NoRush` (10-20 Czars, Ziel zuerst
+      `COMMAND`, ohne `AirStrengthRatioLessThan`), `Czar Terror Attack/Assault` dauerhaft aus, Verteidigung offen.
+      Pruefen: Logzeile `PlatoonTemplate "T4ExperimentalAirCzar - customai_aeon_air - min 10"`; startet der Verband
+      erst mit 10? Fliegt er zum Kommandanten? (Ziel wird nur an bekannten Feindpositionen `aiBrain.IL.HiPri` gesucht,
+      `aibehaviors.lua` Z. 9242 - ohne Aufklaerung findet er ihn ggf. nicht.)
+- [ ] **Luftlage-Bedingung:** die Kopie greift nur bei `AirStrengthRatioGreaterThan { 3 }` an. Bei schwaecherer
+      Luftlage bleiben 100+ Gunships zu Hause - gewollt?
+
 **Was am Kopiermechanismus fehlt:**
 
 - [ ] `BuilderData` teilweise ueberschreiben (`PrioritizedCategories`, `MergeLimit`,
@@ -619,6 +695,20 @@ Die Bausteine sind gefunden, alle in
       bei den `Bedingungen` - etwa `PoolSchwelle('AIRGUNSHIP', 100)`.
 - [ ] `Gruppentyp = 'PlatoonFormBuilder'` bei den Kopien setzen, sonst landen sie beim
       falschen Manager.
+**Antwort 2026-12-21:** Gunships brauchen **Kategorieobjekte** - `AirForceAI_Gunship_LOUD`
+(`aibehaviors.lua` Z. 5224, gestartet von `AttackForceAI_Gunship`) reicht die Liste an
+`AIFindTargetInRangeInCategoryWithThreatFromPosition` weiter, dort `EntityCategoryFilterDown(category, ...)`
+(`aiattackutilities.lua` Z. 1066). Geloest ueber `'Kategorie:<Ausdruck>'` in `BuilderDatenWerte`, das
+`NoRush.lua` `WertAufloesen` mit `ParseEntityCategory` umwandelt. Gunship-Ziele der 100er-Kopie gesetzt:
+Flak (`ANTIAIR -AIR`), Schilde, Kraftwerke, Extraktoren, Ingenieure, Bodeneinheiten, Gebaeude.
+**Korrektur:** `AirForceAI_Gunship_LOUD` fuehrt doch zusammen (Z. 5362-5364, `MergeWithNearbyPlatoons` bis
+`MergeLimit`). Bei 64 und Verbaenden ab 100 greift das nicht - unschaedlich.
+- [ ] **Testlauf Gunship-Ziele:** greifen die 100 zuerst Flak an, dann Schilde/Kraftwerke?
+
+**Teilantwort 2026-12-21:** Fuer Czars (Plan `CzarAttack` -> `CzarBehaviorSorian` -> `FindExperimentalTarget`,
+`aibehaviors.lua` Z. 9242) muessen es Zeichenketten sein, dort steht `ParseEntityCategory(priority)`. Fuer
+Gunships (`AttackForceAI_Gunship`) weiter ungeprueft.
+
 **Offene Sachfrage:** `PrioritizedCategories` wird bei `Hunt Gunships Large` mit
 `categories.X`-Objekten befuellt, bei `Czar Group` dagegen mit **Zeichenketten**
 (`'ANTIAIR STRUCTURE'`). Ob beide Formen ueberall funktionieren, ist **ungeprueft** -
@@ -626,9 +716,10 @@ Die Bausteine sind gefunden, alle in
 ueberall gehen, koennte `AIDefinitions.lua` datenrein bleiben; sonst muessen auch die
 Zielkategorien ins Register in `NoRush.lua`.
 
-- [ ] **Ob ein Platoon ueberhaupt 100 Einheiten fassen kann**, haengt am
+- [x] **Ob ein Platoon ueberhaupt 100 Einheiten fassen kann**, haengt am
       `PlatoonTemplate` (`GunshipAttack Large`) und am `MergeLimit`. Die
       Platoon-Vorlagen in `lua\AI\PlatoonTemplates\` sind **noch nicht gelesen**.
+      **Aus dem Code 2026-12-21:** nein. `GunshipAttack Large` (`LOUD\gamedata.entpackt\lua\lua\AI\PlatoonTemplates\Loud_AI_Formation_Platoons.lua` Z. 85) nimmt 28-45 Gunships plus 0-6 Experimental-Flak; `GunshipAttack Super` 42-60. `AttackForceAI_Gunship` (`platoon.lua` Z. 5696) fuehrt nicht zusammen, das `MergeLimit = 64` des Builders wirkt dort nicht. *(Falsch, korrigiert unten bei "Antwort 2026-12-21": das gestartete `AirForceAI_Gunship_LOUD` fuehrt bis `MergeLimit` zusammen.)* Fuer 100 braucht es eine eigene `PlatoonTemplate` (z. B. Squad 100-100) oder mehrere Platoons - neue Aufgabe fuer Teil 2.
 
 #### Aus dem ACU-Ausbau (2026-08-08)
 
