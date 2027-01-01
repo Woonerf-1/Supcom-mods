@@ -216,6 +216,13 @@ C:\Program Files (x86)\Steam\steamapps\common\Supreme Commander Forged Alliance\
 ```
 Vermutung: ein Mitspieler hat eine Karte nicht.
 
+**Aus dem Code 2027-01-01:** Ja, aber genauer: ein **Beobachter** ohne die Karte. Der Host setzt
+`gameInfo.PlayerOptions[FindSlotForID(data.SenderID)].BadMap` (`LOUD\gamedata.entpackt\lua\lua\ui\lobby\lobby.lua` Z. 4869-4872,
+Git-Stand). Fuer einen Beobachter gibt es diesen Eintrag nicht, er ist `nil`. Die lokale Seite kennt
+den Fall und schreibt nach `gameInfo.Observers` (Z. 2548-2559), die Host-Seite nicht. Das
+`concatenate field '?'` passt zu Z. 2357 (`gameInfo.PlayerOptions[1].LEM[1]` ist `nil`). LOUD-Fehler,
+nur in der Lobby, harmlos.
+
 ---
 
 ### 🔴 R-05 — `<Spielername> is trying to cheat!`

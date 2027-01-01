@@ -57,6 +57,8 @@
   R-06 kommt aus der Engine, nicht aus Lua. Der `CustomUnits`-Mechanismus ist beschrieben. Zur Frage "Greifen Hooks auf
   `Unit.lua`": `Class()` kopiert Methoden, ein Tausch im Hook von `Unit.lua` kommt trotzdem an.
   `15_LOG.md`, `TODO.md` Modsystem.
+- **Nur Doku:** Log-Befund R-04 (Lobby `BadMap`) ist ein LOUD-Fehler bei Beobachtern ohne Karte, harmlos. Der TODO-Punkt
+  zur Thanatos-Todesanimation war veraltet, der Pfad war schon korrigiert.
 - **TODO.md aufgeraeumt:** abgehakte Dringend-Punkte in die Mod-Abschnitte verschoben (neu: Bi-Men, "ohne Zuordnung").
 - **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
 

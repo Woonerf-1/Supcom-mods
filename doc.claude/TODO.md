@@ -238,7 +238,7 @@ muss diese Einheiten erst erforschen.
 
 ### SquareShields (`mods\SquareShields.md`)
 
-- [ ] **Zeigt Thanatos eine Todesanimation?** `SquareShields\units\XSBSSG01\XSBSSG01_unit.bp`
+- [x] **Zeigt Thanatos eine Todesanimation?** **Veraltet, 2027-01-01:** Der Pfad ist laengst korrigiert, `XSBSSG01_unit.bp` Z. 61 zeigt auf `/mods/squareshields/units/XSBSSG01/XSBSSG01_ADeath1.sca`, die Datei liegt im Mod (CHANGELOG). Nur noch im Testlauf ansehen. Urspruenglicher Eintrag: `SquareShields\units\XSBSSG01\XSBSSG01_unit.bp`
       Z. 61 verweist auf `/units/XSBSSG01/XSBSSG01_ADeath1.sca`. Diesen Pfad gibt es im
       VFS nicht (`/units/` speist sich nur aus `units.scd` und `civ_units.scd`). **Ob die
       Engine trotzdem aufloest, ist unbelegt** - die Aufloesung von `.sca`-Pfaden steht
@@ -888,8 +888,13 @@ Warnungen und Fehler aus dem `LOUD.log`, Schritt für Schritt im Code zurückver
       `GlobalPlatoonTemplate.lua` suchen. **2027-01-01:** LOUD laesst die Aeon-Liste bewusst leer,
       die Warnung ist harmlos (`15_LOG.md` R-02).
 - [ ] **R-03** `Error in file /lua/RuleInit.lua : Unknown exception` → `RuleInit.lua` lesen
-- [ ] **R-04** Lobby `Attempt to set attribute 'BadMap' on nil` → Traceback-Zeilen in
-      `ui\lobby\lobby.lua` nachschlagen
+- [x] **R-04** Lobby `Attempt to set attribute 'BadMap' on nil` → Traceback-Zeilen in
+      `ui\lobby\lobby.lua` nachschlagen. **2027-01-01, LOUD-Fehler, nicht unserer:** Die Host-Seite setzt
+      `gameInfo.PlayerOptions[FindSlotForID(data.SenderID)].BadMap` (`LOUD\gamedata.entpackt\lua\lua\ui\lobby\lobby.lua` Z. 4869-4872 im
+      Git-Stand) ohne zu pruefen, ob der Absender einen Spielerplatz hat. Meldet ein **Beobachter**, dass ihm die
+      Karte fehlt, ist der Eintrag `nil`. Die lokale Seite behandelt Beobachter getrennt (Z. 2548-2559).
+      Das `concatenate field '?'` passt zu Z. 2357 (`gameInfo.PlayerOptions[1].LEM[1]`). Nur Lobby, harmlos.
+      Zeilen aus dem Git-Stand, der Traceback stammt aus einer aelteren Fassung.
 - [ ] **R-05** `<Spieler> is trying to cheat!` - **sehr wahrscheinlich LOUD selbst:** drei
       `ConExecute('path_...')` in `gamemain.lua` Z. 161-163, Anzahl und Zeitpunkt passen
       (Nachtrag 2026-10-14 in `15_LOG.md`). Nicht PlayTest. Gegenprobe: eine Partie ohne
