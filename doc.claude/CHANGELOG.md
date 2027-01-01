@@ -60,6 +60,9 @@
 - **Nur Doku:** Log-Befund R-04 (Lobby `BadMap`) ist ein LOUD-Fehler bei Beobachtern ohne Karte, harmlos. Der TODO-Punkt
   zur Thanatos-Todesanimation war veraltet, der Pfad war schon korrigiert.
 - **Nur Doku:** `/schook` ist im LOUD-Git-Stand leer und fuer uns ohne Belang (`02_MODSYSTEM.md` 3.3).
+- **Nur Doku, CustomAI:** Zielauswahl der Angriffsplanung nach dem LOUD-Git-Stand beschrieben (gewichtet nach Naehe,
+  alle 8 Minuten). Bei `BuilderType` ergaenzt: `'All'`, unbekannte Typen werden still verworfen, Prioritaet muss ueber 100
+  liegen. Drei veraltete TODO-Eintraege abgehakt. `mods\CustomAI_Stellschrauben.md`.
 - **TODO.md aufgeraeumt:** abgehakte Dringend-Punkte in die Mod-Abschnitte verschoben (neu: Bi-Men, "ohne Zuordnung").
 - **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
 

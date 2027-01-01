@@ -789,14 +789,20 @@ Zielkategorien ins Register in `NoRush.lua`.
 
 #### Noch nicht gelesen (`mods\CustomAI_Stellschrauben.md`)
 
-- [ ] **Die Manager im Inneren** - wie `aiBrain.BuilderManagers` Builder auswaehlen und
+- [x] **Die Manager im Inneren** - wie `aiBrain.BuilderManagers` Builder auswaehlen und
       ausfuehren. Meistgenutzte Struktur der KI (79 Vorkommen), Arbeitsweise unbekannt.
-- [ ] **Zielauswahl der Angriffsplanung** - `AttackPlan.Goal` wird in
+      **Veraltet, 2027-01-01:** steht laengst in `mods\CustomAI_Stellschrauben.md` "Die drei Manager".
+- [x] **Zielauswahl der Angriffsplanung** - `AttackPlan.Goal` wird in
       `loudutilities.lua` ab Z. 1368 verwendet, aber woher kommt das Ziel?
+      **2027-01-01:** `AIPickEnemyLogic` alle 8 Minuten, gewichtete Bedrohung (naeher = mehr), Schwerpunkt der
+      Einheiten in der besten Zelle -> `CreateAttackPlan` -> `AttackPlan.Goal`. Der Git-Stand weicht von der aelteren
+      Beschreibung ab. `mods\CustomAI_Stellschrauben.md` "Angriffsplanung", Nachtrag.
 - [ ] `C:\Program Files (x86)\Steam\steamapps\common\Supreme Commander Forged Alliance\LOUD\gamedata.entpackt\lua\lua\AI\SkirmishStrategyList.lua`
 - [ ] `C:\Program Files (x86)\Steam\steamapps\common\Supreme Commander Forged Alliance\LOUD\gamedata.entpackt\lua\lua\AI\aibehaviors.lua`
-- [ ] **Wirkung von `BuilderType` und `InstanceCount`** - bislang nur aus dem Namen
-      erschlossen.
+- [x] **Wirkung von `BuilderType` und `InstanceCount`** - bislang nur aus dem Namen
+      erschlossen. **Veraltet, 2027-01-01:** beide stehen mit Code in `mods\CustomAI_Stellschrauben.md`
+      (`InstanceCount`: Fabriken ignorieren ihn; `BuilderType`: getrennte Listen). Ergaenzt: `'All'`, stilles
+      Verwerfen unbekannter Typen, Prioritaet > 100.
 - [ ] **Debug-Schalter ausprobieren** - `ReportRatios` und `AttackPlanDialog` sind die
       beiden aussagekraeftigsten. Einmal einschalten und sehen, was im Log landet.
 

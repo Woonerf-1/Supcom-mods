@@ -770,6 +770,17 @@ Die Aufgabenliste ist also **je Bauertyp getrennt**. Ein Ingenieur mit `BuilderT
 `'T1'` sieht nur Aufgaben mit `BuilderType = { 'T1' }`. Vorgabe beim Anlegen ist `'Any'`
 (`BuilderManager.lua` Zeile 95).
 
+**Nachtrag 2027-01-01 (Git-Stand):**
+- Fabriken: Der FactoryBuilderManager legt an Landbasen die Listen `AirT1-3`, `LandT1-3`, `Gate` an,
+  an Seebasen `SeaT1-3` (`LOUD\gamedata.entpackt\lua\lua\sim\FactoryBuilderManager.lua` Z. 66-95). Jede Fabrik bekommt ihren Typ
+  nach Art und Stufe (Z. 148-188). `BuilderType = {'All'}` traegt die Aufgabe in **alle** Listen
+  dieser Basis ein (Z. 102-116).
+- **Stilles Verwerfen:** Gibt es die Liste des angegebenen Typs an dieser Basis nicht, wird die
+  Aufgabe ohne Meldung nicht eingetragen (`LOUD\gamedata.entpackt\lua\lua\sim\BuilderManager.lua` Z. 93-110). Eine Aufgabe mit
+  `'SeaT1'` existiert an einer Landbasis also gar nicht.
+- **Prioritaet 100 und darunter wird nie gewaehlt:** Die Auswahl verlangt `Priority > 100`
+  (`BuilderManager.lua` Z. 350). Deshalb sperren LOUDs PriorityFunctions mit `return 10`.
+
 ---
 
 ## Die drei Manager
@@ -826,6 +837,29 @@ x1 = LOUDFLOOR(x1/counter)
 x3 = LOUDFLOOR(x3/counter)
 newPosition = { x1, 0, x3 }
 ```
+
+### Nachtrag 2027-01-01: Git-Stand von LOUD weicht ab
+
+Im aktuellen LOUD-Git-Stand (`LOUD\gamedata.entpackt\lua\lua\loudutilities.lua`) arbeitet die Auswahl anders als oben beschrieben.
+Die Beschreibung oben stammt aus dem aelteren `$SRC`-Stand; vor Verwendung gegen `$SRC` pruefen.
+
+- `PickEnemy` (Z. 6380-6392) ruft `AIPickEnemyLogic` etwa **alle 8 Minuten** auf
+  (`WaitTicks(4801 + ArmyIndex*60)`).
+- `AIPickEnemyLogic` (Z. 6402ff) misst von der Hauptbasis aus (`BuilderManagers['MAIN'].Position`)
+  die Bedrohung der Arten `StructuresNotMex`, `Land`, `Commander`, `Economy`, auf Seekarten
+  zusaetzlich `Naval` (`GetThreatsAroundPosition`, Radius 32).
+- Jede Stelle mit Bedrohung ueber 20 zaehlt mit dem Gewicht `(MapMax / Entfernung)^2 - 1`. Die
+  Werte gleicher Stellen werden aufaddiert. **Naehere Ziele zaehlen also deutlich mehr**, es ist
+  nicht einfach der staerkste Gegner.
+- Die Stelle mit der hoechsten Summe gewinnt. Ziel ist der Schwerpunkt aller gegnerischen Einheiten
+  in dieser IMAP-Zelle. Der Besitzer der ersten Einheit wird zum `CurrentEnemy`.
+- Ein neuer Plan entsteht, wenn `not self.AttackPlanGoal` gilt oder das Ziel mehr als 100 vom alten
+  abweicht (Z. 6578). **`AttackPlanGoal` wird nirgends gesetzt** (Volltextsuche: nur gelesen, hier und
+  in `platoon.lua` Z. 10804). Die Bedingung ist also immer wahr, und jeder Lauf plant neu.
+  LOUD-Unstimmigkeit, fuer uns ohne Folgen.
+- `CreateAttackPlan(self, enemyPosition)` (Z. 6618) setzt daraus `AttackPlan.Goal` (Z. 7143) und
+  legt Etappenpunkte entlang eines Land- bzw. Amphibienwegs an. `BuilderManager.lua` Z. 533-541
+  liest `AttackPlan.Goal` fuer die Wegeberechnung jeder Basis.
 
 ### Neuplanung - Zeile 6377
 
