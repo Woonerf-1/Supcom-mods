@@ -53,6 +53,10 @@
   `mods\TacticalMissileUpgrades.md` 6.
 - **AirForceRebalance Orlok (SRA4212):** Die zweite Partikelkanone (`Laser`) hat jetzt eine Waffenklasse und feuert.
   Vorher bekam sie LOUDs Basisklasse und schoss nie. Ungetestet. `mods\AirForceRebalance.md` 6.3a.
+- **Nur Doku, aus dem LOUD-Code:** Log-Befund R-02 ist geklaert und harmlos (LOUD laesst Aeon-Vorlagen bewusst leer).
+  R-06 kommt aus der Engine, nicht aus Lua. Der `CustomUnits`-Mechanismus ist beschrieben. Zur Frage "Greifen Hooks auf
+  `Unit.lua`": `Class()` kopiert Methoden, ein Tausch im Hook von `Unit.lua` kommt trotzdem an.
+  `15_LOG.md`, `TODO.md` Modsystem.
 - **TODO.md aufgeraeumt:** abgehakte Dringend-Punkte in die Mod-Abschnitte verschoben (neu: Bi-Men, "ohne Zuordnung").
 - **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
 

@@ -833,6 +833,20 @@ Einsatz geklärt werden müssen. Ergebnis jeweils in der genannten Datei nachtra
       Offen bleibt, warum der **Methodenaustausch** (`Unit.PlayAnimationThread = ...`) im
       PlayTest-Versuch nie aufgerufen wurde. Praktische Regel bis zur Klaerung:
       **auf `Unit.lua` die Klasse ersetzen, nicht einzelne Methoden ueberschreiben.**
+      **Aus dem Code 2027-01-01 - die Vermutung stimmt, erklaert den Fehlschlag aber nicht.**
+      `Class()` kopiert wirklich: `LOUD\gamedata.entpackt\lua\lua\system\class.lua` Kopfkommentar ("key = value entries for all class
+      members, including inherited ones") und `InsertIndexFields` (Z. 110-140) schreiben jedes geerbte Feld in
+      die neue Klasse. Eine spaetere Aenderung an `Unit` erreicht fertige Unterklassen also nicht.
+      **Aber:** Ein Hook wird an `Unit.lua` angehaengt und laeuft, bevor ein anderes Modul die Datei per
+      `import` bekommt. `LOUD\gamedata.entpackt\lua\lua\defaultunits.lua` holt `Unit` erst danach (Z. 23 `UnitOnKilled = Unit.OnKilled`)
+      und baut seine Klassen daraus. Ein Methodentausch im Hook muss deshalb ueberall ankommen.
+      Der Aufruf selbst ist dynamisch: `Unit.OnKilled` Z. 1779-1780 `self:ForkThread(self.PlayAnimationThread, ...)`,
+      aber nur wenn `self.PlayDeathAnimation` gesetzt ist. Das geschieht nur bei `bp.Display.AnimationDeath[1]`
+      (`LOUD\gamedata.entpackt\lua\lua\sim\Unit.lua` Z. 387). Wahrscheinlichere Erklaerung fuer 2026-08-15: Die beiden Gebaeude hatten kein
+      solches Feld `[1]`, oder die Umhuellung hing an der falschen Stelle. **Ungeprueft**, die Testdatei ist leer.
+      Die Regel oben bleibt als Vorsicht, ist aber nicht mehr begruendet, solange der Tausch im Hook von
+      `Unit.lua` selbst passiert. Gegenprobe: Methodentausch im Hook mit `LOG` und eine Einheit mit
+      `AnimationDeath[1]` toeten.
 - [ ] **Wer gewinnt bei mehrfach belegten IDs?** Beispiel `UEL0001` - `units`,
       `commanders` und `test21000` beanspruchen dieselbe ID.
       **Code gelesen 2026-08-06** (`02_MODSYSTEM.md` Abschnitt 5): `before`/`after`
@@ -847,7 +861,11 @@ Einsatz geklärt werden müssen. Ergebnis jeweils in der genannten Datei nachtra
       einer Kette ist die Reihenfolge nicht garantiert - ungetestet.
 - [ ] **`/schook` vs. mod-eigenes `hook\`.** Praktischer Unterschied und Reihenfolge
       der Ausführung. → `02_MODSYSTEM.md` §3.3.
-- [ ] **`CustomUnits\LOUD_Buildings.lua`** - Mechanismus nie gelesen. **Teilbefund
+- [x] **`CustomUnits\LOUD_Buildings.lua`** - Mechanismus nie gelesen. **Gelesen 2026-12-24:**
+      `loudutilities.lua` Z. 2795-2830 sammelt pro KI-Armee die `UnitList`-Eintraege ihrer Fraktion nach
+      `ScenarioInfo.CustomUnits[<Platz>][<Fraktion>]`. Beim Bauen waehlt `GetTemplateReplacement`
+      (`lua\AI\altaiutilities.lua` Z. 226-243): Zufallszahl 1-100, jeder Eintrag mit Chance >= Zahl ist moeglich,
+      einer davon zufaellig. Das gilt nur fuer Neubau, Aufstiege laufen ueber `UpgradesTo`. **Teilbefund
       2026-10-14:** `LOUD\gamedata.entpackt\lua\lua\loudutilities.lua` Z. 2670-2709 liest
       `lua\CustomUnits\*.lua` aus jedem **aktiven** Mod nach `ScenarioInfo.CustomUnits`;
       verwendet in `sim\Builder.lua` Z. 391-419 und `sim\FactoryBuilderManager.lua` Z. 657.
@@ -866,8 +884,9 @@ Warnungen und Fehler aus dem `LOUD.log`, Schritt für Schritt im Code zurückver
       der Mod ist aber in der Regel **nicht aktiv** → Blueprint nicht geladen.
       Noch zu bestätigen: Mod-Liste im Referenzlauf; knüpft `BuildingTemplates.lua` den
       Eintrag an eine Bedingung?
-- [ ] **R-02** `Template "T2Bomber" for "Aeon" is empty` → in `PlatoonTemplates\` und
-      `GlobalPlatoonTemplate.lua` suchen
+- [x] **R-02** `Template "T2Bomber" for "Aeon" is empty` → in `PlatoonTemplates\` und
+      `GlobalPlatoonTemplate.lua` suchen. **2027-01-01:** LOUD laesst die Aeon-Liste bewusst leer,
+      die Warnung ist harmlos (`15_LOG.md` R-02).
 - [ ] **R-03** `Error in file /lua/RuleInit.lua : Unknown exception` → `RuleInit.lua` lesen
 - [ ] **R-04** Lobby `Attempt to set attribute 'BadMap' on nil` → Traceback-Zeilen in
       `ui\lobby\lobby.lua` nachschlagen
@@ -875,7 +894,9 @@ Warnungen und Fehler aus dem `LOUD.log`, Schritt für Schritt im Code zurückver
       `ConExecute('path_...')` in `gamemain.lua` Z. 161-163, Anzahl und Zeitpunkt passen
       (Nachtrag 2026-10-14 in `15_LOG.md`). Nicht PlayTest. Gegenprobe: eine Partie ohne
       PlayTest. Harmlos.
-- [ ] **R-06** `GetResource: Invalid name ""` → `GetResource` im Referenzcode suchen
+- [ ] **R-06** `GetResource: Invalid name ""` → `GetResource` im Referenzcode suchen.
+      **2027-01-01:** In Lua gibt es keine solche Funktion, die Meldung kommt aus der Engine. Bei naechster
+      Gelegenheit im Log die Zeilen davor ansehen (`15_LOG.md` R-06).
 
 ---
 
