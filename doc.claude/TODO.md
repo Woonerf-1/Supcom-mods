@@ -15,6 +15,7 @@ Vermerk "Aufgeraeumt 2026-10-14" dabei.
 # Dringend
 
 ## 1. UI / Layout
+- [ ] nomaden quantum gateway in die gleiche kategorie wie die gateways der anderen fraktionen
 - [x] UI-Layout korrigieren: Die Unit-UI sitzt zu tief, dadurch überlappen sich Elemente. **2026-12-20:** Fehler in `construction.lua` behoben (Nomads-Hook `Nomads\hook\lua\ui\game\construction.lua`); prüfen, ob das Layout damit wieder stimmt.
 ```text
 warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...nce\loud\bin\..\gamedata\lua.scd\lua\maui\bitmap.lua(51): Game object has been destroyed
@@ -43,9 +44,11 @@ warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...nce\lo
 - [ ] Im Spiel mit verschiedenen Auflösungen bzw. UI-Skalierungen testen.
 
 ## 2. Unit firing
+- [ ] den nomaden battleships gerne tactical missile (auch torpedo defence) defence geben, in ähnlichem ausmaß wie die cybran, das gleiche (für NUR torpedo denfece) gilt für die t3 tactical subs, wobei diese nicht ganz so effektiv wie die anderen fraktionen sein sollten, an welche bones du das packst ist mir dabei egal
+- [ ] t1 artillry boats sollten auch auf lüft shießen können, ebenfalls ein ähnliches ausmaß wie die anderen fraktionen
 
 - [ ] (2026-12-20, XNL0303 Nova, ungetestet) Long-Range-Waffe nova reparieren: Sie soll auch dann feuern, wenn das Short-Range-Ziel bzw. die Short-Range-Waffe nicht in Reichweite ist.
-- [ ] Prüfen, warum die Long-Range-Waffe (nova) aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat. **(war nicht der grund)** Raketen (Reichweite 45) waren `SlavedToBody` mit 20° Schwenkbereich; der Rumpf dreht nur zum Ziel der Hauptkanone (28). (war nicht der grund) **2026-12-21, 2. Versuch:** Wurfweite zu kurz (v 15, Neigung 15° -> ca. 23 statt 45) - `MuzzleVelocity` 25, `TurretPitchRange` 25. **(war nicht der grund)**
+- [ ] Prüfen, warum die Long-Range-Waffe (nova) aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat. **(war nicht der grund)** Raketen (Reichweite 45) waren `SlavedToBody` mit 20° Schwenkbereich; der Rumpf dreht nur zum Ziel der Hauptkanone (28). (war nicht der grund) **2026-12-21, 2. Versuch:** Wurfweite zu kurz (v 15, Neigung 15° -> ca. 23 statt 45) - `MuzzleVelocity` 25, `TurretPitchRange` 25. **(war nicht der grund, gern mit sowas wie einem fatboy oder littleman vergleichen, also einer unit die eine long und short range waffe besitzt)**
 - [ ] fix this error (2026-12-20: `self.Trash` in LOUD-Projektilen erst nach ForkThread vorhanden - `nomadsprojectiles.lua` legt ihn an) **2026-12-21:** der Fehler unten ist ein anderer - `DamageArea` mit `DamageRadius` nil (EnergyBomb/nbombproj4; LOUD setzt den Radius beim Schildtreffer auf nil). Jetzt nil-sicher, ungetestet.
 ```
 warning: Error running OnImpact script in Entity /mods/nomads/projectiles/nbombproj4/nbombproj4_proj.bp at 000020001E27E800: attempt to use as number a nil value
@@ -61,7 +64,7 @@ warning: Error running OnImpact script in Entity /mods/nomads/projectiles/nbombp
          	...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua(2174): in function <...oud\bin\..\usermods\nomads\lua\nomadsprojectiles.lua:2170>
 ```
 ## 3. Nomads – Units und Upgrades
-
+- [ ] fix overcharege ability, schießt bzw funtkioniert nicht
 
 - [ ] Commander-Upgrades prüfen: `Intel Probe` und `Intel Probe ADV`.
 - [ ] Prüfen, ob sich die Upgrade-Probleme beheben lassen und auf original NOMADS code zurucksetzten lässt (ohne louds nea0002 satalite sondern mit den nomads intel probs und den augen effekten: "\LOUD\usermods\Nomads\textures\ui\common\game\orders\intelprobe_btn_over.dds" unter anderem gerne wieder in die originelle faf nomaden struktur zurück und sicherstellen, dass loud kompatibilität besteht)
