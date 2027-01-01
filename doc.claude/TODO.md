@@ -835,7 +835,7 @@ Einsatz geklärt werden müssen. Ergebnis jeweils in der genannten Datei nachtra
       **auf `Unit.lua` die Klasse ersetzen, nicht einzelne Methoden ueberschreiben.**
       **Aus dem Code 2027-01-01 - die Vermutung stimmt, erklaert den Fehlschlag aber nicht.**
       `Class()` kopiert wirklich: `LOUD\gamedata.entpackt\lua\lua\system\class.lua` Kopfkommentar ("key = value entries for all class
-      members, including inherited ones") und `InsertIndexFields` (Z. 110-140) schreiben jedes geerbte Feld in
+      members, including inherited ones") und `InsertIndexFields` (Z. 115-160) schreiben jedes geerbte Feld in
       die neue Klasse. Eine spaetere Aenderung an `Unit` erreicht fertige Unterklassen also nicht.
       **Aber:** Ein Hook wird an `Unit.lua` angehaengt und laeuft, bevor ein anderes Modul die Datei per
       `import` bekommt. `LOUD\gamedata.entpackt\lua\lua\defaultunits.lua` holt `Unit` erst danach (Z. 23 `UnitOnKilled = Unit.OnKilled`)
