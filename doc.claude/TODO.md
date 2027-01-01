@@ -15,7 +15,7 @@ Vermerk "Aufgeraeumt 2026-10-14" dabei.
 # Dringend
 
 ## 1. UI / Layout
-- [ ] UI-Layout korrigieren: Die Unit-UI sitzt zu tief, dadurch überlappen sich Elemente. **2026-12-20:** Fehler in `construction.lua` behoben (Nomads-Hook `Nomads\hook\lua\ui\game\construction.lua`); prüfen, ob das Layout damit wieder stimmt.
+- [x] UI-Layout korrigieren: Die Unit-UI sitzt zu tief, dadurch überlappen sich Elemente. **2026-12-20:** Fehler in `construction.lua` behoben (Nomads-Hook `Nomads\hook\lua\ui\game\construction.lua`); prüfen, ob das Layout damit wieder stimmt.
 ```text
 warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...nce\loud\bin\..\gamedata\lua.scd\lua\maui\bitmap.lua(51): Game object has been destroyed
          stack traceback:
@@ -45,7 +45,7 @@ warning: Error running '/lua/ui/game/gamemain.lua:OnSelectionChanged': ...nce\lo
 ## 2. Unit firing
 
 - [ ] (2026-12-20, XNL0303 Nova, ungetestet) Long-Range-Waffe nova reparieren: Sie soll auch dann feuern, wenn das Short-Range-Ziel bzw. die Short-Range-Waffe nicht in Reichweite ist.
-- [ ] Prüfen, warum die Long-Range-Waffe (nova) aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat. **(war nicht der grund)** Raketen (Reichweite 45) waren `SlavedToBody` mit 20° Schwenkbereich; der Rumpf dreht nur zum Ziel der Hauptkanone (28). (war nicht der grund) **2026-12-21, 2. Versuch:** Wurfweite zu kurz (v 15, Neigung 15° -> ca. 23 statt 45) - `MuzzleVelocity` 25, `TurretPitchRange` 25. Ungetestet.
+- [ ] Prüfen, warum die Long-Range-Waffe (nova) aktuell nicht feuert, solange die Short-Range-Waffe kein Ziel in Reichweite hat. **(war nicht der grund)** Raketen (Reichweite 45) waren `SlavedToBody` mit 20° Schwenkbereich; der Rumpf dreht nur zum Ziel der Hauptkanone (28). (war nicht der grund) **2026-12-21, 2. Versuch:** Wurfweite zu kurz (v 15, Neigung 15° -> ca. 23 statt 45) - `MuzzleVelocity` 25, `TurretPitchRange` 25. **(war nicht der grund)**
 - [ ] fix this error (2026-12-20: `self.Trash` in LOUD-Projektilen erst nach ForkThread vorhanden - `nomadsprojectiles.lua` legt ihn an) **2026-12-21:** der Fehler unten ist ein anderer - `DamageArea` mit `DamageRadius` nil (EnergyBomb/nbombproj4; LOUD setzt den Radius beim Schildtreffer auf nil). Jetzt nil-sicher, ungetestet.
 ```
 warning: Error running OnImpact script in Entity /mods/nomads/projectiles/nbombproj4/nbombproj4_proj.bp at 000020001E27E800: attempt to use as number a nil value
@@ -62,16 +62,35 @@ warning: Error running OnImpact script in Entity /mods/nomads/projectiles/nbombp
 ```
 ## 3. Nomads – Units und Upgrades
 
-Alles abgehakt - verschoben nach `### Nomads` unter **Mods** (2026-12-21). Beamer (4) ebenso.
 
-## 5. Bi-Men
+- [ ] Commander-Upgrades prüfen: `Intel Probe` und `Intel Probe ADV`.
+- [ ] Prüfen, ob sich die Upgrade-Probleme beheben lassen und auf original NOMADS code zurucksetzten lässt (ohne louds nea0002 satalite sondern mit den nomads intel probs und den augen effekten: "\LOUD\usermods\Nomads\textures\ui\common\game\orders\intelprobe_btn_over.dds" unter anderem gerne wieder in die originelle faf nomaden struktur zurück und sicherstellen, dass loud kompatibilität besteht)
+```
+warning: Error running OnUpdateCursor script in CScriptObject at 00007FE4FF7FF800: ...loud\bin\..\usermods\nomads\lua\user\tasks\tasks.lua(282): attempt to call field `filter' (a nil value)
+         stack traceback:
+         	...loud\bin\..\usermods\nomads\lua\user\tasks\tasks.lua(282): in function <...loud\bin\..\usermods\nomads\lua\user\tasks\tasks.lua:279>
+         	(tail call): ?
+         	...in\..\gamedata\lua.scd\lua\ui\controls\worldview.lua(1664): in function `GetAbilityUnits'
+         	...in\..\gamedata\lua.scd\lua\ui\controls\worldview.lua(1689): in function `UpdateVariables'
+         	...in\..\gamedata\lua.scd\lua\ui\controls\worldview.lua(1677): in function `InitializeVariables'
+         	...in\..\gamedata\lua.scd\lua\ui\controls\worldview.lua(1367): in function `SetupAbility'
+         	...in\..\gamedata\lua.scd\lua\ui\controls\worldview.lua(1217): in function <...in\..\gamedata\lua.scd\lua\ui\controls\worldview.lua:1207>
+```
+und andere enchace schwirigkeiten
+```
+warning: Error running OnUpdateCursor script in CScriptObject at 00007FE4FF7FF800: ...loud\bin\..\usermods\nomads\lua\user\tasks\tasks.lua(282): attempt to call field `filter' (a nil value)
+         stack traceback:
+         	...loud\bin\..\usermods\nomads\lua\user\tasks\tasks.lua(282): in function <...loud\bin\..\usermods\nomads\lua\user\tasks\tasks.lua:279>
+         	(tail call): ?
+         	...in\..\gamedata\lua.scd\lua\ui\controls\worldview.lua(1664): in function `GetAbilityUnits'
+         	...in\..\gamedata\lua.scd\lua\ui\controls\worldview.lua(1689): in function `UpdateVariables'
+         	...in\..\gamedata\lua.scd\lua\ui\controls\worldview.lua(1677): in function `InitializeVariables'
+         	...in\..\gamedata\lua.scd\lua\ui\controls\worldview.lua(1367): in function `SetupAbility'
+         	...in\..\gamedata\lua.scd\lua\ui\controls\worldview.lua(1217): in function <...in\..\gamedata\lua.scd\lua\ui\controls\worldview.lua:1207>
+```
 
-- [ ] Prüfen und beheben, warum die Bi-Men-Units während des Transits beschädigt wurden. **Rückfrage:** welche Einheit, welcher Transporter?
-
-Erledigtes (Schild SAB4401, SEA0401, SSB3301) unter `### NOMADS-try_b4_ur_BI` bei **Mods**; Pause (6), Air (8) und Upgrade-Bereinigung (9) ebenso einsortiert (2026-12-21).
 
 ## 7. Redistribute Bi-Men Mod
-(nicht so relevant aktuell)
 - [ ] `CNB` → `HCPP`
 - [ ] `SAB 4401` → Square Shields
 - [ ] `SEA 0106` → Navy / Air? (Zuordnung noch prüfen)
