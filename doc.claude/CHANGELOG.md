@@ -65,6 +65,9 @@
   liegen. Drei veraltete TODO-Eintraege abgehakt. `mods\CustomAI_Stellschrauben.md`.
 - **Nur Doku, Einheitenliste:** `UAM0004` `UEM0006` `URM0004` `XSM0001` sind mittlere Mauerstuecke, `ZZZ*` sind unsichtbare
   BrewLAN-Hilfseinheiten. `test.txt` und `README.md` im Repo waren schon entfernt. `units\README.md`.
+- **CustomAI Aeon-Airforce: erste Fabrik immer Luft** (`CustomAI\lua\AI\AIDefinitions.lua`): Kopien
+  `CDR Initial Small Map - Air` und `CDR Initial Threat Nearby - Air` lassen den ACU auf kleinen Karten und bei nahem
+  Feind gleich eine T1-Luftfabrik statt einer Landfabrik bauen. Ungetestet. Dazu drei erledigte Punkte am Kopiermechanismus abgehakt.
 - **TODO.md aufgeraeumt:** abgehakte Dringend-Punkte in die Mod-Abschnitte verschoben (neu: Bi-Men, "ohne Zuordnung").
 - **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
 

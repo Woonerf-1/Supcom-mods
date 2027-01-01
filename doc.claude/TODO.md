@@ -645,15 +645,21 @@ dauerhaft gesperrt, Gunships und ASF auf Boden 650, Aufklaerer auf Deckel 300.
 Alle Einheitenbauer in `Loud_AI_Factory_Air_Builders.lua` liegen im Original bei 600 -
 ein flaches Feld ohne jede Rangfolge.
 
-- [ ] **Kleine Karten: die KI haette gar keine Fabrik.** Auf Karten bis 1024 baut der ACU
+- [x] **Kleine Karten: die KI haette gar keine Fabrik.** Auf Karten bis 1024 baut der ACU
       ueber `CDR Initial Small Map` eine **Land**fabrik - und die ist jetzt dauerhaft
       gesperrt, ebenso der Rebuild-Bauer. Die KI stuende ohne Fabrik da.
       Abhilfe waere, `CDR Initial Small Map` und `CDR Initial Threat Nearby` zu sperren,
       damit `CDR Initial Large Map` uebrig bleibt - dessen Bedingung
       `MapGreaterThan 1024` wuerde dann aber ebenfalls scheitern. Sauber waere eine
-      eigene Kopie des ACU-Startbauers mit `T1AirFactory`. **Noch nicht gebaut.**
+      eigene Kopie des ACU-Startbauers mit `T1AirFactory`. **Gebaut 2027-01-01 (ungetestet):** Kopien
+      `CDR Initial Small Map - Air` und `CDR Initial Threat Nearby - Air` in `AIDefinitions.lua` (Aeon-Airforce),
+      `BuilderDatenWerte` setzt `Construction.BuildStructures = {'T1AirFactory'}`, Originale gesperrt.
+      Die Lage war weniger schlimm als oben beschrieben: Die ACU-Startbauer waren nie gesperrt, der ACU baute also
+      eine Landfabrik (nur Ingenieure), und die Luftfabrik kam ueber `Air Factory Rebuild`.
+- [ ] **Testlauf kleine Karte (<= 1024) mit Aeon-Airforce:** baut der ACU als erstes eine Luftfabrik? Log:
+      `CDR Initial Small Map - Air`. Auch auf grosser Karte mit nahem Feind (`Threat Nearby`).
 
-##### Teil 2: Schwaerme, Czars und Zielwahl - noch nicht gebaut
+##### Teil 2: Schwaerme, Czars und Zielwahl - gebaut 2026-12-21, ungetestet
 
 Die Bausteine sind gefunden, alle in
 `C:\Program Files (x86)\Steam\steamapps\common\Supreme Commander Forged Alliance\LOUD\gamedata.entpackt\lua\lua\AI\AIBuilders\Loud_AI_Formations_Air.lua`:
@@ -687,14 +693,18 @@ Die Bausteine sind gefunden, alle in
 
 **Was am Kopiermechanismus fehlt:**
 
-- [ ] `BuilderData` teilweise ueberschreiben (`PrioritizedCategories`, `MergeLimit`,
-      `MissionTime`) - bisher wird `BuilderData` nur tief kopiert, nicht veraendert
-- [ ] Die Schwellen stehen in **PriorityFunctions**, nicht in Bedingungen. Fuer eine
+- [x] `BuilderData` teilweise ueberschreiben (`PrioritizedCategories`, `MergeLimit`,
+      `MissionTime`) - bisher wird `BuilderData` nur tief kopiert, nicht veraendert.
+      **Veraltet, 2027-01-01:** `BuilderDatenWerte` konnte das schon (`NoRush.lua` `BuilderKopieren`); seit
+      2026-12-21 auch mit Kategorien (`'Kategorie:...'`). Benutzt bei Gunship- und Czar-Kopie.
+- [x] Die Schwellen stehen in **PriorityFunctions**, nicht in Bedingungen. **Umgangen 2026-12-21:** Die
+      PriorityFunction der Originale gibt nur unterhalb der LOUD-Schwelle 10 zurueck und ist darueber wirkungslos.
+      Die 100er- bzw. 10er-Grenze setzt `PlatoonMin` in der Platoon-Vorlage; ein Register war nicht noetig. Fuer eine
       Kopie braucht es eine neue Funktion. Die kann nicht in `AIDefinitions.lua`
       stehen (die Datei liest auch die UI), also braucht es ein Namensregister wie
       bei den `Bedingungen` - etwa `PoolSchwelle('AIRGUNSHIP', 100)`.
-- [ ] `Gruppentyp = 'PlatoonFormBuilder'` bei den Kopien setzen, sonst landen sie beim
-      falschen Manager.
+- [x] `Gruppentyp = 'PlatoonFormBuilder'` bei den Kopien setzen, sonst landen sie beim
+      falschen Manager. **Erledigt 2026-12-21** bei beiden Kopien (`AIDefinitions.lua`).
 **Antwort 2026-12-21:** Gunships brauchen **Kategorieobjekte** - `AirForceAI_Gunship_LOUD`
 (`aibehaviors.lua` Z. 5224, gestartet von `AttackForceAI_Gunship`) reicht die Liste an
 `AIFindTargetInRangeInCategoryWithThreatFromPosition` weiter, dort `EntityCategoryFilterDown(category, ...)`

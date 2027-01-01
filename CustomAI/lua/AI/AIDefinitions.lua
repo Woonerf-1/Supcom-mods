@@ -1206,6 +1206,9 @@ local function Phasenplan(aLuft, aBoden, aTruppen)
                 -- ('CDR Initial Small Map') - und die ist bei uns dauerhaft
                 -- gesperrt. Dort ist dieser Bauer der einzige Weg zu einer
                 -- Luftfabrik ueberhaupt.
+                -- Seit 2027-01-01 baut der ACU dort per Kopie
+                -- 'CDR Initial Small Map - Air' gleich eine Luftfabrik; der
+                -- Bauer bleibt trotzdem offen, fuer den Wiederaufbau.
             },
         },
 
@@ -1578,6 +1581,36 @@ Definitions = {
         -- hat - immer.
         -- ----------------------------------------------------------------
         Kopien = {
+
+            {
+                -- ERSTE FABRIK AUF KLEINEN KARTEN: Luft statt Land (2027-01-01).
+                --
+                -- LOUDs ACU-Startbauer (Loud_AI_ACU_Builders.lua Z. 132-244):
+                --   'CDR Initial Threat Nearby'  Prio 999, ohne Bedingung  -> T1LandFactory
+                --   'CDR Initial Large Map'      Prio 998, MapGreaterThan 1024 -> T1AirFactory
+                --   'CDR Initial Small Map'      Prio 998, MapLessThan 1028    -> T1LandFactory
+                -- Auf Karten bis 1024 - und bei Feind in der Naehe auch auf grossen -
+                -- baute der ACU bisher eine Landfabrik, die diese KI nie nutzt. Die
+                -- erste Luftfabrik kam erst ueber 'Air Factory Rebuild' (siehe oben).
+                --
+                -- Die Kopien bauen stattdessen T1AirFactory. Die Originale werden
+                -- gesperrt (Standard). PriorityFunction (nach 12 s -> 0) wird mitkopiert.
+                -- BuilderDatenWerte ersetzt Construction.BuildStructures als Ganzes.
+                -- UNGEPRUEFT im Spiel (TODO.md CustomAI "Kleine Karten").
+                Original      = 'CDR Initial Small Map',
+                Name          = 'CDR Initial Small Map - Air',
+                BuilderDatenWerte = {
+                    Construction = { BuildStructures = { 'T1AirFactory' } },
+                },
+            },
+
+            {
+                Original      = 'CDR Initial Threat Nearby',
+                Name          = 'CDR Initial Threat Nearby - Air',
+                BuilderDatenWerte = {
+                    Construction = { BuildStructures = { 'T1AirFactory' } },
+                },
+            },
 
             {
                 -- Unterstuetzung beim Extraktoraufstieg.

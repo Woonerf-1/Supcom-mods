@@ -613,6 +613,20 @@ Der Phasenplan, der Kraftwerksplan, die Builder-Kopien und die SCU-Ausrichtung b
 als **Grundlage** fuer alle weiteren KIs erhalten - `Phasenplan()` ist eine Funktion in
 `AIDefinitions.lua` und kann von jeder weiteren Definition aufgerufen werden.
 
+### Aeon-Airforce: Kampfverbaende und Startfabrik (2026-12-21 bis 2027-01-01, alles ungetestet)
+
+| Kopie (`AIDefinitions.lua`) | Original (`Loud_AI_*.lua`) | Aenderung |
+|---|---|---|
+| `Hunt Gunships 100 - NoRush` | `Hunt Gunships Large` (Formations_Air Z. 1465) | `PlatoonMin = 100` (100-200), ohne `AirStrengthRatioLessThan`, Pool >= 99, Ziele Flak/Schilde/Kraftwerke (`'Kategorie:...'`) |
+| `Czar Group 10 - NoRush` | `Czar Group` (Formations_Air Z. 2155) | `PlatoonMin = 10` (10-20), ohne `AirStrengthRatioLessThan`, Ziel zuerst `COMMAND` |
+| `CDR Initial Small Map - Air` | `CDR Initial Small Map` (ACU_Builders Z. 210) | `BuildStructures = {'T1AirFactory'}` statt Landfabrik |
+| `CDR Initial Threat Nearby - Air` | `CDR Initial Threat Nearby` (ACU_Builders Z. 132) | ebenso |
+
+Dauerhaft aus: `Hunt Gunships Local/Economic/Super`, `Czar Terror Attack/Assault`. Verteidigungsauftraege
+(`Hunt Gunships Defensive`, `Czar Defensive Behavior - Land/Naval`) bleiben offen (Paul).
+Neu in `NoRush.lua` `BuilderKopieren`: `PlatoonMin` und `'Kategorie:<Ausdruck>'` in `BuilderDatenWerte`
+(`CustomAI_Bedingungen.md` Abschnitt 4 und Nachtrag).
+
 ### Die NoRush-Grundlage
 
 **Eine KI fuer alle vier Lobbyeinstellungen.**
