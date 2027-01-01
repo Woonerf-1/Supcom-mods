@@ -919,18 +919,19 @@ Warnungen und Fehler aus dem `LOUD.log`, Schritt für Schritt im Code zurückver
 **Erledigt.** Alle 1311 Einheiten sind erfasst, benannt und verifiziert.
 Restliche Kleinigkeiten:
 
-- [ ] **Zweck der `M`-Kennungen** `UAM0004` `UEM0006` `URM0004` `XSM0001` - kein
-      `UnitName`, keine bekannte Domaenenkennung.
+- [x] **Zweck der `M`-Kennungen** `UAM0004` `UEM0006` `URM0004` `XSM0001` - kein
+      `UnitName`, keine bekannte Domaenenkennung. **2027-01-01:** mittlere Mauerstuecke ("Medium Wall Section"), `units\README.md`.
 - [ ] **Herkunft der `B`- und `S`-Ergaenzungen im Basispaket** (`BAA0309` u. a.,
       `SEB1401` u. a.). Namen sind bekannt (Illuminate, Apotheosis ...), die Herkunft nicht.
 - [ ] **Einteilung "Inhaltspakete vs. Aenderungsmods"** in `units\ueberschreibungen.md`
       ist eine Deutung der Zahlen, keine Aussage der Modautoren.
 - [ ] **`XNO...` und `XNY...`** in `nomads-4-loud` - Domaenenkennung ungeklaert.
-- [ ] **Ohne Namenseintrag:** `SAB1312` `SRB1312` `ZZZ2220` `ZZZ2402` `ZZZ5301`.
-- [ ] Vier Einheiten ohne Namen klaeren: `UAM0004` `UEM0006` `URM0004` `XSM0001`
-      (die `M`-Kennungen im Basisspiel)
-- [ ] `SAB1312` und `SRB1312` in `UEF_trans_men` ohne Namenseintrag
-- [ ] `ZZZ2220` `ZZZ2402` `ZZZ5301` in BrewLAN_LOUD ohne Namen
+- [x] **Ohne Namenseintrag:** `SAB1312` `SRB1312` `ZZZ2220` `ZZZ2402` `ZZZ5301`. **2027-01-01:** SAB/SRB1312 mit
+      Beschreibung in T4MassExtractors; ZZZ sind unsichtbare BrewLAN-Hilfseinheiten ohne Namen. `units\README.md`.
+- [x] Vier Einheiten ohne Namen klaeren: `UAM0004` `UEM0006` `URM0004` `XSM0001`
+      (die `M`-Kennungen im Basisspiel) - Mauerstuecke, siehe oben.
+- [x] `SAB1312` und `SRB1312` in `UEF_trans_men` ohne Namenseintrag - siehe oben.
+- [x] `ZZZ2220` `ZZZ2402` `ZZZ5301` in BrewLAN_LOUD ohne Namen - Hilfseinheiten, siehe oben.
 `17_UNITLISTE.md` wird bei Gelegenheit um Namen und belegte Fraktionen ergänzt.
 Stand siehe dort in der Kopftabelle.
 
@@ -974,9 +975,9 @@ Offene Fragen betreffen nur noch die Herkunft einzelner Einträge:
 Assets — **und die Dokumentation** (`usermods\doc.claude\`). Kein Ausschluss von
 Modinhalten, kein LFS. Details in `13_GIT.md` §5.
 
-- [ ] `test.txt` entfernen — erzeugt bei **jedem Spielstart zwei Warnungen** im `LOUD.log`
+- [x] `test.txt` entfernen (erledigt vom Nutzer, Commit 115b86a "deleted redme.md and test.txt") — erzeugt bei **jedem Spielstart zwei Warnungen** im `LOUD.log`
       (`Search path element ... is not a valid .zip file`), siehe `15_LOG.md` §4.2
-- [ ] `README.md` im Repo füllen — derzeit nur `"#Supcom-mods"`, sollte auf `doc.claude\`
+- [x] ~~`README.md` im Repo füllen~~ - vom Nutzer entfernt (Commit 115b86a), damit auch die zwei Warnungen weg. Bleibt so. — derzeit nur `"#Supcom-mods"`, sollte auf `doc.claude\`
       verweisen. Erzeugt ebenfalls zwei Warnungen pro Start; als Repo-README aber
       an dieser Stelle sinnvoll — funktional folgenlos.
 

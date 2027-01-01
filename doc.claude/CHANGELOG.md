@@ -63,6 +63,8 @@
 - **Nur Doku, CustomAI:** Zielauswahl der Angriffsplanung nach dem LOUD-Git-Stand beschrieben (gewichtet nach Naehe,
   alle 8 Minuten). Bei `BuilderType` ergaenzt: `'All'`, unbekannte Typen werden still verworfen, Prioritaet muss ueber 100
   liegen. Drei veraltete TODO-Eintraege abgehakt. `mods\CustomAI_Stellschrauben.md`.
+- **Nur Doku, Einheitenliste:** `UAM0004` `UEM0006` `URM0004` `XSM0001` sind mittlere Mauerstuecke, `ZZZ*` sind unsichtbare
+  BrewLAN-Hilfseinheiten. `test.txt` und `README.md` im Repo waren schon entfernt. `units\README.md`.
 - **TODO.md aufgeraeumt:** abgehakte Dringend-Punkte in die Mod-Abschnitte verschoben (neu: Bi-Men, "ohne Zuordnung").
 - **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
 
