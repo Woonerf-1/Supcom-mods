@@ -260,7 +260,7 @@ muss diese Einheiten erst erforschen.
 
 ### SquareShields (`mods\SquareShields.md`)
 
-- [ ] **Zeigt Thanatos eine Todesanimation?** `SquareShields\units\XSBSSG01\XSBSSG01_unit.bp`
+- [x] **Zeigt Thanatos eine Todesanimation?** **Veraltet, 2027-01-01:** Der Pfad ist laengst korrigiert, `XSBSSG01_unit.bp` Z. 61 zeigt auf `/mods/squareshields/units/XSBSSG01/XSBSSG01_ADeath1.sca`, die Datei liegt im Mod (CHANGELOG). Nur noch im Testlauf ansehen. Urspruenglicher Eintrag: `SquareShields\units\XSBSSG01\XSBSSG01_unit.bp`
       Z. 61 verweist auf `/units/XSBSSG01/XSBSSG01_ADeath1.sca`. Diesen Pfad gibt es im
       VFS nicht (`/units/` speist sich nur aus `units.scd` und `civ_units.scd`). **Ob die
       Engine trotzdem aufloest, ist unbelegt** - die Aufloesung von `.sca`-Pfaden steht
@@ -667,15 +667,21 @@ dauerhaft gesperrt, Gunships und ASF auf Boden 650, Aufklaerer auf Deckel 300.
 Alle Einheitenbauer in `Loud_AI_Factory_Air_Builders.lua` liegen im Original bei 600 -
 ein flaches Feld ohne jede Rangfolge.
 
-- [ ] **Kleine Karten: die KI haette gar keine Fabrik.** Auf Karten bis 1024 baut der ACU
+- [x] **Kleine Karten: die KI haette gar keine Fabrik.** Auf Karten bis 1024 baut der ACU
       ueber `CDR Initial Small Map` eine **Land**fabrik - und die ist jetzt dauerhaft
       gesperrt, ebenso der Rebuild-Bauer. Die KI stuende ohne Fabrik da.
       Abhilfe waere, `CDR Initial Small Map` und `CDR Initial Threat Nearby` zu sperren,
       damit `CDR Initial Large Map` uebrig bleibt - dessen Bedingung
       `MapGreaterThan 1024` wuerde dann aber ebenfalls scheitern. Sauber waere eine
-      eigene Kopie des ACU-Startbauers mit `T1AirFactory`. **Noch nicht gebaut.**
+      eigene Kopie des ACU-Startbauers mit `T1AirFactory`. **Gebaut 2027-01-01 (ungetestet):** Kopien
+      `CDR Initial Small Map - Air` und `CDR Initial Threat Nearby - Air` in `AIDefinitions.lua` (Aeon-Airforce),
+      `BuilderDatenWerte` setzt `Construction.BuildStructures = {'T1AirFactory'}`, Originale gesperrt.
+      Die Lage war weniger schlimm als oben beschrieben: Die ACU-Startbauer waren nie gesperrt, der ACU baute also
+      eine Landfabrik (nur Ingenieure), und die Luftfabrik kam ueber `Air Factory Rebuild`.
+- [ ] **Testlauf kleine Karte (<= 1024) mit Aeon-Airforce:** baut der ACU als erstes eine Luftfabrik? Log:
+      `CDR Initial Small Map - Air`. Auch auf grosser Karte mit nahem Feind (`Threat Nearby`).
 
-##### Teil 2: Schwaerme, Czars und Zielwahl - noch nicht gebaut
+##### Teil 2: Schwaerme, Czars und Zielwahl - gebaut 2026-12-21, ungetestet
 
 Die Bausteine sind gefunden, alle in
 `C:\Program Files (x86)\Steam\steamapps\common\Supreme Commander Forged Alliance\LOUD\gamedata.entpackt\lua\lua\AI\AIBuilders\Loud_AI_Formations_Air.lua`:
@@ -709,14 +715,18 @@ Die Bausteine sind gefunden, alle in
 
 **Was am Kopiermechanismus fehlt:**
 
-- [ ] `BuilderData` teilweise ueberschreiben (`PrioritizedCategories`, `MergeLimit`,
-      `MissionTime`) - bisher wird `BuilderData` nur tief kopiert, nicht veraendert
-- [ ] Die Schwellen stehen in **PriorityFunctions**, nicht in Bedingungen. Fuer eine
+- [x] `BuilderData` teilweise ueberschreiben (`PrioritizedCategories`, `MergeLimit`,
+      `MissionTime`) - bisher wird `BuilderData` nur tief kopiert, nicht veraendert.
+      **Veraltet, 2027-01-01:** `BuilderDatenWerte` konnte das schon (`NoRush.lua` `BuilderKopieren`); seit
+      2026-12-21 auch mit Kategorien (`'Kategorie:...'`). Benutzt bei Gunship- und Czar-Kopie.
+- [x] Die Schwellen stehen in **PriorityFunctions**, nicht in Bedingungen. **Umgangen 2026-12-21:** Die
+      PriorityFunction der Originale gibt nur unterhalb der LOUD-Schwelle 10 zurueck und ist darueber wirkungslos.
+      Die 100er- bzw. 10er-Grenze setzt `PlatoonMin` in der Platoon-Vorlage; ein Register war nicht noetig. Fuer eine
       Kopie braucht es eine neue Funktion. Die kann nicht in `AIDefinitions.lua`
       stehen (die Datei liest auch die UI), also braucht es ein Namensregister wie
       bei den `Bedingungen` - etwa `PoolSchwelle('AIRGUNSHIP', 100)`.
-- [ ] `Gruppentyp = 'PlatoonFormBuilder'` bei den Kopien setzen, sonst landen sie beim
-      falschen Manager.
+- [x] `Gruppentyp = 'PlatoonFormBuilder'` bei den Kopien setzen, sonst landen sie beim
+      falschen Manager. **Erledigt 2026-12-21** bei beiden Kopien (`AIDefinitions.lua`).
 **Antwort 2026-12-21:** Gunships brauchen **Kategorieobjekte** - `AirForceAI_Gunship_LOUD`
 (`aibehaviors.lua` Z. 5224, gestartet von `AttackForceAI_Gunship`) reicht die Liste an
 `AIFindTargetInRangeInCategoryWithThreatFromPosition` weiter, dort `EntityCategoryFilterDown(category, ...)`
@@ -811,14 +821,20 @@ Zielkategorien ins Register in `NoRush.lua`.
 
 #### Noch nicht gelesen (`mods\CustomAI_Stellschrauben.md`)
 
-- [ ] **Die Manager im Inneren** - wie `aiBrain.BuilderManagers` Builder auswaehlen und
+- [x] **Die Manager im Inneren** - wie `aiBrain.BuilderManagers` Builder auswaehlen und
       ausfuehren. Meistgenutzte Struktur der KI (79 Vorkommen), Arbeitsweise unbekannt.
-- [ ] **Zielauswahl der Angriffsplanung** - `AttackPlan.Goal` wird in
+      **Veraltet, 2027-01-01:** steht laengst in `mods\CustomAI_Stellschrauben.md` "Die drei Manager".
+- [x] **Zielauswahl der Angriffsplanung** - `AttackPlan.Goal` wird in
       `loudutilities.lua` ab Z. 1368 verwendet, aber woher kommt das Ziel?
+      **2027-01-01:** `AIPickEnemyLogic` alle 8 Minuten, gewichtete Bedrohung (naeher = mehr), Schwerpunkt der
+      Einheiten in der besten Zelle -> `CreateAttackPlan` -> `AttackPlan.Goal`. Der Git-Stand weicht von der aelteren
+      Beschreibung ab. `mods\CustomAI_Stellschrauben.md` "Angriffsplanung", Nachtrag.
 - [ ] `C:\Program Files (x86)\Steam\steamapps\common\Supreme Commander Forged Alliance\LOUD\gamedata.entpackt\lua\lua\AI\SkirmishStrategyList.lua`
 - [ ] `C:\Program Files (x86)\Steam\steamapps\common\Supreme Commander Forged Alliance\LOUD\gamedata.entpackt\lua\lua\AI\aibehaviors.lua`
-- [ ] **Wirkung von `BuilderType` und `InstanceCount`** - bislang nur aus dem Namen
-      erschlossen.
+- [x] **Wirkung von `BuilderType` und `InstanceCount`** - bislang nur aus dem Namen
+      erschlossen. **Veraltet, 2027-01-01:** beide stehen mit Code in `mods\CustomAI_Stellschrauben.md`
+      (`InstanceCount`: Fabriken ignorieren ihn; `BuilderType`: getrennte Listen). Ergaenzt: `'All'`, stilles
+      Verwerfen unbekannter Typen, Prioritaet > 100.
 - [ ] **Debug-Schalter ausprobieren** - `ReportRatios` und `AttackPlanDialog` sind die
       beiden aussagekraeftigsten. Einmal einschalten und sehen, was im Log landet.
 
@@ -855,6 +871,20 @@ Einsatz geklärt werden müssen. Ergebnis jeweils in der genannten Datei nachtra
       Offen bleibt, warum der **Methodenaustausch** (`Unit.PlayAnimationThread = ...`) im
       PlayTest-Versuch nie aufgerufen wurde. Praktische Regel bis zur Klaerung:
       **auf `Unit.lua` die Klasse ersetzen, nicht einzelne Methoden ueberschreiben.**
+      **Aus dem Code 2027-01-01 - die Vermutung stimmt, erklaert den Fehlschlag aber nicht.**
+      `Class()` kopiert wirklich: `LOUD\gamedata.entpackt\lua\lua\system\class.lua` Kopfkommentar ("key = value entries for all class
+      members, including inherited ones") und `InsertIndexFields` (Z. 115-160) schreiben jedes geerbte Feld in
+      die neue Klasse. Eine spaetere Aenderung an `Unit` erreicht fertige Unterklassen also nicht.
+      **Aber:** Ein Hook wird an `Unit.lua` angehaengt und laeuft, bevor ein anderes Modul die Datei per
+      `import` bekommt. `LOUD\gamedata.entpackt\lua\lua\defaultunits.lua` holt `Unit` erst danach (Z. 23 `UnitOnKilled = Unit.OnKilled`)
+      und baut seine Klassen daraus. Ein Methodentausch im Hook muss deshalb ueberall ankommen.
+      Der Aufruf selbst ist dynamisch: `Unit.OnKilled` Z. 1779-1780 `self:ForkThread(self.PlayAnimationThread, ...)`,
+      aber nur wenn `self.PlayDeathAnimation` gesetzt ist. Das geschieht nur bei `bp.Display.AnimationDeath[1]`
+      (`LOUD\gamedata.entpackt\lua\lua\sim\Unit.lua` Z. 387). Wahrscheinlichere Erklaerung fuer 2026-08-15: Die beiden Gebaeude hatten kein
+      solches Feld `[1]`, oder die Umhuellung hing an der falschen Stelle. **Ungeprueft**, die Testdatei ist leer.
+      Die Regel oben bleibt als Vorsicht, ist aber nicht mehr begruendet, solange der Tausch im Hook von
+      `Unit.lua` selbst passiert. Gegenprobe: Methodentausch im Hook mit `LOG` und eine Einheit mit
+      `AnimationDeath[1]` toeten.
 - [ ] **Wer gewinnt bei mehrfach belegten IDs?** Beispiel `UEL0001` - `units`,
       `commanders` und `test21000` beanspruchen dieselbe ID.
       **Code gelesen 2026-08-06** (`02_MODSYSTEM.md` Abschnitt 5): `before`/`after`
@@ -867,9 +897,16 @@ Einsatz geklärt werden müssen. Ergebnis jeweils in der genannten Datei nachtra
 - [ ] **Ist die Nicht-Transitivitaet von `before`/`after` praktisch relevant?**
       `ModComp` ist ein Paarvergleich, keine topologische Sortierung. Bei drei Mods in
       einer Kette ist die Reihenfolge nicht garantiert - ungetestet.
-- [ ] **`/schook` vs. mod-eigenes `hook\`.** Praktischer Unterschied und Reihenfolge
-      der Ausführung. → `02_MODSYSTEM.md` §3.3.
-- [ ] **`CustomUnits\LOUD_Buildings.lua`** - Mechanismus nie gelesen. **Teilbefund
+- [x] **`/schook` vs. mod-eigenes `hook\`.** Praktischer Unterschied und Reihenfolge
+      der Ausführung. → `02_MODSYSTEM.md` §3.3. **2027-01-01: praktisch bedeutungslos.** Im LOUD-Git-Stand liegt
+      unter `/schook` nichts (Dateisuche ueber den ganzen Baum). `lua\SimSync.lua` Z. 104-105 sagt, die
+      schook-Fassung sei aufgeloest worden. Die Reihenfolge von `/schook` und Mod-Hooks legt die Engine fest; im
+      Lua-Code steht dazu nichts (`lua\mods.lua` Z. 160-165 beschreibt nur Mod-Hooks). Regel bleibt: `hook\`.
+- [x] **`CustomUnits\LOUD_Buildings.lua`** - Mechanismus nie gelesen. **Gelesen 2026-12-24:**
+      `loudutilities.lua` Z. 2795-2830 sammelt pro KI-Armee die `UnitList`-Eintraege ihrer Fraktion nach
+      `ScenarioInfo.CustomUnits[<Platz>][<Fraktion>]`. Beim Bauen waehlt `GetTemplateReplacement`
+      (`lua\AI\altaiutilities.lua` Z. 226-243): Zufallszahl 1-100, jeder Eintrag mit Chance >= Zahl ist moeglich,
+      einer davon zufaellig. Das gilt nur fuer Neubau, Aufstiege laufen ueber `UpgradesTo`. **Teilbefund
       2026-10-14:** `LOUD\gamedata.entpackt\lua\lua\loudutilities.lua` Z. 2670-2709 liest
       `lua\CustomUnits\*.lua` aus jedem **aktiven** Mod nach `ScenarioInfo.CustomUnits`;
       verwendet in `sim\Builder.lua` Z. 391-419 und `sim\FactoryBuilderManager.lua` Z. 657.
@@ -888,16 +925,24 @@ Warnungen und Fehler aus dem `LOUD.log`, Schritt für Schritt im Code zurückver
       der Mod ist aber in der Regel **nicht aktiv** → Blueprint nicht geladen.
       Noch zu bestätigen: Mod-Liste im Referenzlauf; knüpft `BuildingTemplates.lua` den
       Eintrag an eine Bedingung?
-- [ ] **R-02** `Template "T2Bomber" for "Aeon" is empty` → in `PlatoonTemplates\` und
-      `GlobalPlatoonTemplate.lua` suchen
+- [x] **R-02** `Template "T2Bomber" for "Aeon" is empty` → in `PlatoonTemplates\` und
+      `GlobalPlatoonTemplate.lua` suchen. **2027-01-01:** LOUD laesst die Aeon-Liste bewusst leer,
+      die Warnung ist harmlos (`15_LOG.md` R-02).
 - [ ] **R-03** `Error in file /lua/RuleInit.lua : Unknown exception` → `RuleInit.lua` lesen
-- [ ] **R-04** Lobby `Attempt to set attribute 'BadMap' on nil` → Traceback-Zeilen in
-      `ui\lobby\lobby.lua` nachschlagen
+- [x] **R-04** Lobby `Attempt to set attribute 'BadMap' on nil` → Traceback-Zeilen in
+      `ui\lobby\lobby.lua` nachschlagen. **2027-01-01, LOUD-Fehler, nicht unserer:** Die Host-Seite setzt
+      `gameInfo.PlayerOptions[FindSlotForID(data.SenderID)].BadMap` (`LOUD\gamedata.entpackt\lua\lua\ui\lobby\lobby.lua` Z. 4869-4872 im
+      Git-Stand) ohne zu pruefen, ob der Absender einen Spielerplatz hat. Meldet ein **Beobachter**, dass ihm die
+      Karte fehlt, ist der Eintrag `nil`. Die lokale Seite behandelt Beobachter getrennt (Z. 2548-2559).
+      Das `concatenate field '?'` passt zu Z. 2357 (`gameInfo.PlayerOptions[1].LEM[1]`). Nur Lobby, harmlos.
+      Zeilen aus dem Git-Stand, der Traceback stammt aus einer aelteren Fassung.
 - [ ] **R-05** `<Spieler> is trying to cheat!` - **sehr wahrscheinlich LOUD selbst:** drei
       `ConExecute('path_...')` in `gamemain.lua` Z. 161-163, Anzahl und Zeitpunkt passen
       (Nachtrag 2026-10-14 in `15_LOG.md`). Nicht PlayTest. Gegenprobe: eine Partie ohne
       PlayTest. Harmlos.
-- [ ] **R-06** `GetResource: Invalid name ""` → `GetResource` im Referenzcode suchen
+- [ ] **R-06** `GetResource: Invalid name ""` → `GetResource` im Referenzcode suchen.
+      **2027-01-01:** In Lua gibt es keine solche Funktion, die Meldung kommt aus der Engine. Bei naechster
+      Gelegenheit im Log die Zeilen davor ansehen (`15_LOG.md` R-06).
 
 ---
 
@@ -906,18 +951,19 @@ Warnungen und Fehler aus dem `LOUD.log`, Schritt für Schritt im Code zurückver
 **Erledigt.** Alle 1311 Einheiten sind erfasst, benannt und verifiziert.
 Restliche Kleinigkeiten:
 
-- [ ] **Zweck der `M`-Kennungen** `UAM0004` `UEM0006` `URM0004` `XSM0001` - kein
-      `UnitName`, keine bekannte Domaenenkennung.
+- [x] **Zweck der `M`-Kennungen** `UAM0004` `UEM0006` `URM0004` `XSM0001` - kein
+      `UnitName`, keine bekannte Domaenenkennung. **2027-01-01:** mittlere Mauerstuecke ("Medium Wall Section"), `units\README.md`.
 - [ ] **Herkunft der `B`- und `S`-Ergaenzungen im Basispaket** (`BAA0309` u. a.,
       `SEB1401` u. a.). Namen sind bekannt (Illuminate, Apotheosis ...), die Herkunft nicht.
 - [ ] **Einteilung "Inhaltspakete vs. Aenderungsmods"** in `units\ueberschreibungen.md`
       ist eine Deutung der Zahlen, keine Aussage der Modautoren.
 - [ ] **`XNO...` und `XNY...`** in `nomads-4-loud` - Domaenenkennung ungeklaert.
-- [ ] **Ohne Namenseintrag:** `SAB1312` `SRB1312` `ZZZ2220` `ZZZ2402` `ZZZ5301`.
-- [ ] Vier Einheiten ohne Namen klaeren: `UAM0004` `UEM0006` `URM0004` `XSM0001`
-      (die `M`-Kennungen im Basisspiel)
-- [ ] `SAB1312` und `SRB1312` in `UEF_trans_men` ohne Namenseintrag
-- [ ] `ZZZ2220` `ZZZ2402` `ZZZ5301` in BrewLAN_LOUD ohne Namen
+- [x] **Ohne Namenseintrag:** `SAB1312` `SRB1312` `ZZZ2220` `ZZZ2402` `ZZZ5301`. **2027-01-01:** SAB/SRB1312 mit
+      Beschreibung in T4MassExtractors; ZZZ sind unsichtbare BrewLAN-Hilfseinheiten ohne Namen. `units\README.md`.
+- [x] Vier Einheiten ohne Namen klaeren: `UAM0004` `UEM0006` `URM0004` `XSM0001`
+      (die `M`-Kennungen im Basisspiel) - Mauerstuecke, siehe oben.
+- [x] `SAB1312` und `SRB1312` in `UEF_trans_men` ohne Namenseintrag - siehe oben.
+- [x] `ZZZ2220` `ZZZ2402` `ZZZ5301` in BrewLAN_LOUD ohne Namen - Hilfseinheiten, siehe oben.
 `17_UNITLISTE.md` wird bei Gelegenheit um Namen und belegte Fraktionen ergänzt.
 Stand siehe dort in der Kopftabelle.
 
@@ -961,9 +1007,9 @@ Offene Fragen betreffen nur noch die Herkunft einzelner Einträge:
 Assets — **und die Dokumentation** (`usermods\doc.claude\`). Kein Ausschluss von
 Modinhalten, kein LFS. Details in `13_GIT.md` §5.
 
-- [ ] `test.txt` entfernen — erzeugt bei **jedem Spielstart zwei Warnungen** im `LOUD.log`
+- [x] `test.txt` entfernen (erledigt vom Nutzer, Commit 115b86a "deleted redme.md and test.txt") — erzeugt bei **jedem Spielstart zwei Warnungen** im `LOUD.log`
       (`Search path element ... is not a valid .zip file`), siehe `15_LOG.md` §4.2
-- [ ] `README.md` im Repo füllen — derzeit nur `"#Supcom-mods"`, sollte auf `doc.claude\`
+- [x] ~~`README.md` im Repo füllen~~ - vom Nutzer entfernt (Commit 115b86a), damit auch die zwei Warnungen weg. Bleibt so. — derzeit nur `"#Supcom-mods"`, sollte auf `doc.claude\`
       verweisen. Erzeugt ebenfalls zwei Warnungen pro Start; als Repo-README aber
       an dieser Stelle sinnvoll — funktional folgenlos.
 

@@ -609,4 +609,4 @@ Luftfahrzeuge je Fraktion, die `1401`-Gebaeude sind die Paragon-Gegenstuecke
 | **Summe** | | | | | | **425** |
 
 **120 davon werden von mindestens einem Mod ersetzt.** Vier Einheiten haben keinen Namen:
-`UAM0004` `UEM0006` `URM0004` `XSM0001` - Zweck ungeklaert.
+`UAM0004` `UEM0006` `URM0004` `XSM0001` - **"Medium Wall Section"** je Fraktion (geklaert 2027-01-01, `README.md`).

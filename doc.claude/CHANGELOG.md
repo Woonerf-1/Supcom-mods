@@ -53,6 +53,21 @@
   `mods\TacticalMissileUpgrades.md` 6.
 - **AirForceRebalance Orlok (SRA4212):** Die zweite Partikelkanone (`Laser`) hat jetzt eine Waffenklasse und feuert.
   Vorher bekam sie LOUDs Basisklasse und schoss nie. Ungetestet. `mods\AirForceRebalance.md` 6.3a.
+- **Nur Doku, aus dem LOUD-Code:** Log-Befund R-02 ist geklaert und harmlos (LOUD laesst Aeon-Vorlagen bewusst leer).
+  R-06 kommt aus der Engine, nicht aus Lua. Der `CustomUnits`-Mechanismus ist beschrieben. Zur Frage "Greifen Hooks auf
+  `Unit.lua`": `Class()` kopiert Methoden, ein Tausch im Hook von `Unit.lua` kommt trotzdem an.
+  `15_LOG.md`, `TODO.md` Modsystem.
+- **Nur Doku:** Log-Befund R-04 (Lobby `BadMap`) ist ein LOUD-Fehler bei Beobachtern ohne Karte, harmlos. Der TODO-Punkt
+  zur Thanatos-Todesanimation war veraltet, der Pfad war schon korrigiert.
+- **Nur Doku:** `/schook` ist im LOUD-Git-Stand leer und fuer uns ohne Belang (`02_MODSYSTEM.md` 3.3).
+- **Nur Doku, CustomAI:** Zielauswahl der Angriffsplanung nach dem LOUD-Git-Stand beschrieben (gewichtet nach Naehe,
+  alle 8 Minuten). Bei `BuilderType` ergaenzt: `'All'`, unbekannte Typen werden still verworfen, Prioritaet muss ueber 100
+  liegen. Drei veraltete TODO-Eintraege abgehakt. `mods\CustomAI_Stellschrauben.md`.
+- **Nur Doku, Einheitenliste:** `UAM0004` `UEM0006` `URM0004` `XSM0001` sind mittlere Mauerstuecke, `ZZZ*` sind unsichtbare
+  BrewLAN-Hilfseinheiten. `test.txt` und `README.md` im Repo waren schon entfernt. `units\README.md`.
+- **CustomAI Aeon-Airforce: erste Fabrik immer Luft** (`CustomAI\lua\AI\AIDefinitions.lua`): Kopien
+  `CDR Initial Small Map - Air` und `CDR Initial Threat Nearby - Air` lassen den ACU auf kleinen Karten und bei nahem
+  Feind gleich eine T1-Luftfabrik statt einer Landfabrik bauen. Ungetestet. Dazu drei erledigte Punkte am Kopiermechanismus abgehakt.
 - **TODO.md aufgeraeumt:** abgehakte Dringend-Punkte in die Mod-Abschnitte verschoben (neu: Bi-Men, "ohne Zuordnung").
 - **Getestet:** nein. Lua-Syntax und Blueprint geladen (lupa).
 

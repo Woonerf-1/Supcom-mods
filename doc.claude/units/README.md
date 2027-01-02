@@ -177,6 +177,17 @@ abgeglichen - 1311 Einheiten.
 **Offen:** neun Einheiten ohne Namenseintrag (`UAM0004` `UEM0006` `URM0004` `XSM0001`
 `SAB1312` `SRB1312` `ZZZ2220` `ZZZ2402` `ZZZ5301`).
 
+**Geklaert 2027-01-01:**
+- `UAM0004` `UEM0006` `URM0004` `XSM0001` sind je Fraktion ein **"Medium Wall Section"**, ein mittleres
+  Mauerstueck (`Description = '<LOC uab5101_desc>Medium Wall Section'` usw., `LOUD\gamedata.entpackt\units\units\UAM0004\UAM0004_unit.bp`
+  Z. 35; Seraphim `XSM0001` Z. 39). `M` steht also fuer ein Mauerteil, nicht fuer eine Domaene.
+- `SAB1312` Shielded Mass Extractor und `SRB1312` Cloakable Mass Extractor liegen jetzt in
+  `T4MassExtractors\units\` und haben eine `Description` (Z. 49). Es fehlt nur `UnitName`.
+- `ZZZ2220`, `ZZZ2402` und `ZZZ5301` (BrewLAN) sind **unsichtbare Hilfseinheiten**: `INVULNERABLE`,
+  `UNSELECTABLE`, `UNTARGETABLE`, `WALL`, `BENIGN`, Health 0 (`LOUD\gamedata.entpackt\brewlan_loud\mods\BrewLAN_LOUD\units\ZZZ2220\ZZZ2220_unit.bp` Z. 1-15).
+  `ZZZ2402` liegt im Ordner `LOUD\gamedata.entpackt\brewlan_loud\mods\BrewLAN_LOUD\units\SEB2402\`. Ein Name ist weder noetig noch vorgesehen.
+
+
 ## Abgrenzung
 
 - **Generierte Dateien** aus `../tools/Get-Units.ps1` liegen in

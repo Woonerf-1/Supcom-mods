@@ -320,6 +320,12 @@ Behoben am 2026-11-13:
 
 Nicht untersucht: `AddLights: No light emitter bones specified` (Warnung), `woohoo is trying to cheat`.
 
+### Testlauf 4 (Log eines Mitspielers, 13.11. 17:35, ausgewertet 2026-11-13)
+
+Ohne Aussagekraft fuer e849e23: dieselben Fehler mit denselben Zeilennummern wie Testlauf 3 (`xnl0001_script.lua(536)`,
+`(1289)`, `nomadsunits.lua(77)` - in e849e23 stehen dort andere Zeilen), Tarmacs und Partikel fehlen weiter, also
+auch altes `NomadsRoot.scd`. Der Mitspieler lief noch mit Stand c930e46. LoudDataPath weiter veraltet (Z. 24).
+
 ## 12. Korrekturen 2026-12-13 (Liste Paul, 8 Punkte)
 
 Details `CHANGELOG.md` (2026-12-13, Nomads). Stand:

@@ -184,6 +184,13 @@ C:\Program Files (x86)\Steam\steamapps\common\Supreme Commander Forged Alliance\
 Vermutung: Aeon-Platoon-Templates ohne zugeordnete Einheiten — vergleichbar mit R-01,
 aber auf Platoon- statt Bauebene.
 
+**Aus dem Code 2027-01-01 - geklaert, harmlos.** Die vier Vorlagen haben fuer Aeon bewusst eine
+leere Liste: `LOUD\gamedata.entpackt\lua\lua\AI\PlatoonTemplates\Loud_AI_Factory_Platoons.lua` Z. 202-213 (`T2Bomber`,
+`Aeon = {}`), ebenso `T2LandMobileTMD` (Z. 688), `T3LandMobileTMD` (Z. 902) und
+`T3MobileAntiNuke` (Z. 909). Aeon hat diese Einheiten im Grundspiel nicht. Ein Mod kann sie ueber
+`CustomUnits` fuellen. Tut das keiner, meldet `LOUD\gamedata.entpackt\lua\lua\sim\FactoryBuilderManager.lua` Z. 804 die
+Warnung und baut nichts. Kein Handlungsbedarf.
+
 ---
 
 ### 🔴 R-03 — `Error in file /lua/RuleInit.lua : Unknown exception`
@@ -208,6 +215,13 @@ Stack-Traceback nennt Zeile 4869, teils 4801 und 2357.
 C:\Program Files (x86)\Steam\steamapps\common\Supreme Commander Forged Alliance\LOUD\gamedata.entpackt\lua\lua\ui\lobby\lobby.lua
 ```
 Vermutung: ein Mitspieler hat eine Karte nicht.
+
+**Aus dem Code 2027-01-01:** Ja, aber genauer: ein **Beobachter** ohne die Karte. Der Host setzt
+`gameInfo.PlayerOptions[FindSlotForID(data.SenderID)].BadMap` (`LOUD\gamedata.entpackt\lua\lua\ui\lobby\lobby.lua` Z. 4869-4872,
+Git-Stand). Fuer einen Beobachter gibt es diesen Eintrag nicht, er ist `nil`. Die lokale Seite kennt
+den Fall und schreibt nach `gameInfo.Observers` (Z. 2548-2559), die Host-Seite nicht. Das
+`concatenate field '?'` passt zu Z. 2357 (`gameInfo.PlayerOptions[1].LEM[1]` ist `nil`). LOUD-Fehler,
+nur in der Lobby, harmlos.
 
 ---
 
@@ -262,6 +276,11 @@ Hotbuild-Laden). Anzahl und Zeitpunkt passen.
 C:\Program Files (x86)\Steam\steamapps\common\Supreme Commander Forged Alliance\LOUD\gamedata.entpackt\lua\lua\
 ```
 Leerer Ressourcenname deutet auf einen unvollständigen Blueprint- oder Templateeintrag.
+
+**Suche 2027-01-01:** Im ganzen LOUD-Baum (`LOUD\gamedata.entpackt\lua\lua\..\..\`, alle Pakete) gibt es **keine**
+Lua-Funktion `GetResource`; die einzigen Treffer sind `GetResourceConsumed`. Die Meldung kommt also
+aus der Engine. Welcher Aufruf sie ausloest (z. B. ein leerer Textur- oder Soundname), laesst sich
+aus dem Lua-Code nicht klaeren. Naechster Schritt: im Log die Zeilen **vor** der Meldung ansehen.
 
 ---
 
