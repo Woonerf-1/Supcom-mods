@@ -219,6 +219,141 @@
 - **Doku:** `mods\NavyRebalance.md` Abschnitt 3 und 6; `TODO.md`.
 - **Getestet:** nein. Basis-Emitter in `$SRC` nicht geprueft (kein Zugriff in dieser Sitzung).
 
+## 2026-12-13 - TA/SCTA entfernt (Dragun kein Interesse)
+
+- **Nach `_Altlasten`:** `FactionTemplate_TotalAnnihilation` (mod_info -> `.archiv`), `uebergabe\TA\CLAUDE.md`
+  (jetzt `_Altlasten\uebergabe_TA\`), `usermods\.gitignore` (nur `/SCTA-master/`).
+- **In den Papierkorb (Paul):** SCTA-Klon `source\repos\SCTA`, `usermods\SCTA-master`, Paket `OneDrive\CustomFactions_TA`.
+- **Doku:** `mods\FactionTemplates.md` (SCTA-Abschnitt durch Verweis ersetzt), `mods\CustomFactions.md`
+  (Designatoren), `uebergabe\CustomFactions-Guide.md`, `TODO.md`. `tools\Find-FafCalls.ps1`: `-Scta` jetzt Pflicht.
+- Custom Factions selbst enthaelt nichts TA-Spezifisches, unveraendert.
+
+## 2026-12-13 - CF: Fehler "T3PowerFacility" in FactionMap.lua Z. 209 behoben
+
+- **Ursache:** `T3PowerFacility` steht in LOUDs `lua/AI/AIBuilders/Loud_MAIN_base_templates.lua` (aus `lua.scd`,
+  ab Z. 3126) in `--[[ ... --]]`, ist also nicht definiert; die Modulumgebung wirft beim Zugriff einen Fehler.
+- **Fix:** Name aus der FillLayouts-Liste genommen; `FillLayouts` liest per `rawget`, fehlende Tabellen werden
+  uebersprungen. Alle anderen Namen (5 Hook-Dateien) gegen das Original geprueft: vorhanden.
+- CF neu gebaut (`1D44B007...3300`), nach usermods kopiert (Hash gleich), Uebergabe-Kopie gespiegelt, CF-Tests 15/15.
+
+## 2026-12-12 - Autoren, Beschreibungen, Einschalten; TA-Start als ARM getestet
+
+- **Test (Paul):** Skirmish als ARM startet mit dem SCTA-Commander.
+- **Autoren:** Custom Factions und Vorlagen Empty/StarCraft/W40K `Paul`, TA-Vorlage `Dragun101`.
+- **Mod-Manager:** Beschreibung von CF (821 -> 210 Zeichen) und TA (252 -> 162) gekuerzt; das Feld fasst 3 Zeilen,
+  laengerer Text ueberlappte "Sim Mod (Server-Side)" (`modmanager.lua` Z. 1245-1250). CF neu gebaut (`8DDCE272...365D`),
+  nach usermods kopiert 14:06 (Hash gleich).
+- **Doku:** Einschalten im Hauptmenue, kein Neustart noetig (Guide, READMEs, `mods\CustomFactions.md`).
+
+## 2026-12-12 - TA: Schadensarten TASpec/DGun; Liste fehlender FAF-Funktionen
+
+- **Korrektur:** LOUD kennt Ruestung `Commander` und Schadensart `Deathnuke` (`armordefinition.lua` Z. 30-56); meine
+  fruehere Aussage war falsch. Neu fuer SCTA sind nur `TASpec` und `DGun`.
+- **Neu:** `FactionTemplate_TotalAnnihilation\hook\lua\armordefinition.lua` - fuegt `TASpec`/`DGun` mit SCTAs Faktoren
+  den LOUD-Ruestungen hinzu, LOUD-Werte bleiben. Ohne Eintrag gaelte Faktor 1.0 (scfa-re `Unit::GetArmorMult`).
+  Geprueft 6/6 (auch doppelt angewendet ohne Dubletten).
+- **Neu:** `doc.claude\tools\Find-FafCalls.ps1` und Liste in `uebergabe\TA\CLAUDE.md`: SCTA ruft 0 fehlende
+  FAF-Engine-Funktionen, 68 FAF-Lua-Funktionen, 10 unbekannte auf; auf dem Commander-Pfad nur `ReportScore`.
+- **Engine-Thread:** Auftrag „Warnung statt Abbruch bei unbekannten Aufrufen (Known Classic / Known FAF / Unknown)“
+  an die Sitzung „Supcom exe/dll Reverse Engineering“ uebergeben (Paul).
+
+## 2026-12-12 - Doku: Anleitung Custom Factions + Vorlagen, TA-Briefing
+
+- **Neu:** `uebergabe\CustomFactions-Guide.md` (englisch, fuer Fraktions-Mod-Autoren: Teile, 5 Schritte, Felder,
+  Zuordnung der Einheiten, Hooks, Luecken, Pruefen) und `uebergabe\TA\CLAUDE.md` (englisch, Briefing fuer eine
+  andere Claude-Sitzung zum TA-Thema: Ziel/Zustaendigkeit, Pfade, Ablauf, Regeln, Stand, naechste Schritte, Fallen).
+- **Verweise:** READMEs von `FactionTemplate_Empty` und `_TotalAnnihilation`, `mods\CustomFactions.md`,
+  `mods\FactionTemplates.md`.
+
+## 2026-12-12 - TA-Template Version 3: Partiestart mit SCTA-Commander
+
+- **Was:** `FactionTemplate_TotalAnnihilation` mit `hookdir`: `hook\lua\factions.lua` (Sitzung/Sim) und
+  `hook\lua\system\Blueprints.lua` (laedt ARMCOM/CORCOM, deren Projektile und SCTA-Effekte aus `/mods/scta-master`,
+  SCTA bleibt inaktiv). README fuer Dragun (englisch). Nur der ACU, Rest SCTA (Paul).
+- **SCTA:** Klon `C:\Users\paulm\source\repos\SCTA` (Zweig `loud`), Kopie `LOUD\usermods\SCTA-master`; neu
+  `usermods\.gitignore` mit `/SCTA-master/` (nicht unser Inhalt).
+- **CustomFactions.scd:** korrigierte Fassung (`FA89A547...F9B2`) nach usermods kopiert.
+- **Geprueft:** LuaPlus uebersetzt alle Dateien. **Partiestart ungetestet.**
+
+## 2026-12-12 - FactionTemplate_Empty neu; FactionTemplate_TotalAnnihilation aus SCTA
+
+- **Neu:** `FactionTemplate_Empty` - generische Vorlage mit einer Platzhalter-Fraktion, allen Feldern als
+  `<Platzhalter>` mit Kommentar, README mit Anleitung, graue Icons.
+- **TA (Version 2):** Eintraege ARM/CORE aus SCTA (github.com/Dragun123/SCTA) uebernommen: Namen, `FactionInUnitBp`,
+  `InitialUnit`, Farben, Skin, Ladebildschirm, Untaetig-Symbole (+ GATE fuer LOUD). Keine SCTA-Datei kopiert (keine
+  Lizenz, TA-Material); Icons von SCTA nur, wenn es als `usermods\SCTA-master` installiert ist.
+- **Geprueft:** LuaPlus 19/19 (TA mit/ohne SCTA, Empty). Lobby ungetestet.
+- **Doku:** `mods\FactionTemplates.md` (Abschnitt SCTA mit Mapping und Port-Einschaetzung).
+
+## 2026-12-12 - Custom Factions: Kommentare im Archiv englisch
+
+- **Was:** 94 Kommentarzeilen in 16 Dateien (FactionMap, alle Spiel-Hooks) ins Englische, passend zu den alten
+  CF-Dateien und den Log-Texten. Version bleibt 9.
+- **Beleg Code unveraendert:** Zeilenzahl je Datei gleich; bei jeder geaenderten Zeile ist der Teil vor `--`
+  identisch (94/94); Pruefskripte Mapping 27/27, Hooks 20/20; SupComNet-Tests 15/15.
+- **Ausgeliefert:** `LOUD\usermods\CustomFactions.scd` SHA256 `46A99566...251B`. Darin steht in
+  `hook\lua\EffectUtilities.lua` Z. 5 noch ein falsch eingesetzter Kommentarsatz (aus der Ersetzungstabelle fuer
+  hotbuild); in der Quelle korrigiert, neu gebaut (`FA89A547...F9B2`), **Kopie nach usermods ausstehend** - um
+  12:13 lief eine Partie (SupremeCommander64). Nur Kommentar, kein Codeunterschied.
+- **Uebergabe-Ordner:** gespiegelt, gleich mit der Quelle.
+
+## 2026-12-12 - Custom Factions Version 9: alle Uebergabe-Hooks eingebaut
+
+- **Was:** `LOUD\usermods\CustomFactions.scd` neu (SHA256 `9C11B7AB...7968`). Neu im Archiv: Hooks fuer Tarmacs,
+  Sprueche (UI und KI), Adjacency-Strahl, Erzeugen-Dialog, Vorab-Bau, KI-Bauvorlagen, fuenf KI-Layout-Dateien,
+  `IsFactionCat`. Alle lesen ueber die Mapping-Liste; gemeinsame Regeln als `FactionMap.TauntBlocks`/`FillLayouts`
+  (vorher doppelt in zwei Hooks). `EffectUtilities`-Vollkopie gegen LOUD 06.12. abgeglichen (unveraendert).
+- **Sauberkeit:** Archiv ohne fraktionsspezifische Inhalte (Beispiel-Kommentar und alter README-Verweis entfernt);
+  Vorlagen vollstaendig (Felder, Tooltips, KI-Namen, Icons, eindeutige Kennungen).
+- **Geprueft:** Original-LuaPlus uebersetzt alles; Mapping 27/27; verkettete Hooks 20/20; SupComNet-Tests 15/15
+  (Version auf 9). **Im Spiel ungetestet.**
+- **Doku:** `mods\CustomFactions.md` 1, 5.1, 6; `uebergabe\CustomFactions\README.md` (Hinweis: eingebaut, nur Kopie).
+
+## 2026-12-12 - Custom Factions Version 8 ausgeliefert
+
+- **Was:** `LOUD\usermods\CustomFactions.scd` neu (SHA256 `6352FCA2...026F`), gebaut aus
+  `C:\Users\paulm\source\repos\SupComNet\tools\CustomFactions\inhalt\`: Mapping-Liste `lua\FactionMap.lua`, erste
+  Spiel-Hooks `hook\lua\ui\game\construction.lua` und `hook\lua\hotbuild\hotbuild.lua`, `hookdir = '/hook'`,
+  `Reset()` der Liste in `CustomFactions.Refresh`, Version 8.
+- **Abgleich:** Vollkopien von `OnSelection` und `buildActionTemplate` gegen LOUD 06.12.2026; zwei LOUD-Aenderungen
+  nachgezogen (auch in `uebergabe\CustomFactions\hook\...`).
+- **Geprueft:** Original-LuaPlus laedt alle geaenderten Dateien; Mapping-Regeln 27/27; SupComNet
+  `CustomFactions`-Tests 15/15 (Versionspruefung in `CustomFactionsOrderTests.cs` auf 8 gesetzt).
+- **Im Spiel:** ungetestet. Doku `mods\CustomFactions.md` 1, 6.
+
+## 2026-12-12 - Custom Factions: Mapping-Liste fuer Kennbuchstaben (Vorschlag)
+
+- **Neu:** `uebergabe\CustomFactions\lua\FactionMap.lua` - eine Liste je Fraktion (Unit-Name, Kategorie,
+  Designator, `IdLetters`, Bau-/Hotbuild-Praefixe, Upgrade-Icon-Ordner, BlackOps-Suffix). Standardfraktionen mit
+  LOUD-Werten, Zusatzfraktionen ueber Felder im Fraktionseintrag; Unit-IDs werden zuerst ueber `General.FactionName`
+  aufgeloest, fuer LOUD-Einheiten bleibt das Ergebnis wie in LOUD.
+- **Umgestellt:** `uebergabe\CustomFactions\hook\lua\ui\game\construction.lua` (ConvertID, neu
+  `GetEnhancementPrefix`/`GetEnhancementTextures`), `uebergabe\CustomFactions\hook\lua\hotbuild\hotbuild.lua` (ConvertID).
+- **Felder:** `Nomads\lua\NomadsFaction.lua` `IdLetters = {'n'}`, `EnhancementIconDir = ''`; die drei
+  FactionTemplate-Mods `FactionInUnitBp` und `Category` je Fraktion.
+- **Doku:** `mods\CustomFactions.md` 2.4, 3, 5.1, 6; `uebergabe\CustomFactions\README.md` 1a.
+- **Getestet:** nein (kein Lua-Syntaxpruefer vorhanden; Nomads-Feldzusatz wirkt erst mit der Mapping-Liste).
+
+## 2026-12-12 - Custom Factions: Doku, Schnittstelle, vollstaendiger Stellenkatalog
+
+- **Neu:** `mods\CustomFactions.md` - Inhalt von `CustomFactions.scd` V7, Mod-Vertrag (mod_info, Hook-Dateien,
+  Fraktionsfelder mit Stufe Lobby/spielbar/optional), Blueprint-Konventionen, Stellenkatalog aller 17
+  `gamedata`-Archive (Nicht-KI 20 Stellen, mitgelieferte Mods, KI nach Mechanik, Kampagne, Engine),
+  Kennbuchstaben und Obergrenzen.
+- **Gekuerzt:** `mods\FactionTemplates.md` Abschnitt Vollstaendigkeit verweist nur noch dorthin.
+- **Getestet:** entfaellt (Doku).
+
+## 2026-12-12 - Fraktions-Vorlage Total Annihilation: neu; Vollstaendigkeitspruefung
+
+- **Was:** neuer Mod `FactionTemplate_TotalAnnihilation` (Arm, Core), Aufbau wie StarCraft/W40K, nur Lobby.
+  Eigene Platzhalter-Icons (Kreis mit Buchstabe), keine Original-Logos.
+- **Fix:** `FactionTemplate_W40K` Eldar `CampaignFileDesignator` `'E'` -> `'L'` (`'E'` ist UEF; ueberschrieb
+  `FactionDesToKey['E']`, das LOUD derzeit nirgends liest).
+- **Pruefung:** Stellen, die Fraktionseintraege lesen oder 4 Fraktionen fest kennen, in `mods\FactionTemplates.md`
+  Abschnitt "Vollstaendigkeit". Befund: die Hooks aus `uebergabe\CustomFactions\` liegen nicht in
+  `CustomFactions.scd`.
+- **Getestet:** nein.
+
 ## 2026-11-13 - Nomads: vier Fehler aus Testlauf 3 behoben
 
 - **Quelle:** LOUD.log eines Mitspielers (13.11. 11:19); Auswertung `mods\Nomads.md` Abschnitt 11, Testlauf 3.

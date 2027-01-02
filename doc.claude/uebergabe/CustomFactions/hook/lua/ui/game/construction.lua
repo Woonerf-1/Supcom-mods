@@ -1,10 +1,10 @@
--- Custom Factions: fraktionsneutrale Umrechnung von Bauvorlagen.
--- Hook auf /lua/ui/game/construction.lua (Spiel-UI). Ersetzt OnSelection durch LOUDs Fassung
--- (LOUD lua.scd, lua/ui/game/construction.lua Z. 3005-3351, Stand 2026-10-22) mit EINER Aenderung:
--- die Praefix-Tabelle in ConvertID wird um alle Fraktionen mit Feld 'BuildingPrefixes' im
--- Fraktionseintrag (factions.lua) ergaenzt; eine Fraktion ohne Praefixe liefert 'nicht umrechenbar'
--- statt eines Lua-Fehlers. Bei LOUD-Updates gegen das Original abgleichen.
--- Der Hook laeuft in der Umgebung von construction.lua und nutzt deren Locals.
+-- Custom Factions: faction-neutral conversion of build templates.
+-- Hook on /lua/ui/game/construction.lua (game UI). Replaces OnSelection by LOUD's version
+-- (LOUD lua.scd, lua/ui/game/construction.lua line 3005-3351, checked against 2026-12-06) with ONE change:
+-- the prefixes in ConvertID come from the mapping list (lua\FactionMap.lua); a faction without
+-- prefixes gives 'not convertible' instead of a Lua error. Compare with the original after every LOUD update.
+-- At the end: GetEnhancementPrefix / GetEnhancementTextures through the mapping list (upgrade icons).
+-- The engine compiles the original and its hooks as one chunk, so the hook uses the locals of construction.lua.
 
 function OnSelection(buildableCategories, selection, isOldSelection)
 
@@ -131,7 +131,7 @@ function OnSelection(buildableCategories, selection, isOldSelection)
 
         -- turn on enhancement tab if it has enhancement and all same unit
 		-- this permits multiple units to enhance at once
-		if selection[1]:GetBlueprint().Enhancements and allSameUnit then
+		if allSameUnit and selection[1]:GetBlueprint().Enhancements then
 
             controls.enhancementTab:Enable()
 
@@ -191,27 +191,17 @@ function OnSelection(buildableCategories, selection, isOldSelection)
 
 				local function ConvertID(BPID)
 
-					local prefixes = {
-                        ["AEON"] = {"uab","xab","dab","bab","sab"},
-                        ["UEF"] = {"ueb","xeb","deb","beb","seb"},
-						["CYBRAN"] = {"urb","xrb","drb","brb","srb"},
-						["SERAPHIM"] = {"xsb","usb","dsb","bsb","ssb"},
-					}
+					-- Custom Factions: prefixes from the mapping list (FactionMap: LOUD's values for the four
+					-- LOUD factions, field BuildingPrefixes for others). A faction without prefixes -> not
+					-- convertible instead of a Lua error.
+					local fm = import('/mods/customfactions/lua/factionmap.lua').ByUnitName(currentFaction)
+					local prefixes = fm and fm.BuildingPrefixes
 
-					-- Custom Factions: Praefixe weiterer Fraktionen aus factions.lua (Feld BuildingPrefixes)
-					for _, fdata in import('/lua/factions.lua').Factions do
-						local fkey = string.upper(fdata.Category or fdata.Key or '')
-						if fdata.BuildingPrefixes and not prefixes[fkey] then
-							prefixes[fkey] = fdata.BuildingPrefixes
-						end
-					end
-
-					-- Custom Factions: Fraktion ohne Praefixe -> nicht umrechenbar statt Lua-Fehler
-					if not prefixes[string.upper(currentFaction)] then
+					if not prefixes or table.getn(prefixes) == 0 then
 						return false
 					end
 
-					for i, prefix in prefixes[string.upper(currentFaction)] do
+					for i, prefix in prefixes do
 
 						if table.find(buildableUnits, string.gsub(BPID, "(%a+)(%d+)", prefix .. "%2")) then
 
@@ -367,3 +357,88 @@ function OnSelection(buildableCategories, selection, isOldSelection)
 
 end
 
+-- ====================================================================================================================
+-- Custom Factions: upgrade icons through the mapping list (lua\FactionMap.lua).
+-- LOUD (construction.lua line 505-644, 2026-12-06) takes the faction from the 2nd character of the unit id
+-- (a/e/r/s -> icon folder and BlackOps suffix A/U/C/S). Here folder and suffix come from FactionMap.ForUnitId:
+-- the same result for every unit of the four LOUD factions, for additional factions their EnhancementIconDir and
+-- IconSuffix (whatever the id letter). Otherwise word for word LOUD. Compare with the original after every LOUD update.
+-- ====================================================================================================================
+
+-- module function, not local: construction.lua already has many top-level locals (Lua 5.0: at most 200)
+function CF_EnhancementFaction(unitID)
+    local e = import('/mods/customfactions/lua/factionmap.lua').ForUnitId(unitID)
+    if e then
+        return e.EnhancementIconDir or '', e.IconSuffix
+    end
+    return '', nil
+end
+
+function GetEnhancementPrefix(unitID, iconID)
+
+    local factionPrefix, suffix = CF_EnhancementFaction(unitID)
+
+    local prefix = '/game/' .. factionPrefix .. iconID
+
+	local EXunitID = unitID
+
+	if BlackopsIcons.EXUpgradeIconTableOverwrites(EXunitID) and DiskGetFileInfo(BlackopsIcons.EXUpgradeIconTableOverwrites(EXunitID)..iconID..'_btn_up.dds') then
+
+		prefix = BlackopsIcons.EXUpgradeIconTableOverwrites(EXunitID)..iconID
+
+	elseif suffix and BlackopsIcons.EXUpgradeIconTableScan(iconID..suffix) then
+
+		prefix = BlackopsIcons.EXUpgradeIconTableScan(iconID..suffix)..iconID
+
+	elseif DiskGetFileInfo('/textures/ui/common'..prefix..'_btn_up.dds') then
+
+		prefix = '/textures/ui/common'..prefix
+
+	else
+
+		if not BlackopsIcons.EXNoIconLogSpamControl[string.upper(iconID)] then
+			WARN('Blackops Icon Mod: Upgrade Icon Not Found ENHANCEMENT PREFIX - '..iconID.." prefix "..repr(prefix) )
+			BlackopsIcons.EXNoIconLogSpamControl[string.upper(iconID)] = iconID
+		end
+
+	end
+
+    return prefix
+end
+
+function GetEnhancementTextures(unitID, iconID)
+
+    local factionPrefix, suffix = CF_EnhancementFaction(unitID)
+
+    local prefix = '/game/' .. factionPrefix .. iconID
+
+	local EXunitID = unitID
+
+	if BlackopsIcons.EXUpgradeIconTableOverwrites(EXunitID) and DiskGetFileInfo(BlackopsIcons.EXUpgradeIconTableOverwrites(EXunitID)..iconID..'_btn_up.dds') then
+
+		prefix = BlackopsIcons.EXUpgradeIconTableOverwrites(EXunitID)..iconID
+
+		return prefix..'_btn_up.dds', prefix..'_btn_down.dds', prefix..'_btn_over.dds', prefix..'_btn_up.dds', prefix..'_btn_sel.dds'
+
+	elseif suffix and BlackopsIcons.EXUpgradeIconTableScan(iconID..suffix) then
+
+		prefix = BlackopsIcons.EXUpgradeIconTableScan(iconID..suffix)..iconID
+
+		return prefix..'_btn_up.dds', prefix..'_btn_down.dds', prefix..'_btn_over.dds',	prefix..'_btn_up.dds', prefix..'_btn_sel.dds'
+
+	elseif DiskGetFileInfo('/textures/ui/common'..prefix..'_btn_up.dds') then
+
+		return UIUtil.UIFile(prefix..'_btn_up.dds'),UIUtil.UIFile(prefix..'_btn_down.dds'),UIUtil.UIFile(prefix..'_btn_over.dds'),UIUtil.UIFile(prefix..'_btn_up.dds'),UIUtil.UIFile(prefix..'_btn_sel.dds')
+
+	else
+
+		if not BlackopsIcons.EXNoIconLogSpamControl[string.upper(iconID)] then
+			WARN('Blackops Icon Mod: Upgrade Icon Not Found ENHANCEMENT TEXTURE - '..iconID)
+			BlackopsIcons.EXNoIconLogSpamControl[string.upper(iconID)] = iconID
+		end
+
+		return UIUtil.UIFile(prefix..'_btn_up.dds'),UIUtil.UIFile(prefix..'_btn_down.dds'),UIUtil.UIFile(prefix..'_btn_over.dds'),UIUtil.UIFile(prefix..'_btn_up.dds'),UIUtil.UIFile(prefix..'_btn_sel.dds')
+
+	end
+
+end

@@ -226,6 +226,21 @@ auch auf origin/main) bleibt es, bis die Historie bereinigt wird.
 
 ---
 
+## FactionTemplate_TotalAnnihilation und TA-Uebergabe (2026-12-13)
+
+| Was | kam aus | Grund |
+|---|---|---|
+| ganzer Ordner `FactionTemplate_TotalAnnihilation\` (uid `BA3373F2-8A7B-49CF-9F2C-FF9DD18E74CF`) | `usermods\` | Vorlage ARM/CORE fuer Dragun (SCTA-Commander, Schadensarten `TASpec`/`DGun`). Dragun hatte kein Interesse; Paul: weg |
+| `mod_info.lua` -> `mod_info.lua.archiv` | dort | Mod-Manager (siehe Regel oben) |
+| `uebergabe_TA\CLAUDE.md` | `doc.claude\uebergabe\TA\` | englisches Briefing fuer die SCTA-Portierung samt Liste fehlender FAF-Funktionen |
+| `uebergabe_TA\gitignore.SCTA` | `usermods\.gitignore` | enthielt nur `/SCTA-master/` |
+
+Ohne Ablage geloescht (Windows-Papierkorb, Paul "komplett weg"): SCTA-Klon `C:\Users\paulm\source\repos\SCTA`,
+SCTA-Kopie `usermods\SCTA-master` (fremder Inhalt, nie im Repo), Uebergabepaket `OneDrive\CustomFactions_TA`.
+Die Vorlage verweist auf `/mods/scta-master` und laeuft ohne SCTA nur mit Platzhalter-Icons und ohne Commander.
+
+---
+
 ## NOMADS-try_b4_ur_BI (2026-10-22)
 
 | Was | kam aus | Grund |

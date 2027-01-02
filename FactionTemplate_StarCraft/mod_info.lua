@@ -6,7 +6,7 @@
 name        = "Faction Template: StarCraft"
 version     = 1
 description = "Template for Custom Factions: makes Zerg, Protoss, Terran selectable in the lobby. Icons and names only, not playable."
-author      = ""
+author      = "Paul"
 copyright   = ""
 icon        = "/mods/factiontemplate_starcraft/mod_icon.png"
 uid         = "E7112B35-0BDF-43D0-BA05-EB93CAD3F050"

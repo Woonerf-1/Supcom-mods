@@ -1,0 +1,55 @@
+UnitBlueprint 
+{
+	Merge = true,
+	BlueprintId="eal0001",
+	
+	Weapon = 
+	{
+		 --Target Painter--
+		{
+			TargetPriorities =
+			{
+				'SPECIALHIGHPRI',
+				'MOBILE',
+				'STRUCTURE DEFENSE',
+			},
+			TargetRestrictDisallow = 'UNTARGETABLE,SATELLITE,uea0101,sea0201,uea0302,uaa0101,uaa0302,ura0101,sra0201,ura0302,xsa0101,ssa0201,xsa0302',
+		},
+		--Gun--
+		{
+			TargetPriorities = 
+			{
+				'SPECIALHIGHPRI',
+				'MOBILE',
+				'DEFENSE',
+			},
+			TargetRestrictDisallow = 'UNTARGETABLE,SATELLITE,WALL,uea0101,sea0201,uea0302,uaa0101,uaa0302,ura0101,sra0201,ura0302,xsa0101,ssa0201,xsa0302',
+		},
+		--Overcharge--
+		{ },
+		--DeathNuke--
+		{ },
+		--ChronoDampenerEX1--
+		{ },
+		--ChronoDampenerEX2--
+		{ },
+		--TorpedoLauncherT2--
+		{ },
+		--TorpedoLauncherT3--
+		{ },
+		--TorpedoLauncherT4--
+		{ },
+		--ArtyPackT2--
+		{ },
+		--ArtyPackT3--
+		{ },
+		--ArtyPackT4--
+		{ },
+		--LaserT2--
+		{ },
+		--LaserT3--
+		{ },
+		--LaserT4--
+		{ },
+	},
+}

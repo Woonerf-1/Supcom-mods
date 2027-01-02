@@ -1,8 +1,8 @@
--- Custom Factions: Adjacency-Strahl je Fraktion. Siehe README.md (Abschnitt Adjacency-Strahl).
--- LOUDs CreateAdjacencyBeams (lua.scd, lua/EffectUtilities.lua Z. 1559-1608, Stand 2026-10-22) wortgleich; einzige
--- Aenderung: Fraktionen ausser Aeon/UEF nehmen den Strahl aus dem Feld AdjacencyBeam ihres Fraktionseintrags
--- (Abgleich ueber FactionInUnitBp = General.FactionName), Cybran und Fraktionen ohne Feld behalten LOUDs Vorgabe.
--- Bei LOUD-Updates gegen das Original abgleichen.
+-- Custom Factions: adjacency beam per faction.
+-- LOUD's CreateAdjacencyBeams (lua.scd, lua/EffectUtilities.lua from line 1559, checked against 2026-12-06)
+-- word for word; the only change: additional factions take the beam from the field AdjacencyBeam of their entry
+-- (found through the mapping list, General.FactionName); Cybran and factions without the field keep LOUD's default.
+-- Compare with the original after every LOUD update.
 function CreateAdjacencyBeams( unit, adjacentUnit, BeamBagInfo )
 
 	local LOUDINSERT = LOUDINSERT
@@ -33,12 +33,10 @@ function CreateAdjacencyBeams( unit, adjacentUnit, BeamBagInfo )
 
     else
 
-        -- Custom Factions: Strahl aus dem Fraktionseintrag (Feld AdjacencyBeam), sonst LOUDs Cybran-Vorgabe
-        for _, f in import('/lua/factions.lua').Factions do
-            if f.FactionInUnitBp == faction and f.AdjacencyBeam then
-                beamEffect = f.AdjacencyBeam
-                break
-            end
+        -- Custom Factions: beam from the faction entry (field AdjacencyBeam), else LOUD's Cybran default
+        local e = import('/mods/customfactions/lua/factionmap.lua').ByUnitName(faction)
+        if e and not e.Standard and e.Entry.AdjacencyBeam then
+            beamEffect = e.Entry.AdjacencyBeam
         end
 
     end    

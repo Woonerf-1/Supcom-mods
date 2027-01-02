@@ -55,6 +55,12 @@ Faction = {
     -- construction.lua/ConvertID). Wert aus nomads-4-loud\shadow\lua\ui\game\construction.lua.
     BuildingPrefixes = { 'xna', 'xnb', 'xnc', 'xnl', 'xno', 'xns', 'xny', 'znb' },
 
+    -- Mapping-Liste (Custom Factions lua\FactionMap.lua, doc.claude\mods\CustomFactions.md Abschnitt 5):
+    -- Kennbuchstabe der Unit-IDs (xNb0101) und Upgrade-Icons direkt unter /game/ (NomadsRoot.scd
+    -- textures\ui\common\game\*_btn_*.dds, kein Unterordner).
+    IdLetters = { 'n' },
+    EnhancementIconDir = '',
+
     -- Die folgenden Felder liest LOUD selbst nicht; ausgewertet werden sie von den fraktionsneutralen Hooks in
     -- Custom Factions (doc.claude\uebergabe\CustomFactions\README.md, Abschnitt Felder).
 

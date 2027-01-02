@@ -6,7 +6,7 @@
 name        = "Faction Template: Warhammer 40K"
 version     = 1
 description = "Template for Custom Factions: makes Imperium, Orks, Eldar, Necrons, Tyranids, Chaos selectable in the lobby. Icons and names only, not playable."
-author      = ""
+author      = "Paul"
 copyright   = ""
 icon        = "/mods/factiontemplate_w40k/mod_icon.png"
 uid         = "468E37CB-22BA-4199-BCDF-0EB47AC4CA8B"

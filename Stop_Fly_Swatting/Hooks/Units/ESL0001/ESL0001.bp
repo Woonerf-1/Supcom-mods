@@ -1,0 +1,79 @@
+UnitBlueprint
+{
+	Merge = true,
+	BlueprintId="esl0001",
+	
+	Weapon = 
+		{
+		-- Target Designator--
+			{
+				TargetPriorities =
+				{
+					'SPECIALHIGHPRI',
+					'MOBILE',
+					'STRUCTURE DEFENSE',
+				},
+			TargetRestrictDisallow = 'UNTARGETABLE,SATELLITE,uea0101,sea0201,uea0302,uaa0101,uaa0302,ura0101,sra0201,ura0302,xsa0101,ssa0201,xsa0302',
+			},
+			--Gun--
+			{
+			TargetPriorities =
+				{
+					'SPECIALHIGHPRI',
+					'MOBILE',
+					'STRUCTURE DEFENSE',
+				},
+			TargetRestrictDisallow = 'UNTARGETABLE,SATELLITE,uea0101,sea0201,uea0302,uaa0101,uaa0302,ura0101,sra0201,ura0302,xsa0101,ssa0201,xsa0302',
+			},
+			--Overcharge--
+			{ },
+			--Deathnuke--
+			{ },
+			--Torp Launcher T2--
+			{ },
+			--Torp Launcher T3--
+			{ },
+			--Torp Launcher T4--
+			{ },
+			--Storm Cannon T2
+			{ },
+			--Storm Cannon T3--
+			{ },
+			--Storm Cannon T4--
+			{ },
+			--Gattling Cannon T2--
+			{
+				TargetPriorities =
+				{
+					'SPECIALHIGHPRI',
+					'MOBILE',
+					'STRUCTURE DEFENSE',
+				},
+			TargetRestrictDisallow = 'UNTARGETABLE,SATELLITE,uea0101,sea0201,uea0302,uaa0101,uaa0302,ura0101,sra0201,ura0302,xsa0101,ssa0201,xsa0302',
+			},
+			--Gattling Cannon T3--
+			{
+			TargetPriorities =
+				{
+					'SPECIALHIGHPRI',
+					'MOBILE',
+					'STRUCTURE DEFENSE',
+				},
+			TargetRestrictDisallow = 'UNTARGETABLE,SATELLITE,uea0101,sea0201,uea0302,uaa0101,uaa0302,ura0101,sra0201,ura0302,xsa0101,ssa0201,xsa0302',
+			},
+			--Gattling Cannon T4--
+			{
+			TargetPriorities =
+				{
+					'SPECIALHIGHPRI',
+					'MOBILE',
+					'STRUCTURE DEFENSE',
+				},
+			TargetRestrictDisallow = 'UNTARGETABLE,SATELLITE,uea0101,sea0201,uea0302,uaa0101,uaa0302,ura0101,sra0201,ura0302,xsa0101,ssa0201,xsa0302',
+			},
+			--AA 1--
+			{ },
+			--AA 2-
+			{ },
+		},
+}

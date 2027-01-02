@@ -1,0 +1,77 @@
+UnitBlueprint
+{
+	Merge = true,
+	BlueprintId="eel0001",
+	
+	Weapon =
+	{
+		--Target Desingator--
+		{
+			 TargetPriorities =
+				{
+					'SPECIALHIGHPRI',
+					'MOBILE',
+					'STRUCTURE DEFENSE',
+				},
+			TargetRestrictDisallow = 'UNTARGETABLE,SATELLITE,uea0101,sea0201,uea0302,uaa0101,uaa0302,ura0101,sra0201,ura0302,xsa0101,ssa0201,xsa0302',
+		},
+		--Gun--
+		{
+			TargetPriorities = 
+				{
+					'SPECIALHIGHPRI',
+					'MOBILE',
+					'DEFENSE',
+				},
+			TargetRestrictDisallow = 'UNTARGETABLE,SATELLITE,WALL,uea0101,sea0201,uea0302,uaa0101,uaa0302,ura0101,sra0201,ura0302,xsa0101,ssa0201,xsa0302',
+		},
+		--Overcharge--
+		{ },
+		--Deathnuke--
+		{ },
+		--Flamethrower T2--
+		{ },
+		--Flamethrower T3--
+		{ },
+		--TorpedoLauncher T2--
+		{ },
+		--TorpedoLauncher T3--
+		{ },
+		--TorpedoLauncher T4--
+		{ },
+		--AntiMatterCannon T2--
+		{ },
+		--AntimaterCannon T3--
+		{ },
+		--AntiMatterCannon T4--
+		{ },
+		--Gatling Gun T2--
+		{
+			TargetPriorities = 
+			{
+				'SPECIALHIGHPRI',
+				'MOBILE',
+				'STRUCTURE DEFENSE',
+			},
+				TargetRestrictDisallow = 'UNTARGETABLE,SATELLITE,uea0101,sea0201,uea0302,uaa0101,uaa0302,ura0101,sra0201,ura0302,xsa0101,ssa0201,xsa0302',
+		},
+		--Gatling Gun T3--
+		{ },
+		--Gatling Gun T4--
+		{ },
+		--Tactical Missile T2--
+		{ },
+		--Billy Nuke--
+		{ },
+		--Right AA Lance--
+		{ },
+		--Left AA Lance--
+		{ },
+		--Cluster Missiles--
+		{ },
+		--Spearhead Launcher--
+		{ },
+		--Mega Cluster Missile--
+		{ }, 
+	},
+}

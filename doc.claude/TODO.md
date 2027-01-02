@@ -145,8 +145,20 @@ muss diese Einheiten erst erforschen.
 
 ### FactionTemplates (`mods\FactionTemplates.md`)
 
-- [ ] **Lobby-Test:** erscheinen die 8 Vorlagen-Fraktionen mit Icon und Tooltip? Zeigt die Lobby PNG statt DDS?
-      Ungeprueft.
+- [ ] **Lobby-Test:** erscheinen die 10 Vorlagen-Fraktionen (Empty 1, StarCraft 3, W40K 6) mit
+      Icon und Tooltip? Zeigt die Lobby PNG statt DDS? Ungeprueft.
+- [x] ~~Custom Factions: Spiel-Hooks fehlen~~ - erledigt 12.12. mit Version 9 (alle Uebergabe-Hooks).
+- [ ] **Custom Factions, weitere Stellen ohne Hook:** B8-B19 und `brain.FactionName` (`mods\CustomFactions.md` 4, 6).
+- [x] ~~TA weiter (CORE, Kampf)~~ - entfallen 13.12.: TA-Vorlage und SCTA entfernt (Dragun kein Interesse).
+- [ ] **Custom Factions V9 im Spiel pruefen** (ausgeliefert 12.12., alle Uebergabe-Hooks): Partie mit Nomads und
+      KI-Nomads. Checkliste `mods\CustomFactions.md` 6.
+- [ ] **CF-Quelle aufraeumen** (Paul 12.12. "bei Gelegenheit"): Quelle liegt im ruhenden SupComNet-Repo,
+      Uebergabe-Ordner doppelt Teile davon.
+- [ ] **Custom Factions, ungeprueft** (`mods\CustomFactions.md` Abschnitt 6): `UIUtil.UIFile(nil)` bei fehlendem
+      `Icon`/`VeteranIcon`; Rueckfall `NONE` in `missiontext.lua`; ParagonGame und `SpawnWaveThread` fuer Index > 4;
+      laeuft `LaunchUpgradeThread` auch fuer menschliche Armeen.
+- [ ] **SupremeScoreBoard** zeigt fuer Index 5 immer das Nomads-Icon und bricht ab Index 6 ab
+      (`mods\CustomFactions.md` 4 C) - melden oder per CF umleiten, Entscheidung Paul.
 
 ### NavyRebalance (`mods\NavyRebalance.md`)
 

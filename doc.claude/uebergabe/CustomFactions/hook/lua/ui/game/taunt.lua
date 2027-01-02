@@ -1,23 +1,16 @@
--- Custom Factions: Sprueche der Fraktionen ab Index 5. Siehe README.md (Abschnitt Sprueche).
--- taunts ist in LOUDs taunt.lua lokal (Z. 8); Aufloesung ueber taunts[nummer] (Z. 81, 100, 114).
--- Gleiche Nummernregel wie hook\lua\AI\sorianutilities.lua - beide Stellen nur gemeinsam aendern.
+-- Custom Factions: taunts of additional factions.
+-- taunts is local in LOUD's taunt.lua (line 8); looked up as taunts[number] (line 81, 100, 114).
+-- Numbers from FactionMap.TauntBlocks (same rule as hook\lua\AI\sorianutilities.lua).
 do
-    -- Nummern: LOUD belegt 1-64 (lua/ui/game/taunt.lua, 64 Eintraege ab Z. 8). Jede Fraktion ab Index 5 mit Feld
-    -- TauntsFile bekommt einen fortlaufenden Block dahinter, in der Reihenfolge von Factions. Oberflaeche und Sim
-    -- rechnen getrennt, aber gleich; die Factions-Reihenfolge ist bei Host und Gast gleich (Bootstrap sortiert).
-    local nextNumber = 65
-    local blocks = {}
-    for index, faction in import('/lua/factions.lua').Factions do
-        if index > 4 and faction.TauntsFile then
-            local entries = import(faction.TauntsFile).Taunts or {}
-            blocks[index] = { first = nextNumber, entries = entries }
-            nextNumber = nextNumber + table.getn(entries)
-        end
-    end    for index, block in blocks do
+    local FactionMap = import('/mods/customfactions/lua/factionmap.lua')
+    if table.getn(taunts) ~= FactionMap.LOUD_TAUNT_COUNT then
+        WARN('Custom Factions: LOUD has ' .. table.getn(taunts) .. ' taunts, FactionMap expects ' .. FactionMap.LOUD_TAUNT_COUNT .. ' (numbers of additional factions may collide)')
+    end
+    for index, block in FactionMap.TauntBlocks() do
         for i, entry in block.entries do
             local n = block.first + i - 1
             if taunts[n] then
-                WARN('Custom Factions: Spruch '..n..' ist schon belegt ('..tostring(taunts[n].cue)..'), Fraktion '..index..' ueberschreibt ihn')
+                WARN('Custom Factions: taunt ' .. n .. ' already taken (' .. tostring(taunts[n].cue) .. '), faction ' .. index .. ' replaces it')
             end
             taunts[n] = entry
         end

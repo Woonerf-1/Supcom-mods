@@ -1,0 +1,16 @@
+name = "Stop Swatting at Flies!"
+uid = "d32bdee5-b13b-42bb-ad8f-d44902a340ac"
+version = 1.0
+copyright = "None"
+author = "FrUst Berry-Stysen Firefeather-Art by SuspendedSpirit"
+description = "This mod changes it so the Blackops Advanced Commanders stops shooting at Spy Planes -Art by SuspendedSpirit"
+icon = "/mods/Stop_Fly_Swatting/StysenVexedbySuspendedSpirit.png"
+selectable = true
+enabled = true
+exclusive = false
+ui_only = false
+requires = {"9e8ea941-c306-4751-b367-e00000000302" }
+requiresNames = { }
+conflicts = { }
+before = { }
+after = { }

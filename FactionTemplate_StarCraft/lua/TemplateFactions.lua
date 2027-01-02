@@ -1,11 +1,14 @@
 -- Faction entries of this template (data only). Custom Factions reads Key, DisplayName, the icons and TooltipID
--- in the lobby. A playable faction also needs Category, FactionInUnitBp, InitialUnit, DefaultSkin, loading screen
--- fields and the Custom Factions fields (see the Nomads mod for a complete entry).
+-- in the lobby. FactionInUnitBp and Category name the units a playable version would have (Custom Factions mapping list,
+-- doc.claude\mods\CustomFactions.md). A playable faction also needs InitialUnit, Icon, VeteranIcon, the idle textures
+-- and the Custom Factions fields (see the Nomads mod for a complete entry).
 
 Factions = {
     {
         Key = 'zerg',
         DisplayName = "Zerg",
+        FactionInUnitBp = 'Zerg',
+        Category = 'ZERG',
         CampaignFileDesignator = 'Z',
         TooltipID = 'lob_zerg',
         SoundPrefix = 'UEF',
@@ -17,6 +20,8 @@ Factions = {
     {
         Key = 'protoss',
         DisplayName = "Protoss",
+        FactionInUnitBp = 'Protoss',
+        Category = 'PROTOSS',
         CampaignFileDesignator = 'P',
         TooltipID = 'lob_protoss',
         SoundPrefix = 'UEF',
@@ -28,6 +33,8 @@ Factions = {
     {
         Key = 'terran',
         DisplayName = "Terran",
+        FactionInUnitBp = 'Terran',
+        Category = 'TERRAN',
         CampaignFileDesignator = 'T',
         TooltipID = 'lob_terran',
         SoundPrefix = 'UEF',

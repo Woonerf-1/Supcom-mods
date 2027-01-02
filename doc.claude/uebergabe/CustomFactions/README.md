@@ -1,5 +1,11 @@
 # Uebergabe an Custom Factions: fraktionsneutrale Hooks
 
+> **Stand 2026-12-12: eingebaut.** Alle Dateien dieses Ordners (`lua\`, `hook\`) sind in Custom Factions Version 9
+> (`C:\Users\paulm\source\repos\SupComNet\tools\CustomFactions\inhalt\mods\CustomFactions\`) und dort massgeblich;
+> dieser Ordner ist nur noch eine Kopie (zum Aufraeumen vorgemerkt). Die Hooks lesen inzwischen ueber die
+> Mapping-Liste `FactionMap.lua` statt direkt aus `factions.lua`. Aktuelle Doku: `doc.claude\mods\CustomFactions.md`.
+> Der Text unten ist der Stand vom 22.10.2026 (Begruendungen und Belege bleiben gueltig, Zeilennummern teils alt).
+
 Stand 2026-10-22. Vorschlag aus dem Neuaufbau des Nomads-Mods (`LOUD\usermods\Nomads`, Doku `doc.claude\mods\Nomads.md`).
 
 Grundsatz (Paul, 22.10.): Alles, was mehrere Fraktionen betrifft, gehoert nach Custom Factions (CF), nicht in einen
@@ -32,6 +38,28 @@ Fraktionseintrag = Tabelle, die ein Fraktions-Mod per Hook auf `/lua/factions.lu
 
 Nicht ausgewertet (aus nomads-4-loud mitgenommen, fuer spaetere KI-Arbeit): `BaseTemplatesFile`,
 `UpgradeTemplatesFile`, `PlatoonTemplateKey`.
+
+## 1a. Mapping-Liste `lua\FactionMap.lua` (neu 2026-12-12)
+
+Ziel im Archiv `mods\CustomFactions\lua\FactionMap.lua`, Import `/mods/customfactions/lua/factionmap.lua` (jeder State).
+Eine zentrale Liste je Fraktion: Unit-Name, Kategorie, Designator, Kennbuchstaben (`IdLetters`), Bau- und
+Hotbuild-Praefixe, Upgrade-Icon-Ordner, BlackOps-Suffix. Werte der vier LOUD-Fraktionen stehen in `STANDARD`
+(Belege im Kopf der Datei), Zusatzfraktionen liefern sie als Felder im Fraktionseintrag; Listen werden vereinigt.
+Vertrag, Aufloesungsregel und Beispiele: `doc.claude\mods\CustomFactions.md` Abschnitt 5.
+
+Nutzer (Stand dieses Ordners): `hook\lua\ui\game\construction.lua` (ConvertID, `GetEnhancementPrefix`,
+`GetEnhancementTextures`), `hook\lua\hotbuild\hotbuild.lua` (ConvertID).
+
+**Aenderung an `CustomFactions.lua` noetig** (Front-End: Fraktionsliste wechselt mit den Spiel-Mods), in `Refresh`
+nach `UpdateModules(old, list)`:
+
+```lua
+    local ok, fm = pcall(import, '/mods/customfactions/lua/factionmap.lua')
+    if ok then fm.Reset() end
+```
+
+Empfohlen: in der Sitzung einmal `FactionMap.Report()` (Log je Fraktion, z. B. am Ende von `schook\lua\userInit.lua`
+im Zweig mit `__active_mods`).
 
 ## 2. Die Hooks
 

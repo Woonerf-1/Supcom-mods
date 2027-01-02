@@ -1,0 +1,28 @@
+-- Faction Template: Total Annihilation
+-- ARM and CORE on Custom Factions, entries mapped from SCTA (github.com/Dragun123/SCTA).
+-- Version 3: playable start - with SCTA installed as usermods\SCTA-master (SCTA itself NOT active), the game starts
+-- with the SCTA commander ARMCOM / CORCOM (hook\lua\system\Blueprints.lua loads the two commanders, their projectiles
+-- and SCTA's effects). Nothing else of SCTA (units, AI, FAF hooks) - that is left to SCTA.
+-- Without SCTA: lobby only (placeholder icons), a game with ARM/CORE does not start.
+
+name        = "Faction Template: Total Annihilation"
+version     = 3
+description = "ARM and CORE from SCTA (github.com/Dragun123/SCTA) on Custom Factions. With SCTA in usermods\\SCTA-master (SCTA itself off) a game starts with the SCTA commander."
+author      = "Dragun101"
+copyright   = ""
+icon        = "/mods/factiontemplate_totalannihilation/mod_icon.png"
+uid         = "BA3373F2-8A7B-49CF-9F2C-FF9DD18E74CF"
+
+selectable = true
+enabled    = true
+exclusive  = false
+ui_only    = false
+
+-- front-end hooks, applied by Custom Factions in the main menu and the lobby
+frontend_hookdir = '/hook_frontend'
+
+-- game hooks (game UI, loading screen, sim, blueprints)
+hookdir = '/hook'
+
+requires      = { 'custom-factions' }
+requiresNames = { ['custom-factions'] = 'Custom Factions' }

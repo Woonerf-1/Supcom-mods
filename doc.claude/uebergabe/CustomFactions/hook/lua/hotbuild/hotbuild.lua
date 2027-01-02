@@ -1,9 +1,9 @@
--- Custom Factions: Bauvorlagen per Hotbuild-Taste fraktionsuebergreifend. Siehe README.md (Abschnitt Bauvorlagen).
--- LOUDs buildActionTemplate (lua.scd, lua/hotbuild/hotbuild.lua Z. 452-599, Stand 2026-10-22) wortgleich; einzige
--- Aenderung in ConvertID: Praefix-Tabelle um Fraktionen mit Feld BuildingPrefixes ergaenzt, eine Fraktion ohne
--- Praefixe liefert 'nicht umrechenbar' statt eines Lua-Fehlers (LOUD: for ... in nil, Z. 486).
--- Gegenstueck zu hook\lua\ui\game\construction.lua. Der Hook nutzt die Locals von hotbuild.lua.
--- Bei LOUD-Updates gegen das Original abgleichen.
+-- Custom Factions: build templates by hotbuild key across factions. Doc: doc.claude\mods\CustomFactions.md 5.1.
+-- LOUD's buildActionTemplate (lua.scd, lua/hotbuild/hotbuild.lua line 452-599, checked against 2026-12-06) word for
+-- word; the only change is in ConvertID: prefixes from the mapping list (lua\FactionMap.lua), a faction without
+-- prefixes gives 'not convertible' instead of a Lua error (LOUD: for ... in nil, line 486).
+-- Counterpart of hook\lua\ui\game\construction.lua. The hook uses the locals of hotbuild.lua (the engine
+-- compiles the original and its hooks as one chunk). Compare with the original after every LOUD update.
 function buildActionTemplate(modifier)
 
     local options = Prefs.GetFromCurrentProfile('options')
@@ -31,28 +31,17 @@ function buildActionTemplate(modifier)
 
         local function ConvertID(BPID)
     
-            local prefixes = {
-                ["AEON"]     = {"uab", "xab", "dab",},
-                ["UEF"]      = {"ueb", "xeb", "deb",},
-                ["CYBRAN"]   = {"urb", "xrb", "drb",},
-                ["SERAPHIM"] = {"xsb", "usb", "dsb",},
-            }
-      
-            -- Custom Factions: Praefixe der Fraktionen ab Index 5 aus dem Feld BuildingPrefixes
-            local key = string.upper(currentFaction)
-            if not prefixes[key] then
-                for _, f in import('/lua/factions.lua').Factions do
-                    if f.FactionInUnitBp and string.upper(f.FactionInUnitBp) == key then
-                        prefixes[key] = f.BuildingPrefixes
-                        break
-                    end
-                end
-            end
-            if not prefixes[key] then
+            -- Custom Factions: prefixes from the mapping list (FactionMap: LOUD's values for the four
+            -- LOUD factions, HotbuildPrefixes or BuildingPrefixes for others). A faction without
+            -- prefixes -> not convertible instead of a Lua error.
+            local fm = import('/mods/customfactions/lua/factionmap.lua').ByUnitName(currentFaction)
+            local prefixes = fm and fm.HotbuildPrefixes
+
+            if not prefixes or table.getn(prefixes) == 0 then
                 return false
             end
 
-            for i, prefix in prefixes[key] do
+            for i, prefix in prefixes do
       
                 if table.find(buildableUnits, string.gsub(BPID, "(%a+)(%d+)", prefix .. "%2")) then
                     return string.gsub(BPID, "(%a+)(%d+)", prefix .. "%2")
@@ -140,7 +129,7 @@ function buildActionTemplate(modifier)
     -- Start the fading thread  
     cycleThread = ForkThread(function()
 		stayTime = options.hotbuild_cycle_reset_time / 2000.0;
-		fadeTime = options.hotbuild_cycle_reset_time / 2000.0;
+		local fadeTime = options.hotbuild_cycle_reset_time / 2000.0;
 		
         WaitSeconds(stayTime)
         if (not cycleMap:IsHidden()) then

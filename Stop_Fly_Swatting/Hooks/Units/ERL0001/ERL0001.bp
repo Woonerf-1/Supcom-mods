@@ -1,0 +1,70 @@
+UnitBlueprint
+{
+	Merge = true,
+	BlueprintId="erl0001",
+	
+	Weapon = 
+		{
+		-- Target Designator--
+			{
+				TargetPriorities =
+				{
+					'SPECIALHIGHPRI',
+					'MOBILE',
+					'STRUCTURE DEFENSE',
+				},
+			TargetRestrictDisallow = 'UNTARGETABLE,SATELLITE,uea0101,sea0201,uea0302,uaa0101,uaa0302,ura0101,sra0201,ura0302,xsa0101,ssa0201,xsa0302',
+			},
+			
+			--Gun--
+			{
+				TargetPriorities = 
+				{
+					'SPECIALHIGHPRI',
+					'MOBILE',
+					'DEFENSE',
+				},
+			TargetRestrictDisallow = 'UNTARGETABLE,SATELLITE,WALL,uea0101,sea0201,uea0302,uaa0101,uaa0302,ura0101,sra0201,ura0302,xsa0101,ssa0201,xsa0302',
+			},
+			--Overcharge--
+			{ },
+			--Deathnuke--
+			{ },
+			--Rockets T2--
+			{ },
+			--Rockets T3--
+			{ },
+			--Torpedos T2--
+			{ },
+			--Torpedos T3--
+			{ },
+			--Torpedos T4--
+			{ },
+			--EmpGun T2--
+			{ },
+			--EmpGun T3--
+			{ },
+			--EmpGun T4--
+			{ },
+			--EmpHelper1--
+			{ },
+			--EmpHelper2--
+			{ },
+			--EmpHelper3--
+			{ },
+			--Death Ray--
+			{ },
+			--Beholder Ray--
+			{ },
+			--Heavy Microwave Laser--
+			{ },
+			--AA Laser--
+			{ },
+			--AA Laser 2--
+			{ },
+			--AA Laser 3--
+			{ },
+			--AA Laser 4--
+			{ },
+		},
+}
